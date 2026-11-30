@@ -2,7 +2,7 @@
     "version": "7.2.0",
     "projectId": "e0c7d7b99f381904ba55b26de53e9500",
     "applicationID": 43685,
-    "creativeName": "C1_2611_HuyNQ_OBP_V12_ThuLH",
+    "creativeName": "C1_2611_HuyNQ_OBP_V15_ThuLH",
     "pgServer": "EU",
     "window": {
         "‐⁘": true
@@ -137,9 +137,12 @@
             ]
         },
         "scenes": [
+            "Assets/_Playable_/Scenes/BrainrotSmash.unity"
+        ],
+        "disabledScenes": [
+            "Assets/_Playable_/Scenes/BladeCut.unity",
             "Assets/_Playable_/Scenes/Gameplay.unity"
         ],
-        "disabledScenes": [],
         "startupScene": 0,
         "packages": {
             "default": {
@@ -8243,11 +8246,31 @@
                 "excluded": false
             },
             {
-                "name": "Playable.TowerShoot.ArmPose.Arm",
+                "name": "Playable.TowerShoot.TowerShootController.State",
                 "excluded": false
             },
             {
-                "name": "Playable.TowerShoot.TowerShootController.State",
+                "name": "Playable.BladeCut.BladeCutController.State",
+                "excluded": false
+            },
+            {
+                "name": "Playable.BladeCut.BladeCutHud.Hint",
+                "excluded": false
+            },
+            {
+                "name": "Playable.BladeCut.Fighter.Bone",
+                "excluded": false
+            },
+            {
+                "name": "Playable.BrainrotSmash.BrainrotMonster.State",
+                "excluded": false
+            },
+            {
+                "name": "Playable.BrainrotSmash.BrainrotSmashController.State",
+                "excluded": false
+            },
+            {
+                "name": "Playable.BrainrotSmash.RacketHero.Bone",
                 "excluded": false
             }
         ],
@@ -17110,7 +17133,7 @@
                     },
                     {
                         "name": "backgroundColor#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "pixelRect#get",
@@ -33820,15 +33843,15 @@
                     },
                     {
                         "name": "CrossFade$4",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "CrossFade$7",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "CrossFade$3",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "CrossFade$2",
@@ -44193,24 +44216,6 @@
                 ]
             },
             {
-                "className": "Playable.TowerShoot.ArmPose",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "Solve",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "LateUpdate",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
                 "className": "Playable.TowerShoot.JengaTower",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -44431,6 +44436,596 @@
                     {
                         "name": "OnDestroy",
                         "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Playable.BladeCut.BladeCutController",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Spawn",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Play",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Current#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Start",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    },
+                    {
+                        "name": "LoadLevel",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LevelWon",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Celebrate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HandleInput",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EndDrag",
+                        "excluded": false
+                    },
+                    {
+                        "name": "MovePlayer",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FaceEnemies",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AutoAttack",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Kill",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FinalStrike",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowEndCard",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnGameEnded",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Turn",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playable.BladeCut.BladeCutController.Level",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playable.BladeCut.BladeCutHud",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "DragRadiusPixels#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetLevel",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowHint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetJoystickVisible",
+                        "excluded": false
+                    },
+                    {
+                        "name": "JoystickBegin",
+                        "excluded": false
+                    },
+                    {
+                        "name": "JoystickDrag",
+                        "excluded": false
+                    },
+                    {
+                        "name": "JoystickEnd",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AnimateHint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowLevelComplete",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Fade",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowEndCard",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Playable.BladeCut.Fighter",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "IsDead#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsSlashing#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Sword#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetSpeed",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Slash",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Die",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BasePose",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Run",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SlashPose",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DeathPose",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Add",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TwoBone",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GuardGrip",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playable.BladeCut.FollowCamera",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetFraming",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Shake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playable.BladeCut.FollowCamera.Framing",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playable.BladeCut.UIConfetti",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Play",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDisable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Stop",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playable.BrainrotSmash.BrainrotMonster",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "IsDead#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Radius#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Height#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Hp#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Panic",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Think",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Move",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FleeDirection",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PickWanderTarget",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayerDistance",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Hit",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Punch",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Die",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Flash",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Animate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateHealthBar",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Billboard",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playable.BrainrotSmash.BrainrotSmashController",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Spawn",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Play",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Start",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HandleInput",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EndDrag",
+                        "excluded": false
+                    },
+                    {
+                        "name": "MovePlayer",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AutoSmash",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Nearest",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Strike",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Kill",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Complete",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowEndCard",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnGameEnded",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Turn",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playable.BrainrotSmash.BrainrotSmashHud",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "DragRadiusPixels#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetProgress",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowHint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetJoystickVisible",
+                        "excluded": false
+                    },
+                    {
+                        "name": "JoystickBegin",
+                        "excluded": false
+                    },
+                    {
+                        "name": "JoystickDrag",
+                        "excluded": false
+                    },
+                    {
+                        "name": "JoystickEnd",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AnimateHint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowComplete",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowEndCard",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Playable.BrainrotSmash.RacketHero",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "IsSmashing#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetSpeed",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Smash",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Celebrate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BasePose",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Run",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SmashPose",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CelebratePose",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Add",
+                        "excluded": false
                     }
                 ]
             }
