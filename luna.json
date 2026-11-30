@@ -2,7 +2,7 @@
     "version": "7.2.0",
     "projectId": "e0c7d7b99f381904ba55b26de53e9500",
     "applicationID": 43685,
-    "creativeName": "C1_2611_HuyNQ_OBP_V13_ThuLH",
+    "creativeName": "C1_2611_HuyNQ_OBP_V12_ThuLH",
     "pgServer": "EU",
     "window": {
         "‐⁘": true
@@ -8240,6 +8240,14 @@
             },
             {
                 "name": "Playable.CannonLaunch.CannonController.State",
+                "excluded": false
+            },
+            {
+                "name": "Playable.TowerShoot.ArmPose.Arm",
+                "excluded": false
+            },
+            {
+                "name": "Playable.TowerShoot.TowerShootController.State",
                 "excluded": false
             }
         ],
@@ -31850,7 +31858,7 @@
                     },
                     {
                         "name": "DOPunchRotation",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "DOShakeScale",
@@ -34508,7 +34516,7 @@
                     },
                     {
                         "name": "rotation#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SpherePoint",
@@ -44181,6 +44189,248 @@
                     {
                         "name": "EvaluateAndApply",
                         "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playable.TowerShoot.ArmPose",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Solve",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playable.TowerShoot.JengaTower",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "HalfHeight",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Collapsed#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RandomTarget",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Hit",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Collapse",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Nearest",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SpawnDebris",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Wobble",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Simulate",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playable.TowerShoot.JengaTower.Body",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playable.TowerShoot.Rocket",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Launch",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Position",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playable.TowerShoot.ShooterCamera",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Shake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playable.TowerShoot.TowerShootController",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Spawn",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Play",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Total#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Start",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDownload",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnShoot",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnRocketHit",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Collapse",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowWin",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnGameEnded",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Recoil",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playable.TowerShoot.TowerShootHud",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShootButton#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Start",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowTutorial",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PunchShoot",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetShootEnabled",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowEndCard",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AnimateHand",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
                     }
                 ]
             }
