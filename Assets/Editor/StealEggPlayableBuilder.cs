@@ -14,6 +14,61 @@ public static class StealEggPlayableBuilder
     private const string Source="F:/GAME/StealEgg/steal-an-egg-main/";
     private const string Root="Assets/MiniGames/StealAnEgg/";
     public const string ScenePath="Assets/Scenes/StealEggPlayable.unity";
+    public static void BindEggGrips(StealEggGame game)
+    {
+        var data = new SerializedObject(game);
+        var bones = game.playerAnimator.GetComponentsInChildren<Transform>(true);
+        foreach (string side in new[] { "Left", "Right" })
+        {
+            Transform hand = bones.First(t => t.name == "mixamorig:" + side + "Hand");
+            Transform grip = hand.Find("Egg grip");
+            if (!grip)
+            {
+                grip = new GameObject("Egg grip").transform;
+                grip.SetParent(hand, false);
+            }
+            grip.localPosition = hand.Find(hand.name + "_end").localPosition * .5f;
+            data.FindProperty(side == "Left" ? "leftEggGrip" : "rightEggGrip").objectReferenceValue = grip;
+        }
+        data.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    public static void InstallBossVisuals(StealEggGame game)
+    {
+        string[] names = { "King Kong", "Oni Tiger", "Lion" };
+        // The default player mesh is 1.935987 units tall at frame zero of Idle.
+        const float bossHeight = 2f * 1.935987f;
+        var data = new SerializedObject(game);
+        var models = data.FindProperty("bossModels");
+        models.arraySize = names.Length;
+        for (int i = 0; i < names.Length; i++)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/PlayableGenerated/Bosses/" + names[i] + ".prefab");
+            if (!prefab) throw new InvalidOperationException("Missing boss prefab: " + names[i]);
+            models.GetArrayElementAtIndex(i).objectReferenceValue = prefab;
+        }
+        data.ApplyModifiedPropertiesWithoutUndo();
+        for (int i = 0; i < names.Length; i++)
+        {
+            var zone = game.zones[i];
+            if (zone.bossVisual)
+            {
+                zone.bossVisual.localScale = Vector3.one * bossHeight;
+                continue;
+            }
+            Transform original = zone.guardian.Find("Model");
+            if (!original) throw new InvalidOperationException("Missing source model in " + zone.name);
+            var prefab = (GameObject)models.GetArrayElementAtIndex(i).objectReferenceValue;
+            var visual = (GameObject)PrefabUtility.InstantiatePrefab(prefab, zone.guardian);
+            visual.transform.localPosition = original.localPosition;
+            visual.transform.localRotation = original.localRotation;
+            visual.transform.localScale = Vector3.one * bossHeight;
+            zone.bossVisual = visual.transform;
+            UnityEngine.Object.DestroyImmediate(original.gameObject);
+        }
+        EditorUtility.SetDirty(game);
+    }
+
     [MenuItem("Steal Egg/Build playable scene")]
     public static void Build()
     {
@@ -49,6 +104,7 @@ public static class StealEggPlayableBuilder
         foreach(Joint joint in player.GetComponentsInChildren<Joint>(true))UnityEngine.Object.DestroyImmediate(joint);
         foreach(Rigidbody b in player.GetComponentsInChildren<Rigidbody>(true))UnityEngine.Object.DestroyImmediate(b);
         game.player=player.transform;game.playerAnimator=model.GetComponent<Animator>();
+        BindEggGrips(game);
         game.playerAnimator.runtimeAnimatorController=AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(StealEggCompactPlayerAnimator.Path);
         if(!game.playerAnimator.runtimeAnimatorController)game.playerAnimator.runtimeAnimatorController=AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(Root+"Animation/Character/SAE_MinigameCharacterController.controller");
         game.playerAnimator.applyRootMotion=false;
@@ -101,6 +157,7 @@ public static class StealEggPlayableBuilder
             if(eggList.Count==0 || zone.nests.Length==0 || petList.Count==0)throw new InvalidOperationException("Missing assets in "+names[i]);
         }
         game.zones=zones.ToArray();
+        InstallBossVisuals(game);
         game.uiFont=StealEggFontSetup.MuseoFont;
         if(!game.uiFont)throw new InvalidOperationException("Missing MuseoSans font.");
         Directory.CreateDirectory("Assets/PlayableGenerated");AssetDatabase.Refresh();

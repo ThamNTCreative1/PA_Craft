@@ -81,8 +81,39 @@ public partial class StealEggGame
         if(handVisual)Destroy(handVisual);
         hand=null;handVisual=null;RefreshInventoryUI();
     }
+    private void FitStolenEgg(Transform egg)
+    {
+        if (!leftEggGrip || !rightEggGrip) return;
+        bool found = false;
+        Bounds shell = new Bounds();
+        foreach (MeshFilter part in egg.GetComponentsInChildren<MeshFilter>())
+        {
+            if (!part.sharedMesh) continue;
+            Bounds box = part.sharedMesh.bounds;
+            for (int i = 0; i < 8; i++)
+            {
+                Vector3 corner = box.center + Vector3.Scale(box.extents,
+                    new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1));
+                Vector3 point = egg.InverseTransformPoint(part.transform.TransformPoint(corner));
+                if (!found) { shell = new Bounds(point, Vector3.zero); found = true; }
+                else shell.Encapsulate(point);
+            }
+        }
+        if (!found || shell.size.x <= .001f) return;
+        // Carry poses place the palm centres about 0.72 units apart.
+        egg.localScale = Vector3.one * (.68f / shell.size.x);
+        egg.localPosition = -Vector3.Scale(shell.center, egg.localScale);
+    }
+
     private void UpdateHandVisual()
     {
+        if (IsCarrying && leftEggGrip && rightEggGrip)
+        {
+            BonePose(leftEggGrip, player, out Vector3 left, out Quaternion leftRotation);
+            BonePose(rightEggGrip, player, out Vector3 right, out Quaternion rightRotation);
+            carryPoint.SetPositionAndRotation((left + right) * .5f, player.rotation);
+            return;
+        }
         if(rightHandSlot && hand!=null && hand.kind==ItemKind.Bat && !IsCarrying)
             carryPoint.SetPositionAndRotation(rightHandSlot.position,rightHandSlot.rotation);
         else if(carryHand && hand!=null && !IsCarrying)

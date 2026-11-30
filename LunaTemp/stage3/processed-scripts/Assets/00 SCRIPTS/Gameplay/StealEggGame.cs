@@ -9,7 +9,7 @@ public partial class StealEggGame : MonoBehaviour
     [Serializable] public class Zone
     {
         public string name;
-        public Transform root, guardian;
+        public Transform root, guardian, bossVisual;
         public Transform[] nests;
         public GameObject[] eggPrefabs, petPrefabs;
         public PlayableEggRules[] eggRules;
@@ -35,6 +35,7 @@ public partial class StealEggGame : MonoBehaviour
     public enum GuardState { Idle, Wait, Chase, Fetch, Return }
     public enum TutorialStep { Steal, BringHome, Incubate, Hatch, Equip, Train, Done }
     public Zone[] zones;
+    [SerializeField] private GameObject[] bossModels;
     public Transform player, home, safePoint;
     [Tooltip("Original RightHandSlot as SAE_Player Variant sets it (under mixamorig:RightHand_end): the bat follows it so the swing turns it.")]
     public Transform rightHandSlot;
@@ -103,6 +104,7 @@ public partial class StealEggGame : MonoBehaviour
     private CharacterController motor;
     private Transform carryPoint;
     private Transform carryHand;
+    [SerializeField] private Transform leftEggGrip, rightEggGrip;
     private Vector3 spawn;
     private Quaternion spawnRotation;
     private float verticalSpeed,catchCooldown;
@@ -140,6 +142,7 @@ public partial class StealEggGame : MonoBehaviour
         // The weapon slot hangs under RightHand_end, which Luna leaves stale: drive it from the hand bone (see BoneFollower).
         if(rightHandSlot && carryHand){rightHandSlot.SetParent(player,true);FollowBone(rightHandSlot,carryHand,player);}
         playerActor.isPlayer=true;playerActor.root=player;playerActor.animator=playerAnimator;playerActor.stealSlot=carryPoint;
+        ConfigureBosses();
         foreach(Zone zone in zones)
         {
             zone.thieves=new List<Actor>();zone.revive=new List<Egg>();zone.state=GuardState.Idle;
@@ -147,6 +150,9 @@ public partial class StealEggGame : MonoBehaviour
             if(zone.guardian){zone.guardianHome=zone.guardian.position;zone.guardianRotation=zone.guardian.rotation;zone.animator=zone.guardian.GetComponentInChildren<Animator>();}
             foreach(Transform t in zone.guardian.GetComponentsInChildren<Transform>(true))
             {if(t.name=="Exclamation_mark")zone.warningMark=t.gameObject;if(t.name=="[VFX] Sleeping")zone.sleepingEffect=t.gameObject;}
+            Transform sleepOrigin = zone.bossVisual ? zone.bossVisual.Find("Sleep Effect Origin") : null;
+            if (zone.sleepingEffect && sleepOrigin)
+                zone.sleepingEffect.transform.position = sleepOrigin.position;
             foreach(TMPro.TMP_Text label in zone.root.GetComponentsInChildren<TMPro.TMP_Text>(true))
                 if(label.name=="Text_Speed")label.text=Num(SpeedPowerFor(zone.guardianSpeed));
             for(int n=0;n<zone.nests.Length;n++)SpawnNestEgg(zone,n);
@@ -168,6 +174,27 @@ public partial class StealEggGame : MonoBehaviour
                 if(c.enabled && c.gameObject.activeInHierarchy)triggerBounds[c]=new Bounds(c.bounds.center,c.bounds.size);
                 c.enabled=false;
             }
+    }
+    private void ConfigureBosses()
+    {
+        if (bossModels == null || bossModels.Length < 3) return;
+        LunaController luna = LunaController.Instance;
+        if (!luna) return;
+        GuardianBoss[] choices = { luna.Level1Boss, luna.Level2Boss, luna.Level3Boss };
+        for (int level = 0; level < Mathf.Min(choices.Length, zones.Length); level++)
+        {
+            int choice = (int)choices[level];
+            int selected = choice >= 1 && choice <= 3 ? choice - 1 : level;
+            Transform visual = zones[level].bossVisual;
+            if (selected == level || !visual || !bossModels[selected]) continue;
+            Transform replacement = Instantiate(bossModels[selected], visual.parent, false).transform;
+            replacement.localPosition = visual.localPosition;
+            replacement.localRotation = visual.localRotation;
+            replacement.localScale = visual.localScale;
+            zones[level].bossVisual = replacement;
+            visual.gameObject.SetActive(false);
+            Destroy(visual.gameObject);
+        }
     }
     private void PlaySound(AudioClip clip,float volume=1){if(sound && clip)sound.PlayOneShot(clip,volume);}
     // Original SAE_FootStep on the player: one step each time 0.5 * min(speed, 30) units have been covered while walking.
@@ -286,6 +313,7 @@ public partial class StealEggGame : MonoBehaviour
         RetargetGuardian(zone,.75f);
         if(thief.isPlayer)
         {
+            FitStolenEgg(egg.transform);
             UnequipHand();ShowWarning(true);PlaySound(stealSound,.7f);stoleEgg=true;
             if(Step==TutorialStep.Steal)SetStep(TutorialStep.BringHome);
             if(LunaController.Instance)LunaController.Instance.EggStolen();

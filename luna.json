@@ -2,7 +2,7 @@
     "version": "7.2.0",
     "projectId": "7c3548a0f00f61f48bf437794041aba1",
     "applicationID": 38041,
-    "creativeName": "C1_2611_TamNTM_TE_V07_DungNV",
+    "creativeName": "C1_2611_TamNTM_TE_V08_DungNV",
     "pgServer": "EU",
     "window": {
         "‐⁘": true
@@ -212,12 +212,10 @@
                 "Assets/MiniGames/StealAnEgg/Models/Monsters/WhaleShark.fbx",
                 "Assets/MiniGames/StealAnEgg/Models/Monsters/Yeti.fbx",
                 "Assets/MiniGames/StealAnEgg/Models/ProtectMonster/Abyss_Ocean_Guard.fbx",
-                "Assets/MiniGames/StealAnEgg/Models/ProtectMonster/Cherry_Blossom_Guard.fbx",
                 "Assets/MiniGames/StealAnEgg/Models/ProtectMonster/Cosmic_Guard.fbx",
                 "Assets/MiniGames/StealAnEgg/Models/ProtectMonster/Jungle_Guard.fbx",
                 "Assets/MiniGames/StealAnEgg/Models/ProtectMonster/Prehistoric_Guard.fbx",
                 "Assets/MiniGames/StealAnEgg/Models/ProtectMonster/Snow_Guard.fbx",
-                "Assets/MiniGames/StealAnEgg/Models/ProtectMonster/titan_Temple_Guard.fbx",
                 "Assets/MiniGames/StealAnEgg/Models/ProtectMonster/Volcano_Guard.fbx",
                 "Assets/MiniGames/StealTheBrainrot/Animations/Action_fight.fbx",
                 "Assets/MiniGames/StealTheBrainrot/Animations/pose 1.fbx",
@@ -239,12 +237,10 @@
                 "Assets/MiniGames/PushTheBall/Animation/Male Action Pose.fbx",
                 "Assets/MiniGames/StealAnEgg/Animation/Character/SAE_MinigameCharacterController.controller",
                 "Assets/MiniGames/StealAnEgg/Animation/ProtectEggMonster/[SAE_PEM] Animcontroller override_Abbyss_Ocean_Fish.overrideController",
-                "Assets/MiniGames/StealAnEgg/Animation/ProtectEggMonster/[SAE_PEM] Animcontroller override_CheeyBlossom_Tiger.overrideController",
                 "Assets/MiniGames/StealAnEgg/Animation/ProtectEggMonster/[SAE_PEM] Animcontroller override_Cosmic_Kingkong.overrideController",
                 "Assets/MiniGames/StealAnEgg/Animation/ProtectEggMonster/[SAE_PEM] Animcontroller override_Jungle_Tiger.overrideController",
                 "Assets/MiniGames/StealAnEgg/Animation/ProtectEggMonster/[SAE_PEM] Animcontroller override_Prehistoric_Trex.overrideController",
                 "Assets/MiniGames/StealAnEgg/Animation/ProtectEggMonster/[SAE_PEM] Animcontroller override_Snow_Bear.overrideController",
-                "Assets/MiniGames/StealAnEgg/Animation/ProtectEggMonster/[SAE_PEM] Animcontroller override_Titan_Temple_Kingkong.overrideController",
                 "Assets/MiniGames/StealAnEgg/Animation/ProtectEggMonster/[SAE_PEM] Animcontroller override_Volcano_Dragon.overrideController",
                 "Assets/PlayableGenerated/Original/PetAnimators/Axolotl Variant.overrideController",
                 "Assets/PlayableGenerated/Original/PetAnimators/Bear Variant.overrideController",
@@ -8208,6 +8204,10 @@
             },
             {
                 "name": "TapHintView",
+                "excluded": false
+            },
+            {
+                "name": "GuardianBoss",
                 "excluded": false
             }
         ],
@@ -31701,6 +31701,10 @@
                     {
                         "name": "EggStolen",
                         "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
                     }
                 ]
             },
@@ -33989,6 +33993,14 @@
                     {
                         "name": "NotifyCameraTurned",
                         "excluded": false
+                    },
+                    {
+                        "name": "ConfigureBosses",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FitStolenEgg",
+                        "excluded": false
                     }
                 ]
             },
@@ -35569,9 +35581,9 @@
                     {
                         "channels": 1,
                         "startTime": "00:00.000",
-                        "endTime": "00:00.000",
-                        "lengthInSeconds": 0.0,
-                        "bitrate": 128,
+                        "endTime": "00:32.850",
+                        "lengthInSeconds": 32.849998474121097,
+                        "bitrate": 32,
                         "script": "",
                         "ext": "",
                         "name": "Assets/MiniGames/StealAnEgg/Sounds/Egg_Cracking.mp3"
