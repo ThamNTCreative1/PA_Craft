@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1863977013201724004
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8131172835679174267}
+  - component: {fileID: 1560852858330018164}
+  - component: {fileID: 3600226615116926360}
+  - component: {fileID: 6393757144169973949}
+  m_Layer: 0
+  m_Name: GameplaySystems
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8131172835679174267
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1863977013201724004}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1560852858330018164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1863977013201724004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4edb25b2a76885144ac8cd2f1c072a3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameSession
+  playerMotor: {fileID: 0}
+  petPen: {fileID: 0}
+  playerCarrier: {fileID: 0}
+  playerCosmetics: {fileID: 0}
+  safeBoundary: {fileID: 0}
+  dayNightCycle: {fileID: 3600226615116926360}
+  inventory: {fileID: 6393757144169973949}
+  zones: []
+  startingCoins: 25
+  autoSaveInterval: 15
+  incomeTickInterval: 1
+  maxOfflineHours: 12
+  minOfflineSeconds: 60
+  dayDuration: 180
+  nightDuration: 10
+  starterWeaponId: 1
+--- !u!114 &3600226615116926360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1863977013201724004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65adcd05e2a8496ab99c0b56a3eef3ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DayNightCycle
+  dayDuration: 180
+  nightDuration: 10
+  safeBoundary: {fileID: 0}
+  nightWallObj: {fileID: 0}
+  player: {fileID: 0}
+  playerController: {fileID: 0}
+  zones: []
+  safeReturnDistance: 3
+  botSpreadWidth: 4
+  countdownSeconds: 5
+  sky: {fileID: 0}
+  textTimeNight: {fileID: 0}
+  bonusZoneMinAhead: 0
+  bonusZoneMaxAhead: 2
+  bonusEggTier: 5
+  bonusEggNotify: {fileID: 0}
+--- !u!114 &6393757144169973949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1863977013201724004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfafa36635145dd4fb24317da0c3bb4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StealAnEggInventory

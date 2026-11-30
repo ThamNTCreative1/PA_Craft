@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dba98d42dc183a43aa65ffdcc20af73, type: 3}
+  m_Name: AppLovinSetting
+  m_EditorClassIdentifier: 
+  enable:
+    value:
+      rid: 481663338441605422
+  sdkKey: tLDN-4zvZMQH-2GVQZJDCM9m64JGikmI2deEhULNkz2EALdgz3SnrbOlIHXkqZvqIg5FCvD5hodyKRk4FQle9h
+  appOpenAdIds:
+  - rid: 481663338441605427
+  rewardedAdIds:
+  - rid: 481663338441605431
+  interstitialAdIds:
+  - rid: 481663338441605435
+  bannerAdIds:
+  - rid: 481663338441605439
+  mediumRectangleAdIds:
+  - rid: 481663338441605443
+  bannerAdSize:
+    options:
+    - group: 23
+      mobile:
+        type: 4
+        width: 0
+        height: 0
+      tablet:
+        type: 4
+        width: 0
+        height: 0
+      aspectRatioThreshold: 1.7
+  raiseEventsOnUnityMainThread: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 481663338441605422
+      type: {class: DefaultBoolValue, ns: HAVIGAME, asm: Assembly-CSharp}
+      data:
+        value: 1
+    - rid: 481663338441605427
+      type: {class: CrossPlatformAdId, ns: HAVIGAME.Services.Advertisings, asm: Assembly-CSharp}
+      data:
+        group: 17
+        autoLoadType: 8388670
+        android:
+          value:
+            rid: 481663338441605430
+        ios:
+          value:
+            rid: 481663338441605429
+    - rid: 481663338441605429
+      type: {class: DefaultStringValue, ns: HAVIGAME, asm: Assembly-CSharp}
+      data:
+        value: 
+    - rid: 481663338441605430
+      type: {class: RemoteConfigStringValue, ns: HAVIGAME.Services.RemoteConfig, asm: Assembly-CSharp}
+      data:
+        remoteKey: app_open_ad_id
+        defaultValue: a71ec74f7f1fb697
+    - rid: 481663338441605431
+      type: {class: CrossPlatformAdId, ns: HAVIGAME.Services.Advertisings, asm: Assembly-CSharp}
+      data:
+        group: 17
+        autoLoadType: 8388670
+        android:
+          value:
+            rid: 481663338441605434
+        ios:
+          value:
+            rid: 481663338441605433
+    - rid: 481663338441605433
+      type: {class: DefaultStringValue, ns: HAVIGAME, asm: Assembly-CSharp}
+      data:
+        value: 
+    - rid: 481663338441605434
+      type: {class: RemoteConfigStringValue, ns: HAVIGAME.Services.RemoteConfig, asm: Assembly-CSharp}
+      data:
+        remoteKey: reward_ad_id
+        defaultValue: eee8a7f61cb46f34
+    - rid: 481663338441605435
+      type: {class: CrossPlatformAdId, ns: HAVIGAME.Services.Advertisings, asm: Assembly-CSharp}
+      data:
+        group: 17
+        autoLoadType: 8388670
+        android:
+          value:
+            rid: 481663338441605438
+        ios:
+          value:
+            rid: 481663338441605437
+    - rid: 481663338441605437
+      type: {class: DefaultStringValue, ns: HAVIGAME, asm: Assembly-CSharp}
+      data:
+        value: 
+    - rid: 481663338441605438
+      type: {class: RemoteConfigStringValue, ns: HAVIGAME.Services.RemoteConfig, asm: Assembly-CSharp}
+      data:
+        remoteKey: interstitial_ad_id
+        defaultValue: 5bbb5e8a9d640e31
+    - rid: 481663338441605439
+      type: {class: CrossPlatformAdId, ns: HAVIGAME.Services.Advertisings, asm: Assembly-CSharp}
+      data:
+        group: 18
+        autoLoadType: 8388670
+        android:
+          value:
+            rid: 481663338441605442
+        ios:
+          value:
+            rid: 481663338441605441
+    - rid: 481663338441605441
+      type: {class: DefaultStringValue, ns: HAVIGAME, asm: Assembly-CSharp}
+      data:
+        value: 
+    - rid: 481663338441605442
+      type: {class: RemoteConfigStringValue, ns: HAVIGAME.Services.RemoteConfig, asm: Assembly-CSharp}
+      data:
+        remoteKey: bottom_banner_ad_id
+        defaultValue: 3feb8ef72d9da874
+    - rid: 481663338441605443
+      type: {class: CrossPlatformAdId, ns: HAVIGAME.Services.Advertisings, asm: Assembly-CSharp}
+      data:
+        group: 17
+        autoLoadType: 8388670
+        android:
+          value:
+            rid: 481663338441605446
+        ios:
+          value:
+            rid: 481663338441605445
+    - rid: 481663338441605445
+      type: {class: DefaultStringValue, ns: HAVIGAME, asm: Assembly-CSharp}
+      data:
+        value: 
+    - rid: 481663338441605446
+      type: {class: RemoteConfigStringValue, ns: HAVIGAME.Services.RemoteConfig, asm: Assembly-CSharp}
+      data:
+        remoteKey: mrec_ad_id
+        defaultValue: 130fac63809919dd

@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfc852f0bb715f3408062f37c8273e9f, type: 3}
+  m_Name: HalloweenEventConfig
+  m_EditorClassIdentifier: Assembly-CSharp::HalloweenEventConfig
+  eventEnabled: 1
+  candyPerRarityStep: 5
+  candyIcon: {fileID: 21300000, guid: 65526c8fce924eb4898dfb05b384ee47, type: 3}
+  eggIcon: {fileID: 21300000, guid: d8cff762ef0e0fe4f8489d54971e17e0, type: 3}
+  pets:
+  - pet: {fileID: 11400000, guid: b906fb518653f1645a02703bca6c610b, type: 2}
+    chance: 45
+  - pet: {fileID: 11400000, guid: ab0ff827d0140db4194f1c2039ba0d7b, type: 2}
+    chance: 30
+  - pet: {fileID: 11400000, guid: 9a4012d7ecf97ac419f0844428f7608e, type: 2}
+    chance: 16
+  - pet: {fileID: 11400000, guid: f46c978f10f4184429d0cfc42327d65f, type: 2}
+    chance: 5.5
+  - pet: {fileID: 11400000, guid: 55c2aced245e6444ba1c15ec8c536e8a, type: 2}
+    chance: 2
+  - pet: {fileID: 11400000, guid: 843b4b82e12a6cf4597adef8b8b86230, type: 2}
+    chance: 1
+  - pet: {fileID: 11400000, guid: 9e3dd1e86f205a440946d12c28d79c3c, type: 2}
+    chance: 0.5
+  eggPacks:
+  - eggCount: 1
+    price: 300
+    icon: {fileID: 0}
+  - eggCount: 6
+    price: 1500
+    icon: {fileID: 0}
+  - eggCount: 13
+    price: 3000
+    icon: {fileID: 0}
+  - eggCount: 27
+    price: 6000
+    icon: {fileID: 0}
+  eggTier: {fileID: 11400000, guid: 6751c6087ce3f18488581317aebdbf7f, type: 2}
+  progressMaxEggs: 100
+  milestones:
+  - eggCount: 25
+    pet: {fileID: 11400000, guid: 55c2aced245e6444ba1c15ec8c536e8a, type: 2}
+  - eggCount: 50
+    pet: {fileID: 11400000, guid: 843b4b82e12a6cf4597adef8b8b86230, type: 2}
+  - eggCount: 100
+    pet: {fileID: 11400000, guid: 9e3dd1e86f205a440946d12c28d79c3c, type: 2}
+  unlockCandyReward: 300
+  freeCandyAmount: 150
+  freeCandyIcon: {fileID: 21300000, guid: 65526c8fce924eb4898dfb05b384ee47, type: 3}
+  candyPacks:
+  - amount: 400
+    productId: com.novas.steal.an.eggs.candy_400
+    defaultPrice: 0.99
+    icon: {fileID: 21300000, guid: 65526c8fce924eb4898dfb05b384ee47, type: 3}
+  - amount: 2250
+    productId: com.novas.steal.an.eggs.candy_2250
+    defaultPrice: 4.99
+    icon: {fileID: 21300000, guid: 4c8738414da1a2e4aa12860f737fc59f, type: 3}
+  - amount: 5000
+    productId: com.novas.steal.an.eggs.candy_5000
+    defaultPrice: 9.99
+    icon: {fileID: 21300000, guid: f5d4de9b45ded1a42bf7def101c04874, type: 3}
+  - amount: 12000
+    productId: com.novas.steal.an.eggs.candy_12000
+    defaultPrice: 19.99
+    icon: {fileID: 21300000, guid: 69808f6ecb81628419e9e1cb05ea8fd4, type: 3}
+  outfit: {fileID: 11400000, guid: 377d8891e7b63184992610f6244312d2, type: 2}
+  outfitName: Pumpkin Wicked
+  outfitPrice: 1500
+  skyTheme: {fileID: 11400000, guid: f9969ecd0cc234d41af7cc53352c73e3, type: 2}
