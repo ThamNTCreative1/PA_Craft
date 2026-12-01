@@ -111,10 +111,12 @@ namespace Playable.BrainrotSmash.EditorTools
             monsters.GetArrayElementAtIndex(1).objectReferenceValue = tralalero;
             so.FindProperty("_arena").vector4Value = Arena;
             SerializedProperty f = so.FindProperty("_framing");
-            // Camera cao, nhìn chếch xuống đồng cỏ như demo.
-            f.FindPropertyRelative("PortraitOffset").vector3Value = new Vector3(0f, 8.6f, -7.4f);
-            f.FindPropertyRelative("LandscapeOffset").vector3Value = new Vector3(0f, 7.4f, -8f);
-            f.FindPropertyRelative("LookOffset").vector3Value = new Vector3(0f, 0f, 3.2f);
+            // Camera thấp sau lưng (chúc ~30°), nhân vật nằm phía trên chữ hướng dẫn.
+            so.FindProperty("_attackReach").floatValue = 1.5f;
+            so.FindProperty("_bodyRadius").floatValue = 0.6f;
+            f.FindPropertyRelative("PortraitOffset").vector3Value = new Vector3(0f, 5.4f, -6.6f);
+            f.FindPropertyRelative("LandscapeOffset").vector3Value = new Vector3(0f, 4.6f, -7f);
+            f.FindPropertyRelative("LookOffset").vector3Value = new Vector3(0f, 0.6f, 1.8f);
             f.FindPropertyRelative("PortraitFov").floatValue = 56f;
             f.FindPropertyRelative("LandscapeFov").floatValue = 44f;
             Ref(so, "_hitFx", Fx + "Combat/Brawling/Cartoony/CartoonyPunchMedium.prefab");
@@ -157,6 +159,8 @@ namespace Playable.BrainrotSmash.EditorTools
             racket.position = hand.position + new Vector3(0.02f, -0.07f, 0.03f);
             racket.rotation = Quaternion.identity;
             racket.SetParent(hand, true);
+            // Vợt to hơn tỉ lệ thật cho dễ thấy từ camera sau lưng (phóng quanh tay cầm).
+            racket.localScale *= 1.3f;
 
             AddShadow(root, 1.1f);
 
@@ -177,38 +181,55 @@ namespace Playable.BrainrotSmash.EditorTools
             so.ApplyModifiedPropertiesWithoutUndo();
 
             root.localPosition = position;
+            // Nhân vật to hơn quái một chút cho nổi bật.
+            root.localScale = Vector3.one * 1.4f;
             return hero;
         }
 
-        /// <summary>Vợt điện (vợt muỗi): cán xanh, khung vàng hình ô-van, lưới bạc. Cán tại gốc, đầu vợt theo +Z.</summary>
+        /// <summary>
+        /// Vợt đập kiểu demo (khối vuông Roblox): cán gỗ nâu dài, đầu vợt là tấm lưới trắng kẻ ô xám,
+        /// loe rộng dần lên trên, mép răng cưa pixel. Cán tại gốc, đầu vợt theo +Z; mặt vợt nằm trong mặt phẳng YZ
+        /// để đập xuống bằng mặt vợt.
+        /// </summary>
         private static Transform BuildRacket(Transform parent)
         {
-            Material grip = Lit("M_RacketGrip", new Color(0.12f, 0.35f, 0.85f), null, 0f, 0.4f);
-            Material frame = Lit("M_RacketFrame", new Color(1f, 0.78f, 0.1f), null, 0.2f, 0.6f);
-            Material net = NetMaterial();
-
             Transform s = new GameObject("Racket").transform;
             s.SetParent(parent, false);
-            Prim(s, PrimitiveType.Cylinder, "Grip", new Vector3(0f, 0f, 0.06f), Quaternion.Euler(90f, 0f, 0f), new Vector3(0.06f, 0.16f, 0.06f), grip);
-            Prim(s, PrimitiveType.Sphere, "Cap", new Vector3(0f, 0f, -0.1f), Quaternion.identity, new Vector3(0.075f, 0.075f, 0.075f), frame);
-            Prim(s, PrimitiveType.Cube, "Neck", new Vector3(0f, 0f, 0.3f), Quaternion.identity, new Vector3(0.05f, 0.04f, 0.16f), frame);
-
-            // Khung ô-van: xếp các thanh nối nhau theo elip (mặt vợt nằm trong mặt phẳng YZ → đập xuống bằng mặt vợt).
-            Vector3 center = new Vector3(0f, 0f, 0.66f);
-            const float ry = 0.22f, rz = 0.3f;
-            const int n = 22;
-            for (int i = 0; i < n; i++)
-            {
-                float a0 = i * Mathf.PI * 2f / n, a1 = (i + 1) * Mathf.PI * 2f / n;
-                Vector3 p0 = center + new Vector3(0f, Mathf.Cos(a0) * ry, Mathf.Sin(a0) * rz);
-                Vector3 p1 = center + new Vector3(0f, Mathf.Cos(a1) * ry, Mathf.Sin(a1) * rz);
-                Vector3 d = p1 - p0;
-                Prim(s, PrimitiveType.Cube, "Frame " + i, (p0 + p1) * 0.5f, Quaternion.LookRotation(d, Vector3.right),
-                    new Vector3(0.035f, 0.035f, d.magnitude + 0.02f), frame);
-            }
-            // Lưới: đĩa elip mỏng (cylinder dẹt) xoay cho mặt nằm trong YZ.
-            Prim(s, PrimitiveType.Cylinder, "Net", center, Quaternion.Euler(0f, 0f, 90f), new Vector3(ry * 2f, 0.004f, rz * 2f), net);
+            FillRacket(s);
             return s;
+        }
+
+        private static void FillRacket(Transform s)
+        {
+            Material wood = Lit("M_RacketWood", new Color(0.5f, 0.31f, 0.16f), null, 0f, 0.15f);
+            Material woodDark = Lit("M_RacketWoodDark", new Color(0.36f, 0.21f, 0.1f), null, 0f, 0.15f);
+            Material net = NetMaterial();
+
+            Prim(s, PrimitiveType.Cube, "Handle", new Vector3(0f, 0f, 0.2f), Quaternion.identity, new Vector3(0.055f, 0.055f, 0.66f), wood);
+            Prim(s, PrimitiveType.Cube, "Grip", new Vector3(0f, 0f, -0.04f), Quaternion.identity, new Vector3(0.065f, 0.065f, 0.16f), woodDark);
+            Prim(s, PrimitiveType.Cube, "Collar", new Vector3(0f, 0f, 0.52f), Quaternion.identity, new Vector3(0.12f, 0.06f, 0.05f), woodDark);
+            // Lưới = 2 quad áp lưng nhau (không dùng cube mỏng: shader trong suốt vẽ cả mặt trên/dưới lệch nhau
+            // theo độ dày → nhìn như tấm lưới bị tách đôi, mặt cạnh kéo dãn texture thành vệt).
+            // Mặt vợt nằm trong mặt phẳng XZ, chiều dọc texture (V) theo +Z (đầu vợt) ở cả 2 mặt.
+            var netScale = new Vector3(0.5f, 0.54f, 1f);
+            Prim(s, PrimitiveType.Quad, "Net Front", new Vector3(0f, 0f, 0.8f), Quaternion.Euler(90f, 0f, 0f), netScale, net);
+            Prim(s, PrimitiveType.Quad, "Net Back", new Vector3(0f, 0f, 0.8f), Quaternion.Euler(-90f, 180f, 0f), netScale, net);
+        }
+
+        /// <summary>Menu: chỉ thay hình vợt của nhân vật trong scene đang mở (giữ mọi chỉnh tay khác).</summary>
+        [MenuItem("Tools/Brainrot Smash/Rebuild Racket In Open Scene")]
+        public static void RebuildRacketInOpenScene()
+        {
+            RacketHero hero = Object.FindFirstObjectByType<RacketHero>();
+            if (hero == null) throw new InvalidOperationException("Không tìm thấy RacketHero trong scene đang mở.");
+            Transform racket = null;
+            foreach (Transform t in hero.GetComponentsInChildren<Transform>(true))
+                if (t.name == "Racket") { racket = t; break; }
+            if (racket == null) throw new InvalidOperationException("Không tìm thấy object 'Racket'.");
+            for (int i = racket.childCount - 1; i >= 0; i--) Object.DestroyImmediate(racket.GetChild(i).gameObject);
+            FillRacket(racket);
+            EditorSceneManager.MarkSceneDirty(racket.gameObject.scene);
+            EditorSceneManager.SaveScene(racket.gameObject.scene);
         }
 
         // ------------------------------------------------------------------ monsters
@@ -391,19 +412,47 @@ namespace Playable.BrainrotSmash.EditorTools
             return mat;
         }
 
-        /// <summary>Lưới vợt: ô lưới bạc trên nền trong suốt (Unlit/Transparent — an toàn với Luna).</summary>
+        /// <summary>
+        /// Lưới vợt như demo nhưng đều: nền trắng, kẻ ô xám đều nhau (đối xứng qua trục giữa), viền xám liền
+        /// theo hình loe rộng dần về đầu vợt (mép thẳng, khử răng cưa). Ngoài hình trong suốt
+        /// (Unlit/Transparent — an toàn với Luna). Lọc bilinear + mipmap để vạch không nhấp nháy khi nhìn xa.
+        /// </summary>
         private static Material NetMaterial()
         {
-            const int n = 64;
+            const int n = 128;
+            const float cell = 16f, lineW = 3f, border = 6f;
             var tex = new Texture2D(n, n, TextureFormat.RGBA32, false);
+            var white = new Color(0.97f, 0.97f, 0.96f);
+            var line = new Color(0.68f, 0.68f, 0.7f);
+            var frame = new Color(0.6f, 0.6f, 0.62f);
             for (int y = 0; y < n; y++)
             for (int x = 0; x < n; x++)
             {
-                bool line = x % 8 < 2 || y % 8 < 2;
-                tex.SetPixel(x, y, line ? new Color(0.85f, 0.9f, 0.95f, 0.95f) : new Color(0.6f, 0.75f, 0.9f, 0.18f));
+                // Mặt ±Y của cube: trục V (y) chạy dọc vợt (0 = phía cán, 1 = đầu vợt), trục U (x) là bề ngang.
+                float px = x + 0.5f - n * 0.5f;
+                float py = y + 0.5f;
+                float half = Mathf.Lerp(0.36f, 0.48f, py / n) * n;
+                // Khoảng cách (pixel) tới mép hình: âm = bên trong.
+                float d = Mathf.Max(Mathf.Abs(px) - half, Mathf.Max(1.5f - py, py - (n - 1.5f)));
+                float alpha = Mathf.Clamp01(0.5f - d);
+                Color c;
+                if (d > -border) c = frame;
+                else
+                {
+                    // Vạch đều, đối xứng qua tâm theo bề ngang; theo chiều dọc tính từ mép dưới bên trong.
+                    float gx = Mathf.Repeat(Mathf.Abs(px) + lineW * 0.5f, cell);
+                    float gy = Mathf.Repeat(py - border - 1.5f + lineW * 0.5f, cell);
+                    c = gx < lineW || gy < lineW ? line : white;
+                }
+                c.a = alpha;
+                tex.SetPixel(x, y, c);
             }
             tex.Apply();
-            Texture2D saved = SaveTexture(tex, "T_RacketNet", TextureWrapMode.Repeat);
+            Texture2D saved = SaveTexture(tex, "T_RacketNet", TextureWrapMode.Clamp);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(saved));
+            importer.filterMode = FilterMode.Bilinear;
+            importer.mipmapEnabled = true;
+            importer.SaveAndReimport();
             string path = Gen + "M_RacketNet.mat";
             var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (mat == null)
@@ -413,7 +462,7 @@ namespace Playable.BrainrotSmash.EditorTools
             }
             mat.shader = Shader.Find("Unlit/Transparent");
             mat.mainTexture = saved;
-            mat.mainTextureScale = new Vector2(2f, 2f);
+            mat.mainTextureScale = Vector2.one;
             EditorUtility.SetDirty(mat);
             return mat;
         }
@@ -512,8 +561,8 @@ namespace Playable.BrainrotSmash.EditorTools
             var go = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
             go.tag = "MainCamera";
             go.transform.SetParent(parent, false);
-            go.transform.position = new Vector3(0f, 8.6f, -7.4f);
-            go.transform.LookAt(new Vector3(0f, 0f, 3.2f));
+            go.transform.position = new Vector3(0f, 5.4f, -6.6f);
+            go.transform.LookAt(new Vector3(0f, 0.6f, 1.8f));
             var cam = go.GetComponent<Camera>();
             // SolidColor (không dùng Skybox) — tránh lỗi vệt trắng khi build Luna.
             cam.clearFlags = CameraClearFlags.SolidColor;
