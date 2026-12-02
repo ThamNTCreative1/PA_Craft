@@ -78,6 +78,9 @@ namespace Playable
 
         public bool IsGrounded => _isGrounded;
         public bool IsCarryingEgg { get; private set; }
+        public bool HasMoveInput => _moveInput.sqrMagnitude > .01f;
+        public bool IsRunning => HasMoveInput && Velocity.x * Velocity.x + Velocity.z * Velocity.z > .0001f;
+
         public Vector3 Velocity { get; private set; }
         public bool IsWorking
         {

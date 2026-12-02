@@ -128,7 +128,18 @@ public static class StealHatchPlayCheck
                 action.onClick.Invoke(); action.onClick.Invoke();
                 Check(flow.StolenCount == 1 && eggs[0].IsHeld && player.IsCarryingEgg, "First pickup occurs once and carries the egg.");
                 Check(flow.State == StealHatchController.Phase.Escaping, "First steal starts escape.");
-                Check(guard.State == Monster.MonsterState.WaitingToChase || guard.State == Monster.MonsterState.Chasing, "Guard pursues after theft.");
+                Stage(12);
+            }
+            else if (stage == 12 && elapsed > .3f)
+            {
+                Check(guard.State != Monster.MonsterState.WaitingToChase && guard.State != Monster.MonsterState.Chasing, "Guard waits while the thief stands still.");
+                Axes(1, 0);
+                Stage(13);
+            }
+            else if (stage == 13 && elapsed > .25f)
+            {
+                Check(guard.State == Monster.MonsterState.WaitingToChase, "Running sideways starts the head start.");
+                Axes(0, 0);
                 Stage(4);
             }
             else if (stage == 4 && elapsed > Get<float>(guard, "_chaseDelay") + .1f)

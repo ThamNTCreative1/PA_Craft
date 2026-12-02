@@ -25,7 +25,7 @@ namespace Playable
         [SerializeField, Min(0f)] private float _attackContactPadding = .75f;
         private Collider _bodyCollider;
         private Collider _targetCollider;
-        [SerializeField, Min(0f)] private float _chaseDelay = 2f;
+        [SerializeField, Min(0f)] private float _chaseDelay = 1f;
 
         [Header("Safe Area")]
         [Tooltip("Stop chasing and return to the nest as soon as the player enters these XZ bounds.")]

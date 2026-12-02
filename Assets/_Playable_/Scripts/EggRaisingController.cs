@@ -108,6 +108,19 @@ namespace Playable
             _action.gameObject.SetActive(false);
             UpdateHeldEggRotation();
         }
+        // Steal retry: forget the carried egg (the Egg itself resets to its nest).
+        public void CancelStolenEgg()
+        {
+            if (!_stealFlow) return;
+            _cameraInput.SetCarriedEggShakeTarget(null);
+            _egg = null;
+            _atPen = false;
+            _arrivalStarted = false;
+            State = Phase.Selecting;
+            _action.gameObject.SetActive(false);
+            _countdown.gameObject.SetActive(false);
+            enabled = true;
+        }
         private void LateUpdate()
         {
             if (State == Phase.Carrying) UpdateHeldEggRotation();

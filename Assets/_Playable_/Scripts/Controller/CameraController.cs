@@ -107,8 +107,9 @@ namespace Playable
                 _tutorialViewElapsed += Time.deltaTime;
                 float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_tutorialViewElapsed / _tutorialRiseSeconds));
                 _pitch = Mathf.Lerp(_tutorialStartPitch, Mathf.Clamp(32f, _pitchMin, _pitchMax), t);
+                // Keep the authored follow distance; only tilt/raise for the overview.
                 Vector3 raisedOffset = new Vector3(_tutorialStartOffset.x,
-                    Mathf.Max(_tutorialStartOffset.y, 3f), Mathf.Min(_tutorialStartOffset.z, -10f));
+                    Mathf.Max(_tutorialStartOffset.y, 3f), _tutorialStartOffset.z);
                 _thirdPersonOffset = Vector3.Lerp(_tutorialStartOffset, raisedOffset, t);
                 if (t >= 1f) _raisingTutorialView = false;
             }

@@ -11,9 +11,13 @@ namespace Playable
         [SerializeField] private bool _eggRaisingMode;
         [SerializeField] private bool _stealAndHatchMode;
         [SerializeField] private FailPanel _stealHatchCta;
+        [SerializeField] private StealHatchController _stealHatch;
+        [SerializeField, Min(0)] private int _stealRetries = 1;
         private bool _storeOpened;
         public bool HasEnded => _gameEnded;
         public bool IsStealAndHatchMode => _stealAndHatchMode;
+        public bool CanRetrySteal => _stealAndHatchMode && !_gameEnded && _stealHatch != null &&
+                                     _failPanel != null && _retryCount < _stealRetries;
         public event System.Action GameplayEnded;
 
         [SerializeField] private HomeRewardPopup _homeRewardPopup;
@@ -113,6 +117,15 @@ namespace Playable
         public void CompleteStealAndHatch(bool caught)
         {
             if (_gameEnded) return;
+            if (caught && CanRetrySteal)
+            {
+                // First catch: offer a retry instead of ending the playable.
+                CancelPendingEnd();
+                if (_stealHatchCta != null) _stealHatchCta.gameObject.SetActive(false);
+                _failPanel.transform.SetAsLastSibling();
+                _failPanel.Show();
+                return;
+            }
             CancelPendingEnd();
             NotifyGameEnded();
             _btnBlock.gameObject.SetActive(true);
@@ -253,6 +266,22 @@ namespace Playable
                 return;
             }
             if (_failPanel == null || !_failPanel.gameObject.activeSelf) return;
+            if (_stealAndHatchMode)
+            {
+                if (!CanRetrySteal)
+                {
+                    EndGame();
+                    ShowCTA();
+                    return;
+                }
+                _retryCount++;
+                _failPanel.gameObject.SetActive(false);
+                _btnBlock.gameObject.SetActive(false);
+                _quantityEvent = 0;
+                _stealHatch.ResetForRetry();
+                CountdownEndGame();
+                return;
+            }
             if (_retryCount >= 3)
             {
                 EndGame();

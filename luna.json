@@ -1,8 +1,8 @@
 {
     "version": "7.2.0",
     "projectId": "e0c7d7b99f381904ba55b26de53e9500",
-    "applicationID": 43297,
-    "creativeName": "C1_2611_HuyNQ_SAEHR_V12_NgocNDL",
+    "applicationID": 43685,
+    "creativeName": "C1_2612_HuyNQ_OBP_V16_ThuyLH",
     "pgServer": "EU",
     "window": {
         "‐⁘": true
@@ -37733,7 +37733,7 @@
                     },
                     {
                         "name": "HasEnded#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "CompleteStealAndHatch",
@@ -37750,6 +37750,10 @@
                     {
                         "name": "EnableStoreClickBlocker",
                         "excluded": false
+                    },
+                    {
+                        "name": "CanRetrySteal#get",
+                        "excluded": true
                     }
                 ]
             },
@@ -38950,6 +38954,14 @@
                     {
                         "name": "CountMovementPress",
                         "excluded": false
+                    },
+                    {
+                        "name": "HasMoveInput#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsRunning#get",
+                        "excluded": false
                     }
                 ]
             },
@@ -39520,6 +39532,10 @@
                     {
                         "name": "ReleaseArrivalCamera",
                         "excluded": false
+                    },
+                    {
+                        "name": "CancelStolenEgg",
+                        "excluded": true
                     }
                 ]
             },
@@ -39706,6 +39722,18 @@
                     {
                         "name": "IsPlayerSafeAtHome#get",
                         "excluded": false
+                    },
+                    {
+                        "name": "TotalEggs#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CollectedCount#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ResetForRetry",
+                        "excluded": true
                     }
                 ]
             },
@@ -41225,6 +41253,54 @@
                     },
                     {
                         "name": "GetMotorTorque",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Playable.DownloadButton",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Start",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnClick",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Playable.EggCounterHud",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Start",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Refresh",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
                         "excluded": true
                     }
                 ]

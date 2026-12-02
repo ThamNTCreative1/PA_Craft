@@ -26,6 +26,9 @@ namespace Playable
         [SerializeField] private AudioClip _stealSound, _failSound;
         private Egg _candidate;
         private int _stolen;
+        private int _collected;
+        [SerializeField, Min(1)] private int _eggsToWin = 3;
+        private bool _chasePending;
         [SerializeField, Min(0f)] private float _afterHatchDelay = 2f;
         [SerializeField, Min(.1f)] private float _departureSpeed = 5f;
         private float _departureElapsed;
@@ -51,6 +54,8 @@ namespace Playable
         }
         public Phase State { get; private set; }
         public int StolenCount => _stolen;
+        public int TotalEggs => _eggsToWin;
+        public int CollectedCount => _collected;
 
         private void OnEnable()
         {
@@ -58,8 +63,15 @@ namespace Playable
                 ShowStealTitle(true);
         }
 
+        private Vector3 _playerStartPosition, _guardStartPosition;
+        private Quaternion _playerStartRotation, _guardStartRotation;
+
         private void Start()
         {
+            _playerStartPosition = _player.transform.position;
+            _playerStartRotation = _player.transform.rotation;
+            _guardStartPosition = _guard.transform.position;
+            _guardStartRotation = _guard.transform.rotation;
             State = Phase.Seeking;
             _guard.BindHomeSafety(this);
             foreach (var egg in _eggs) egg.BindPlayer(_player);
@@ -105,9 +117,17 @@ namespace Playable
                 _action.gameObject.SetActive(available);
                 _tutorial.SetStealHintVisible(available);
             }
-            else if (State == Phase.Escaping && insideHome)
+            else if (State == Phase.Escaping && _chasePending && !insideHome && _player.IsRunning)
             {
+                // The guard's head-start countdown begins once the thief starts running back.
+                _chasePending = false;
+                _guard.StartChasing(_player.transform);
+            }
+            if (State == Phase.Escaping && insideHome)
+            {
+                _chasePending = false;
                 State = Phase.Raising;
+                _collected++;
                 _guard.ReturnToNest();
                 _runTitle.SetActive(false);
             }
@@ -147,15 +167,9 @@ namespace Playable
             ShowStealTitle(false);
             _action.gameObject.SetActive(false);
             if (AudioManager.Instance != null) AudioManager.Instance.PlayOneShot(_stealSound);
-            if (_stolen >= 2)
-            {
-                State = Phase.Ending;
-                GameManager.Instance.CompleteStealAndHatch(false);
-                return;
-            }
             State = Phase.Escaping;
             _raising.BeginStolenEgg(egg);
-            _guard.StartChasing(_player.transform);
+            _chasePending = true;
             _runTitle.SetActive(true);
             _line.StartDraw(_homeGate, _player.transform);
         }
@@ -163,6 +177,12 @@ namespace Playable
         private void Hatched()
         {
             if (State == Phase.Ending) return;
+            if (_collected >= _eggsToWin)
+            {
+                State = Phase.Ending;
+                GameManager.Instance.CompleteStealAndHatch(false);
+                return;
+            }
             State = Phase.LeavingHome;
             _candidate = null;
             _departureElapsed = 0f;
@@ -242,14 +262,45 @@ namespace Playable
         {
             if (State != Phase.Escaping) return;
             // Returning home wins the same-frame race with a contact at the gate.
-            if (InsideHome()) { _guard.ReturnToNest(); State = Phase.Raising; return; }
+            if (InsideHome()) { _guard.ReturnToNest(); State = Phase.Raising; _collected++; _runTitle.SetActive(false); return; }
             if (_blood != null) _blood.Show();
             if (AudioManager.Instance != null) AudioManager.Instance.PlayOneShot(_failSound);
+            // Retry path keeps the game alive, so stop gameplay here instead of via GameplayEnded.
+            if (GameManager.Instance.CanRetrySteal) Freeze();
             GameManager.Instance.CompleteStealAndHatch(true);
+        }
+
+        // Called by GameManager when the player taps Retry after being caught.
+        public void ResetForRetry()
+        {
+            _chasePending = false;
+            if (_blood != null) _blood.Hide();
+            foreach (var egg in _eggs)
+            {
+                if (egg == null || !egg.IsHeld) continue;
+                egg.ResetEgg();
+                _stolen = Mathf.Max(0, _stolen - 1);
+            }
+            _raising.CancelStolenEgg();
+            _player.ResetPlayer(_playerStartPosition, _playerStartRotation);
+            _player.IsWorking = true;
+            _guard.ResetMonster(_guardStartPosition, _guardStartRotation);
+            _camera.enabled = true;
+            _camera.SetChaseShake(false);
+            _camera.SetCinematicLookTarget(null);
+            _candidate = null;
+            State = Phase.Seeking;
+            _runTitle.SetActive(false);
+            ShowStealTitle(true);
+            _tutorial.HideAll();
+            _tutorial.ShowMovementTutorial();
+            _line.StopDraw();
+            GuideToNextEgg();
         }
 
         private void Freeze()
         {
+            _chasePending = false;
             _player.EndCinematicMovement();
             _camera.SetCinematicLookTarget(null);
             State = Phase.Ending;

@@ -129,7 +129,7 @@ public static class StealHatchSceneSetup
             var monster = root.AddComponent<Monster>();
             Set(monster, "_animator", animator); Set(monster, "_sleepUntilEggTaken", false);
             Set(monster, "_isWalkingParam", "IsWalk"); Set(monster, "_moveSpeed", 54f);
-            Set(monster, "_patrolSpeed", 3f); Set(monster, "_chaseDelay", 2f);
+            Set(monster, "_patrolSpeed", 3f); Set(monster, "_chaseDelay", 1f);
             Set(monster, "_patrolAnimationSpeed", 2.4f); Set(monster, "_runAnimationSpeed", 1.6f);
             Set(monster, "_patrolRadii", new Vector2(13, 4));
             Set(monster, "_patrolWalkDuration", new Vector2(6, 9));

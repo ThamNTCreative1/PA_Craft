@@ -52,6 +52,7 @@ namespace Playable
         private Rigidbody _playerBody;
         private bool _initialized;
         private bool _started;
+        private bool _chasePending;
         private int _homeRouteIndex;
         private float _failPanelTimer;
         private bool _failPanelShown;
@@ -134,6 +135,11 @@ namespace Playable
             CheckFinishFlag();
             if (State == GameState.Won) return;
             UpdateHomeRoute();
+            if (State == GameState.Escaping && _chasePending && _player.IsRunning && !IsPlayerAtHome())
+            {
+                _chasePending = false;
+                _monster.StartChasing(_playerTransform);
+            }
         }
 
         private void CheckFinishFlag()
@@ -209,7 +215,7 @@ namespace Playable
 
             _player.SetCarryingEgg(true);
             SetActiveIfChanged(_title, false);
-            _monster.StartChasing(_playerTransform);
+            _chasePending = true;
             SetState(GameState.Escaping);
             CheckFinishFlag();
         }
@@ -223,6 +229,7 @@ namespace Playable
             _failPanelShown = false;
             if (_bloodOverlay != null) _bloodOverlay.Hide();
             _homeEnteredAt = -1f;
+            _chasePending = false;
             _homeRouteIndex = 0;
             if (GameManager.Instance != null) GameManager.Instance.ResetGameplayCtas();
             SetActiveIfChanged(_title, true);
