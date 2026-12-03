@@ -26,14 +26,16 @@ namespace Saeeh
         [SerializeField] private GameObject penPetInfo;
         [SerializeField] private WorldBillboard labelView, penInfoView;
         [SerializeField] private OriginalMapBindings mapBindings;
-        [SerializeField] private LineRenderer tutorialDirection;
+        [SerializeField] private MeshRenderer tutorialDirection;
         [SerializeField] private SpriteRenderer tutorialMarker;
-        internal void GuideTo(Vector3 destination, ModelView egg = null)
+        [SerializeField] private Vector3 tutorialSafePoint = new Vector3(0f, 0f, 24.61f);
+        internal Vector3 TutorialSafePoint => tutorialSafePoint;
+        internal void GuideTo(Vector3 destination, ModelView egg = null, float markerHeight = 2.5f)
         {
             tutorialMarker.enabled = true;
             var marker = tutorialMarker.transform;
             marker.rotation = Session.GameplayCamera.transform.rotation;
-            float height = Mathf.Max(2.5f, destination.y + 1f);
+            float height = markerHeight;
             if (egg)
             {
                 float top = destination.y;
@@ -43,12 +45,17 @@ namespace Saeeh
             }
             marker.position = new Vector3(destination.x, height + 0.25f * Mathf.Sin(2f * Time.time), destination.z);
             Vector3 start = Session.player.transform.position;
-            // The flat map tiles top out at Y=0.05. Keep the strip just above them even during jumps.
-            start.y = 0.055f;
+            // Keep the strip on the ground plane, including when the player jumps.
+            start.y = 0.075f;
             destination.y = start.y;
-            tutorialDirection.SetPosition(0, start);
-            tutorialDirection.SetPosition(1, destination);
-            tutorialDirection.enabled = (destination - start).sqrMagnitude > 0.04f;
+            Vector3 direction = destination - start;
+            float length = direction.magnitude;
+            tutorialDirection.enabled = length > 0.2f;
+            if (!tutorialDirection.enabled) return;
+            Transform strip = tutorialDirection.transform;
+            strip.SetPositionAndRotation((start + destination) * 0.5f,
+                Quaternion.LookRotation(Vector3.up, Vector3.Cross(Vector3.up, direction)));
+            strip.localScale = new Vector3(length, 1.3f, 1f);
         }
         internal void HideDirection()
         {
@@ -317,17 +324,15 @@ namespace Saeeh
             }
             return false;
         }
-        public WorldEgg NearestEgg(Vector3 p, float range)
+        public WorldEgg NearestEgg(Vector3 p, float range, int zone = -1)
         {
             WorldEgg best = null;
             foreach (WorldEgg egg in eggs)
-                if (egg != null && !egg.returning && egg.carrier == null) { float distance = Vector3.Distance(p, egg.transform.position); if (distance < range) { range = distance; best = egg; } }
+                if (egg != null && (zone < 0 || egg.zone == zone) && !egg.returning && egg.carrier == null) { float distance = Vector3.Distance(p, egg.transform.position); if (distance < range) { range = distance; best = egg; } }
             return best;
         }
         private readonly List<PenItemDisplay> incubators = new List<PenItemDisplay>();
-        internal Vector3 TutorialEggPosition => incubators.Count > 0
-            ? incubators[0].model.transform.position + Vector3.up * 0.5f : penPosition;
-        internal ModelView TutorialEggModel => incubators.Count > 0 ? incubators[0].model : null;
+        internal PenItemDisplay TutorialIncubator => incubators.Find(egg => egg.item.tutorialEgg);
         private readonly Dictionary<OwnedItem, PetWanderAgent> penPets = new Dictionary<OwnedItem, PetWanderAgent>();
 
         internal PenItemDisplay ReadyEggNearby(Vector3 position)

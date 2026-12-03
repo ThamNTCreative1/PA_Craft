@@ -7,6 +7,7 @@ namespace Saeeh
     public partial class GameController : MonoBehaviour
     {
         [SerializeField] private Camera gameplayCamera;
+        [SerializeField] internal EggCamera tutorialCamera;
         internal Camera GameplayCamera => gameplayCamera;
         public EggGameData catalog;
         public EggWorld world;
@@ -42,8 +43,6 @@ namespace Saeeh
         private const float TutorialRunDuration = 3f;
         private float tutorialRunTime;
         internal float TutorialRunProgress => Mathf.Clamp01(tutorialRunTime / TutorialRunDuration);
-        private float treadmillHintAt;
-        internal bool WaitingForTreadmillHint => Progress.tutorial == 3 && Time.time < treadmillHintAt;
         public int Capacity { get { return Data.bases[Mathf.Clamp(Progress.baseLevel, 0, Data.bases.Length - 1)].capacity; } }
         public int Occupied { get { return Progress.items.FindAll(p => p.state == ItemState.EquippedPet).Count; } }
         public double Income
@@ -109,7 +108,6 @@ namespace Saeeh
                         Progress.tutorial = 4;
                         if (world.MapBindings) world.MapBindings.RevealTreadmillBoard();
                         Changed();
-                        hud.playworks.TutorialCompleted();
                     }
                 }
             }
@@ -155,7 +153,7 @@ namespace Saeeh
             Progress.items.Add(item); Progress.delivered++;
             world.eggs.Remove(egg);
             player.SelectPocketItem(item, egg.transform);
-            if (Progress.tutorial == 0) Progress.tutorial = 1;
+            if (Progress.tutorial == 0 && egg.zone == 0) Progress.tutorial = 1;
             Notify("Egg secured! Take it to your nest."); Changed();
         }
         public bool Place(OwnedItem item)
@@ -193,9 +191,8 @@ namespace Saeeh
                 foreach (string id in zone.petIds) if (!Progress.discovered.Contains(id)) complete = false;
                 if (complete) Progress.completedZones.Add(zone.index);
             }
-            if (Progress.tutorial == 2)
+            if (Progress.tutorial == 2 && item.tutorialEgg)
             {
-                treadmillHintAt = Time.time + 1f;
                 Progress.tutorial = 3;
             }
             Changed();
@@ -288,9 +285,13 @@ namespace Saeeh
         public bool UpgradeTreadmill()
         {
             int next = Progress.treadmill + 1;
-            if (next >= Data.treadmills.Length || !Spend(Data.treadmills[next].cost)) { PlayEffect(upgradeFail); return false; }
+            if (next >= Data.treadmills.Length || (Progress.tutorial != 4 && !Spend(Data.treadmills[next].cost))) { PlayEffect(upgradeFail); return false; }
             PlayEffect(upgradeSuccess);
             Progress.treadmill = next;
+            bool completedTutorial = Progress.tutorial == 4;
+            if (completedTutorial) Progress.tutorial = 5;
+            if (world.MapBindings) world.MapBindings.Refresh();
+            if (completedTutorial) hud.playworks.TutorialCompleted();
             Notify("Treadmill upgraded!"); Changed(); return true;
         }
         public bool UpgradeBase()

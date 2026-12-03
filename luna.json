@@ -2,7 +2,7 @@
     "version": "7.2.0",
     "projectId": "9585fa2e23a427b498f8c2bdf967c6a9",
     "applicationID": 44548,
-    "creativeName": "C1_2611_TamNTM_SAEEH_V01_DungNV",
+    "creativeName": "C1_2612_TamNTM_SAEEH_V02_DungNV",
     "pgServer": "EU",
     "window": {
         "‐⁘": true
@@ -1472,10 +1472,6 @@
                 "excluded": true
             },
             {
-                "name": "UnityEngine.AnimationState",
-                "excluded": true
-            },
-            {
                 "name": "UnityEngine.AnimatorClipInfo",
                 "excluded": true
             },
@@ -1681,10 +1677,6 @@
             },
             {
                 "name": "UnityEngine.Profiling.Profiler",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.PropertyHelper",
                 "excluded": true
             },
             {
@@ -2173,10 +2165,6 @@
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Components.TrailRenderer",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.Animation",
                 "excluded": true
             },
             {
@@ -3425,7 +3413,7 @@
             },
             {
                 "name": "UnityEngine.AnimationEvent",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.AnimationEventSource",
@@ -3457,7 +3445,7 @@
             },
             {
                 "name": "UnityEngine.AnimationState.FadeType",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.AnimatorControllerParameterType",
@@ -14863,7 +14851,7 @@
                     },
                     {
                         "name": "LerpAngle",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "EllipseClampTo",
@@ -18159,7 +18147,7 @@
                     },
                     {
                         "name": "OnDidApplyAnimationProperties",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -19671,7 +19659,7 @@
                     },
                     {
                         "name": "color#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
@@ -19807,7 +19795,7 @@
                     },
                     {
                         "name": "OnDidApplyAnimationProperties",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnTransformParentChanged",
@@ -20107,7 +20095,7 @@
                     },
                     {
                         "name": "OnDidApplyAnimationProperties",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "CalculateLayoutInputHorizontal",
@@ -27653,7 +27641,7 @@
                     },
                     {
                         "name": "alpha#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "interactable#get",
@@ -31826,6 +31814,10 @@
                     {
                         "name": "LimitAxis",
                         "excluded": false
+                    },
+                    {
+                        "name": "ShowSafeZone",
+                        "excluded": false
                     }
                 ]
             },
@@ -31977,7 +31969,7 @@
                     },
                     {
                         "name": "UpgradeTreadmill",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "UpgradeBase",
@@ -32021,10 +32013,6 @@
                     },
                     {
                         "name": "TutorialRunProgress#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "WaitingForTreadmillHint#get",
                         "excluded": false
                     },
                     {
@@ -32224,19 +32212,11 @@
                         "excluded": false
                     },
                     {
-                        "name": "RecordCameraRotation",
-                        "excluded": false
-                    },
-                    {
-                        "name": "RecordJump",
-                        "excluded": false
-                    },
-                    {
-                        "name": "StartHint",
-                        "excluded": false
-                    },
-                    {
                         "name": "RefreshTutorialHand",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowTutorialHand",
                         "excluded": false
                     }
                 ]
@@ -32372,14 +32352,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "TutorialEggPosition#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TutorialEggModel#get",
-                        "excluded": false
-                    },
-                    {
                         "name": "GuideTo",
                         "excluded": false
                     },
@@ -32401,6 +32373,14 @@
                     },
                     {
                         "name": "RevealPet",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TutorialSafePoint#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TutorialIncubator#get",
                         "excluded": false
                     }
                 ]
@@ -34146,6 +34126,14 @@
                     {
                         "name": "NearbyPage",
                         "excluded": false
+                    },
+                    {
+                        "name": "CanInteractWithTutorialBoard",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryTutorialUpgrade",
+                        "excluded": false
                     }
                 ]
             },
@@ -34860,6 +34848,214 @@
                     {
                         "name": "GetLayoutProperty$1",
                         "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.AnimationState",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "length#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "name#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "name#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "normalizedTime#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "normalizedTime#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddTime",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Rewind",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Stoped",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Fade",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.PropertyHelper",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "SetColor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetStruct",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetClass",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.Animation",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "clip#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "clip#set",
+                        "excluded": false
+                    },
+                    {
+                        "name": "clips#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "clips#set",
+                        "excluded": false
+                    },
+                    {
+                        "name": "wrapMode#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "wrapMode#set",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getItem",
+                        "excluded": true
+                    },
+                    {
+                        "name": "IsPlaying",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetEnumerator",
+                        "excluded": true
+                    },
+                    {
+                        "name": "AddClip",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Play",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Play$1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateClipWrapMode",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Stop",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Stop$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Rewind",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddTime",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TriggerEvents",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Sample",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnEnable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CrossFade",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "HandTutMoveJoyStick",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OrbitRadius",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnEnable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ResetHand",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnHandHoldComplete",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
                     }
                 ]
             }

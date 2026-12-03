@@ -17,6 +17,21 @@ namespace Saeeh
         private Vector3 pivot;
         private float desiredPitch;
 
+        private bool safeZoneShown;
+        private float focusTime, focusYaw, focusPitch;
+        internal bool ShowingSafeZone { get; private set; }
+
+        internal void ShowSafeZone(Vector3 point)
+        {
+            if (safeZoneShown) return;
+            safeZoneShown = true;
+            ShowingSafeZone = true;
+            focusTime = 0f;
+            Vector3 delta = point + Vector3.up * 0.3f - (target.position + Vector3.up * 3.45f);
+            focusYaw = Mathf.Atan2(delta.x, delta.z) * Mathf.Rad2Deg;
+            focusPitch = Mathf.Clamp(-Mathf.Atan2(delta.y, new Vector2(delta.x, delta.z).magnitude) * Mathf.Rad2Deg, -7f, 80f);
+        }
+
         private void Start()
         {
             sceneCamera.depthTextureMode |= DepthTextureMode.Depth;
@@ -30,7 +45,7 @@ namespace Saeeh
         {
             if (!target) return;
             Vector2 look = lookArea ? lookArea.ConsumeDelta() : Vector2.zero;
-            if (!hud || !hud.MenuOpen)
+            if (!ShowingSafeZone && (!hud || !hud.MenuOpen))
             {
                 if (Input.GetMouseButton(1))
                     look += new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y")) * 3f;
@@ -40,11 +55,16 @@ namespace Saeeh
 
             float dt = Time.deltaTime;
             float minPitch = Mathf.Lerp(-12f, -7f, Mathf.InverseLerp(1f, 25f, distance));
-            float previousPitch = pitch;
+            float focus = 0f;
+            if (ShowingSafeZone)
+            {
+                focusTime += dt;
+                if (focusTime >= 2.5f) yaw = focusYaw;
+                focus = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(Mathf.Min(focusTime, 3.5f - focusTime)));
+                if (focusTime >= 3.5f) ShowingSafeZone = false;
+            }
             pitch = Mathf.Clamp(desiredPitch, minPitch, 80f);
-            if (hud && !hud.MenuOpen && look.sqrMagnitude > 0f)
-                hud.RecordCameraRotation(Mathf.Abs(look.x) + Mathf.Abs(pitch - previousPitch));
-            pivot = Vector3.Lerp(pivot, target.position + Vector3.up * 1.45f, 1f - Mathf.Exp(-18f * dt));
+            pivot = Vector3.Lerp(pivot, target.position + Vector3.up * (1.45f + 2f * focus), 1f - Mathf.Exp(-18f * dt));
             // Keep the near plane inside too, including in landscape.
             float halfHeight = sceneCamera.nearClipPlane * Mathf.Tan(sceneCamera.fieldOfView * Mathf.Deg2Rad * 0.5f);
             float margin = Mathf.Max(0.25f, sceneCamera.nearClipPlane + halfHeight * Mathf.Max(1f, sceneCamera.aspect));
@@ -58,9 +78,9 @@ namespace Saeeh
                 if (Mathf.Abs(pivot.x - corridorX) <= pivot.z - entrance) pivot.x = corridorX;
                 else pivot.z = entrance;
             }
-            Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
+            Quaternion rotation = Quaternion.Euler(Mathf.Lerp(pitch, focusPitch, focus), Mathf.LerpAngle(yaw, focusYaw, focus), 0f);
             Vector3 back = rotation * Vector3.back;
-            float radius = distance;
+            float radius = Mathf.Lerp(distance, Mathf.Max(12f, distance), focus);
             if (back.y < -0.0001f && pivot.y > 0.3f)
                 radius = Mathf.Clamp((pivot.y - 0.3f) / -back.y, 0.6f, radius);
             radius = LimitAxis(pivot.z, back.z, safeArea.yMin + margin, mapArea.yMax - margin, radius);

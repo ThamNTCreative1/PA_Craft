@@ -83,8 +83,9 @@ public static class GameplaySceneBuilder
         foreach (ShopDefinition p in balance.shop)
             if (p.kind == "Trails" && EggActor.IsPlayableTrail(p.id))
                 itemArt.Add(new ItemArt { id = p.id, prefab = AssetDatabase.LoadAssetAtPath<GameObject>(p.visualPath) });
-        // The playable opens the download popup at the upgrade board.
+        // The tutorial upgrades the initial treadmill once before the board opens the download popup.
         itemArt.Add(new ItemArt { id = "treadmill_1", prefab = catalog.treadmillModel });
+        itemArt.Add(new ItemArt { id = "treadmill_2", prefab = StandardArtConverter.Prefab(balance.treadmills[1].visualPath) });
         catalog.itemArt = itemArt.ToArray();
         EditorUtility.SetDirty(catalog);
         var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
@@ -112,6 +113,8 @@ public static class GameplaySceneBuilder
         var camera = Camera.main; camera.transform.rotation = Quaternion.Euler(18, 20, 0); camera.transform.position = world.playerSpawn + Vector3.up * 1.45f - camera.transform.forward * 5; camera.fieldOfView = 60; camera.farClipPlane = 500; camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(0.46f, 0.73f, 0.88f);
         var follow = camera.gameObject.AddComponent<EggCamera>(); follow.target = player.transform; follow.distance = 5; follow.pitch = 18; follow.yaw = 20;
         var cameraSettings = new SerializedObject(follow);
+        sessionSettings.FindProperty("tutorialCamera").objectReferenceValue = follow;
+        sessionSettings.ApplyModifiedPropertiesWithoutUndo();
         cameraSettings.FindProperty("sceneCamera").objectReferenceValue = camera;
         cameraSettings.FindProperty("obstacles").objectReferenceValue = camera.GetComponent<CameraObstacleAvoider>();
         cameraSettings.FindProperty("hud").objectReferenceValue = session.hud;

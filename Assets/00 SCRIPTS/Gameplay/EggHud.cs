@@ -17,6 +17,8 @@ namespace Saeeh
         [SerializeField] private Button[] hudButtons;
         [SerializeField] private VirtualStick stick;
         [SerializeField] private HoldButton interact;
+        [SerializeField] private GameObject hatchIcon;
+        [SerializeField] private GameObject interactIcon;
         [SerializeField] private PortableLookArea lookArea;
         [SerializeField] private GameObject chaseWarning;
         [SerializeField] private RawImage chaseVignette;
@@ -34,16 +36,14 @@ namespace Saeeh
         private int lastRevision = -1;
         public bool MenuOpen { get { return (bagPanel && bagPanel.activeSelf) || FeaturePopupOpen || playworks.EndCardVisible; } }
         public Vector2 MoveInput { get { return stick != null ? stick.Value : Vector2.zero; } }
-        public bool InteractHeld { get { return interact != null && interact.Held; } }
-        public void ReleaseInteract() { if (interact != null) interact.Held = false; }
+        public bool InteractHeld => interact.Held;
+        public void ReleaseInteract() { interact.Held = false; }
         public void Initialize(GameController game)
         {
             session = game;
             playworks.Initialize(game);
             holdStroke = new Material(holdBar.material);
             holdBar.material = holdStroke;
-            if (tutorialHand.parent != root) tutorialHand.SetParent(root, false);
-            tutorialHand.SetAsLastSibling();
             foreach (var sprite in session.catalog.hudSprites) if (sprite) icons[sprite.name] = sprite;
             BindFullVersionPopup();
             Bind(hudButtons[0], () => Open("Settings"));
@@ -80,10 +80,10 @@ namespace Saeeh
             if (holdStroke) Destroy(holdStroke);
         }
 
-        private static void Bind(Button button, Action action)
+        private void Bind(Button button, Action action)
         {
             button.onClick.RemoveAllListeners();
-            button.onClick.AddListener(() => action());
+            button.onClick.AddListener(() => { if (!session.tutorialCamera.ShowingSafeZone) action(); });
         }
         private void Update()
         {

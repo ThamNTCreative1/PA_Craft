@@ -1,6 +1,6 @@
-if ( TRACE ) { TRACE( JSON.parse( '["CameraObstacleAvoider#init","CameraObstacleAvoider#Resolve","CameraObstacleAvoider#GetClearDistance","EggWorldInfo#SetRarity","EggWorldInfo#RarityName","EggWorldInfo#SetRemaining","LookAreaPassthrough#init","LookAreaPassthrough#OnPointerDown","LookAreaPassthrough#OnBeginDrag","LookAreaPassthrough#OnDrag","LookAreaPassthrough#OnPointerUp","LookAreaPassthrough#OnDisable","LunaController#EndCardVisible#get","LunaController#init","LunaController#Initialize","LunaController#Start","LunaController#OnDestroy","LunaController#OnInteractionPressed","LunaController#TryIncubateCTA","LunaController#RecordMovement","LunaController#TutorialCompleted","LunaController#TreadmillBoardRevealed","LunaController#EggHatched","LunaController#ShowEndCard","LunaController#OpenStore","PetIncomePopup#init","PetIncomePopup#Initialize","PetIncomePopup#LateUpdate","PetWanderAgent#init","PetWanderAgent#Reveal","PetWanderAgent#Configure","PetWanderAgent#Update","PetWanderAgent#PickTarget","PetWanderAgent#SetRunning","PortableLookArea#init","PortableLookArea#OnPointerDown","PortableLookArea#OnDrag","PortableLookArea#OnPointerUp","PortableLookArea#CancelPointer","PortableLookArea#ReleaseActivePointer","PortableLookArea#OnDisable","PortableLookArea#OnApplicationPause","PortableLookArea#OnApplicationFocus","PortableLookArea#IsInAllowedZone","PortableLookArea#ConsumeDelta","Saeeh.BalanceData#Pet","Saeeh.BalanceData#Tier","Saeeh.BalanceData#Speed","Saeeh.EggActor#init","Saeeh.EggActor#IsPlayableTrail","Saeeh.EggActor#PlayDust","Saeeh.EggActor#Speed#get","Saeeh.EggActor#MovementBounds#get","Saeeh.EggActor#PlacementSide#get","Saeeh.EggActor#Home#get","Saeeh.EggActor#IsSafe#get","Saeeh.EggActor#CarryPosition#get","Saeeh.EggActor#NearbyStealableEgg#get","Saeeh.EggActor#EggToPlace#get","Saeeh.EggActor#init","Saeeh.EggActor#SelectPocketItem","Saeeh.EggActor#Initialize","Saeeh.EggActor#ApplyCosmetics","Saeeh.EggActor#OnDisable","Saeeh.EggActor#Jump","Saeeh.EggActor#Update","Saeeh.EggActor#UpdateMovementDust","Saeeh.EggActor#UpdateAnimation","Saeeh.EggActor#LateUpdate","Saeeh.EggActor#PlayerMovement","Saeeh.EggActor#HandleInteraction","Saeeh.EggActor#PickUp","Saeeh.EggActor#Drop","Saeeh.EggActor#Hit","Saeeh.EggActor#UpdateKnockdown","Saeeh.EggActor#DisplayEgg","Saeeh.EggActor#BotMovement","Saeeh.EggActor#Direction","Saeeh.EggActor#Teleport","Saeeh.EggCamera#LimitAxis","Saeeh.EggCamera#init","Saeeh.EggCamera#Start","Saeeh.EggCamera#LateUpdate","Saeeh.EggGameData#Balance#get","Saeeh.EggGameData#Visual","Saeeh.EggGameData#PetView","Saeeh.EggGameData#ItemVisual","Saeeh.EggGameData#OnValidate","Saeeh.EggGuardian#init","Saeeh.EggGuardian#IsChasing","Saeeh.EggGuardian#Initialize","Saeeh.EggGuardian#Alert","Saeeh.EggGuardian#ReleaseTutorialHold","Saeeh.EggGuardian#Enqueue","Saeeh.EggGuardian#CanChase","Saeeh.EggGuardian#Recover","Saeeh.EggGuardian#ReturnHome","Saeeh.EggGuardian#Update","Saeeh.EggGuardian#UpdateVisuals","Saeeh.EggGuardian#Move","Saeeh.EggGuardian#OnDestroy","Saeeh.EggHud#init","Saeeh.EggHud#Bind","Saeeh.EggHud#Number","Saeeh.EggHud#Rarity","Saeeh.EggHud#AddDragEvent","Saeeh.EggHud#LookArea#get","Saeeh.EggHud#MenuOpen#get","Saeeh.EggHud#MoveInput#get","Saeeh.EggHud#InteractHeld#get","Saeeh.EggHud#FeaturePopupOpen#get","Saeeh.EggHud#init","Saeeh.EggHud#ToggleBag","Saeeh.EggHud#ReleaseInteract","Saeeh.EggHud#Initialize","Saeeh.EggHud#OnDropPressed","Saeeh.EggHud#OnDestroy","Saeeh.EggHud#Update","Saeeh.EggHud#RefreshChaseWarning","Saeeh.EggHud#Open","Saeeh.EggHud#RecordCameraRotation","Saeeh.EggHud#RecordJump","Saeeh.EggHud#StartHint","Saeeh.EggHud#InitializeBag","Saeeh.EggHud#ItemSprite","Saeeh.EggHud#UsePocket","Saeeh.EggHud#RefreshBag","Saeeh.EggHud#ShowBagCard","Saeeh.EggHud#ConfigureBagDrag","Saeeh.EggHud#UpdatePreview","Saeeh.EggHud#RefreshTutorialHand","Saeeh.EggHud#RefreshGameHud","Saeeh.EggHud#BindFullVersionPopup","Saeeh.EggHud#OpenEndWallPopup","Saeeh.EggHud#ShowFeaturePopup","Saeeh.EggHud#PlayPopupSound","Saeeh.EggHud#ClosePanels","Saeeh.EggProgress#init","Saeeh.EggProgress#init","Saeeh.EggWorld#init","Saeeh.EggWorld#ZoneCenter","Saeeh.EggWorld#ZoneColor","Saeeh.EggWorld#ResidentSpecies","Saeeh.EggWorld#EggPosition","Saeeh.EggWorld#MapBindings#get","Saeeh.EggWorld#TotalNests#get","Saeeh.EggWorld#TutorialEggPosition#get","Saeeh.EggWorld#TutorialEggModel#get","Saeeh.EggWorld#init","Saeeh.EggWorld#GuideTo","Saeeh.EggWorld#HideDirection","Saeeh.EggWorld#ContainsEggPosition","Saeeh.EggWorld#Update","Saeeh.EggWorld#Center","Saeeh.EggWorld#Nest","Saeeh.EggWorld#NestCount","Saeeh.EggWorld#Initialize","Saeeh.EggWorld#InitializePenPets","Saeeh.EggWorld#CreatePenPet","Saeeh.EggWorld#ConfigurePenPet","Saeeh.EggWorld#BuildEnvironment","Saeeh.EggWorld#NewDay","Saeeh.EggWorld#BeginNight","Saeeh.EggWorld#SpawnEgg","Saeeh.EggWorld#RemoveEgg","Saeeh.EggWorld#CanBotTake","Saeeh.EggWorld#NearestEgg","Saeeh.EggWorld#ReadyEggNearby","Saeeh.EggWorld#HatchNearby","Saeeh.EggWorld#RevealPet","Saeeh.EggWorld#RefreshPen","Saeeh.EggWorld#CreateEggVisual","Saeeh.EggWorld#Visual","Saeeh.EggWorld#Box","Saeeh.EggWorld#Sphere","Saeeh.EggWorld#Shape","Saeeh.EggWorld#Label","Saeeh.EggZoneLayout#init","Saeeh.EndWallRing#OnTriggerEnter","Saeeh.GameController#init","Saeeh.GameController#GameplayCamera#get","Saeeh.GameController#SoundEnabled#get","Saeeh.GameController#Data#get","Saeeh.GameController#PhaseRemaining#get","Saeeh.GameController#TutorialRunProgress#get","Saeeh.GameController#WaitingForTreadmillHint#get","Saeeh.GameController#Capacity#get","Saeeh.GameController#Occupied#get","Saeeh.GameController#Income#get","Saeeh.GameController#TrainingGain#get","Saeeh.GameController#CanClaimDaily#get","Saeeh.GameController#NextDaily#get","Saeeh.GameController#init","Saeeh.GameController#PlayEffect","Saeeh.GameController#PlayPlacementSound","Saeeh.GameController#ItemIncome","Saeeh.GameController#Awake","Saeeh.GameController#Start","Saeeh.GameController#Update","Saeeh.GameController#OnTreadmill","Saeeh.GameController#HatchDuration","Saeeh.GameController#SetNight","Saeeh.GameController#RefreshNightWallTimer","Saeeh.GameController#Deliver","Saeeh.GameController#Place","Saeeh.GameController#Hatch","Saeeh.GameController#TogglePet","Saeeh.GameController#PocketItem","Saeeh.GameController#MoveHotbarItem","Saeeh.GameController#FirstFreePocket","Saeeh.GameController#EquipBest","Saeeh.GameController#Sell","Saeeh.GameController#Fuse","Saeeh.GameController#Spend","Saeeh.GameController#UpgradeTreadmill","Saeeh.GameController#UpgradeBase","Saeeh.GameController#Notify","Saeeh.GameController#Changed","Saeeh.GameController#ClaimPetReward","Saeeh.GameController#BuyOrEquip","Saeeh.GameController#DailyAmount","Saeeh.GameController#DailyLabel","Saeeh.GameController#ClaimDaily","Saeeh.GameController#GrantPet","Saeeh.GameplayJson#Read","Saeeh.HoldButton#OnPointerDown","Saeeh.HoldButton#OnPointerUp","Saeeh.HoldButton#OnPointerExit","Saeeh.HoldButton#OnDisable","Saeeh.InventoryTabButton#SetSelected","Saeeh.InventoryTabButton#OnPointerDown","Saeeh.InventoryTabButton#OnPointerUp","Saeeh.InventoryTabButton#AnimateScale","Saeeh.InventoryTabButton#ScaleTo","Saeeh.InventoryTabButton#OnDisable","Saeeh.ModelView#CreateFall","Saeeh.ModelView#DisableColliders","Saeeh.ModelView#DisablePhysics","Saeeh.OriginalMapBindings#init","Saeeh.OriginalMapBindings#Near","Saeeh.OriginalMapBindings#SetText","Saeeh.OriginalMapBindings#init","Saeeh.OriginalMapBindings#NearUpgradeBoard","Saeeh.OriginalMapBindings#Initialize","Saeeh.OriginalMapBindings#RevealTreadmillBoard","Saeeh.OriginalMapBindings#AnimateBoardReveal","Saeeh.OriginalMapBindings#NearbyPage","Saeeh.OriginalMapBindings#Update","Saeeh.OriginalMapBindings#Refresh","Saeeh.OwnedItem#ctor","Saeeh.OwnedItem#$ctor1","Saeeh.PenItemDisplay#ShakeAngle","Saeeh.PenItemDisplay#Ready#get","Saeeh.PenItemDisplay#init","Saeeh.PenItemDisplay#SetFlash","Saeeh.PenItemDisplay#OnDestroy","Saeeh.PenItemDisplay#Initialize","Saeeh.PenItemDisplay#BeginHatch","Saeeh.PenItemDisplay#Update","Saeeh.PenItemDisplay#LateUpdate","Saeeh.PetArt#init","Saeeh.PlayNowPulse#init","Saeeh.PlayNowPulse#Awake","Saeeh.PlayNowPulse#OnEnable","Saeeh.PlayNowPulse#Update","Saeeh.PlayNowPulse#OnDisable","Saeeh.RecordedFall#init","Saeeh.RecordedFall#OnRecordedFloor#get","Saeeh.RecordedFall#init","Saeeh.RecordedFall#ctor","Saeeh.RecordedFall#Begin","Saeeh.RecordedFall#Sample","Saeeh.RecordedFall#RootStep","Saeeh.RecordedFall#Pose","Saeeh.RecordedFall#Restore","Saeeh.RecordedFall#Read","Saeeh.RecordedFall#VectorAt","Saeeh.RecordedFall#Rotation","Saeeh.VirtualStick#init","Saeeh.VirtualStick#OnPointerDown","Saeeh.VirtualStick#OnDrag","Saeeh.VirtualStick#OnPointerUp","Saeeh.VirtualStick#OnDisable","Saeeh.VirtualStick#ResetStick","Saeeh.WorldBillboard#Initialize","Saeeh.WorldBillboard#LateUpdate","Saeeh.WorldEgg#init","SkyCycle#init","SkyCycle#HourAfter","SkyCycle#SetSkyColor","SkyCycle#C","SkyCycle#DayGradient","SkyCycle#MakeGradient","SkyCycle#TimeOfDay#get","SkyCycle#TimeOfDay#set","SkyCycle#SunDirection#get","SkyCycle#init","SkyCycle#SetPhase","SkyCycle#Reset","SkyCycle#OnEnable","SkyCycle#LateUpdate","SkyCycle#OnDisable","SkyCycle#ApplyPetEmission","SkyCycle#Apply","TrailUVScroll#MaterialId#get","TrailUVScroll#ScrollSpeedX#get","TrailUVScroll#ScrollSpeedY#get","TrailUVScroll#init","TrailUVScroll#Start","TrailUVScroll#Update","TrailUVScroll#OnDestroy","TreadmillSpeedBurstEffect#Rotate","TreadmillSpeedBurstEffect#init","TreadmillSpeedBurstEffect#Play","TreadmillSpeedBurstEffect#Update","TreadmillSpeedBurstEffect#Acquire","TreadmillSpeedBurstEffect#EnsurePoolRoot","TreadmillSpeedBurstEffect#OnDisable","TreadmillSpeedBurstItem#init","TreadmillSpeedBurstItem#SetIconMaterial","TreadmillSpeedBurstItem#Awake","TreadmillSpeedBurstItem#Play","TreadmillSpeedBurstItem#Tick","TreadmillSpeedBurstItem#Recycle","TreadmillSpeedBurstItem#SetAlpha"]' ) ); }
+if ( TRACE ) { TRACE( JSON.parse( '["CameraObstacleAvoider#init","CameraObstacleAvoider#Resolve","CameraObstacleAvoider#GetClearDistance","EggWorldInfo#SetRarity","EggWorldInfo#RarityName","EggWorldInfo#SetRemaining","HandTutMoveJoyStick#init","HandTutMoveJoyStick#init","HandTutMoveJoyStick#OrbitRadius","HandTutMoveJoyStick#Awake","HandTutMoveJoyStick#OnEnable","HandTutMoveJoyStick#ResetHand","HandTutMoveJoyStick#OnHandHoldComplete","HandTutMoveJoyStick#Update","LookAreaPassthrough#init","LookAreaPassthrough#OnPointerDown","LookAreaPassthrough#OnBeginDrag","LookAreaPassthrough#OnDrag","LookAreaPassthrough#OnPointerUp","LookAreaPassthrough#OnDisable","LunaController#EndCardVisible#get","LunaController#init","LunaController#Initialize","LunaController#Start","LunaController#OnDestroy","LunaController#OnInteractionPressed","LunaController#TryIncubateCTA","LunaController#RecordMovement","LunaController#TutorialCompleted","LunaController#TreadmillBoardRevealed","LunaController#EggHatched","LunaController#ShowEndCard","LunaController#OpenStore","PetIncomePopup#init","PetIncomePopup#Initialize","PetIncomePopup#LateUpdate","PetWanderAgent#init","PetWanderAgent#Reveal","PetWanderAgent#Configure","PetWanderAgent#Update","PetWanderAgent#PickTarget","PetWanderAgent#SetRunning","PortableLookArea#init","PortableLookArea#OnPointerDown","PortableLookArea#OnDrag","PortableLookArea#OnPointerUp","PortableLookArea#CancelPointer","PortableLookArea#ReleaseActivePointer","PortableLookArea#OnDisable","PortableLookArea#OnApplicationPause","PortableLookArea#OnApplicationFocus","PortableLookArea#IsInAllowedZone","PortableLookArea#ConsumeDelta","Saeeh.BalanceData#Pet","Saeeh.BalanceData#Tier","Saeeh.BalanceData#Speed","Saeeh.EggActor#init","Saeeh.EggActor#IsPlayableTrail","Saeeh.EggActor#PlayDust","Saeeh.EggActor#Speed#get","Saeeh.EggActor#MovementBounds#get","Saeeh.EggActor#PlacementSide#get","Saeeh.EggActor#Home#get","Saeeh.EggActor#IsSafe#get","Saeeh.EggActor#CarryPosition#get","Saeeh.EggActor#NearbyStealableEgg#get","Saeeh.EggActor#EggToPlace#get","Saeeh.EggActor#init","Saeeh.EggActor#SelectPocketItem","Saeeh.EggActor#Initialize","Saeeh.EggActor#ApplyCosmetics","Saeeh.EggActor#OnDisable","Saeeh.EggActor#Jump","Saeeh.EggActor#Update","Saeeh.EggActor#UpdateMovementDust","Saeeh.EggActor#UpdateAnimation","Saeeh.EggActor#LateUpdate","Saeeh.EggActor#PlayerMovement","Saeeh.EggActor#HandleInteraction","Saeeh.EggActor#PickUp","Saeeh.EggActor#Drop","Saeeh.EggActor#Hit","Saeeh.EggActor#UpdateKnockdown","Saeeh.EggActor#DisplayEgg","Saeeh.EggActor#BotMovement","Saeeh.EggActor#Direction","Saeeh.EggActor#Teleport","Saeeh.EggCamera#LimitAxis","Saeeh.EggCamera#init","Saeeh.EggCamera#ShowSafeZone","Saeeh.EggCamera#Start","Saeeh.EggCamera#LateUpdate","Saeeh.EggGameData#Balance#get","Saeeh.EggGameData#Visual","Saeeh.EggGameData#PetView","Saeeh.EggGameData#ItemVisual","Saeeh.EggGameData#OnValidate","Saeeh.EggGuardian#init","Saeeh.EggGuardian#IsChasing","Saeeh.EggGuardian#Initialize","Saeeh.EggGuardian#Alert","Saeeh.EggGuardian#ReleaseTutorialHold","Saeeh.EggGuardian#Enqueue","Saeeh.EggGuardian#CanChase","Saeeh.EggGuardian#Recover","Saeeh.EggGuardian#ReturnHome","Saeeh.EggGuardian#Update","Saeeh.EggGuardian#UpdateVisuals","Saeeh.EggGuardian#Move","Saeeh.EggGuardian#OnDestroy","Saeeh.EggHud#init","Saeeh.EggHud#Number","Saeeh.EggHud#Rarity","Saeeh.EggHud#AddDragEvent","Saeeh.EggHud#LookArea#get","Saeeh.EggHud#MenuOpen#get","Saeeh.EggHud#MoveInput#get","Saeeh.EggHud#InteractHeld#get","Saeeh.EggHud#FeaturePopupOpen#get","Saeeh.EggHud#init","Saeeh.EggHud#ToggleBag","Saeeh.EggHud#ReleaseInteract","Saeeh.EggHud#Initialize","Saeeh.EggHud#OnDropPressed","Saeeh.EggHud#OnDestroy","Saeeh.EggHud#Bind","Saeeh.EggHud#Update","Saeeh.EggHud#RefreshChaseWarning","Saeeh.EggHud#Open","Saeeh.EggHud#InitializeBag","Saeeh.EggHud#ItemSprite","Saeeh.EggHud#UsePocket","Saeeh.EggHud#RefreshBag","Saeeh.EggHud#ShowBagCard","Saeeh.EggHud#ConfigureBagDrag","Saeeh.EggHud#UpdatePreview","Saeeh.EggHud#RefreshTutorialHand","Saeeh.EggHud#ShowTutorialHand","Saeeh.EggHud#RefreshGameHud","Saeeh.EggHud#BindFullVersionPopup","Saeeh.EggHud#OpenEndWallPopup","Saeeh.EggHud#ShowFeaturePopup","Saeeh.EggHud#PlayPopupSound","Saeeh.EggHud#ClosePanels","Saeeh.EggProgress#init","Saeeh.EggProgress#init","Saeeh.EggWorld#init","Saeeh.EggWorld#ZoneCenter","Saeeh.EggWorld#ZoneColor","Saeeh.EggWorld#ResidentSpecies","Saeeh.EggWorld#EggPosition","Saeeh.EggWorld#TutorialSafePoint#get","Saeeh.EggWorld#MapBindings#get","Saeeh.EggWorld#TotalNests#get","Saeeh.EggWorld#TutorialIncubator#get","Saeeh.EggWorld#init","Saeeh.EggWorld#GuideTo","Saeeh.EggWorld#HideDirection","Saeeh.EggWorld#ContainsEggPosition","Saeeh.EggWorld#Update","Saeeh.EggWorld#Center","Saeeh.EggWorld#Nest","Saeeh.EggWorld#NestCount","Saeeh.EggWorld#Initialize","Saeeh.EggWorld#InitializePenPets","Saeeh.EggWorld#CreatePenPet","Saeeh.EggWorld#ConfigurePenPet","Saeeh.EggWorld#BuildEnvironment","Saeeh.EggWorld#NewDay","Saeeh.EggWorld#BeginNight","Saeeh.EggWorld#SpawnEgg","Saeeh.EggWorld#RemoveEgg","Saeeh.EggWorld#CanBotTake","Saeeh.EggWorld#NearestEgg","Saeeh.EggWorld#ReadyEggNearby","Saeeh.EggWorld#HatchNearby","Saeeh.EggWorld#RevealPet","Saeeh.EggWorld#RefreshPen","Saeeh.EggWorld#CreateEggVisual","Saeeh.EggWorld#Visual","Saeeh.EggWorld#Box","Saeeh.EggWorld#Sphere","Saeeh.EggWorld#Shape","Saeeh.EggWorld#Label","Saeeh.EggZoneLayout#init","Saeeh.EndWallRing#OnTriggerEnter","Saeeh.GameController#init","Saeeh.GameController#GameplayCamera#get","Saeeh.GameController#SoundEnabled#get","Saeeh.GameController#Data#get","Saeeh.GameController#PhaseRemaining#get","Saeeh.GameController#TutorialRunProgress#get","Saeeh.GameController#Capacity#get","Saeeh.GameController#Occupied#get","Saeeh.GameController#Income#get","Saeeh.GameController#TrainingGain#get","Saeeh.GameController#CanClaimDaily#get","Saeeh.GameController#NextDaily#get","Saeeh.GameController#init","Saeeh.GameController#PlayEffect","Saeeh.GameController#PlayPlacementSound","Saeeh.GameController#ItemIncome","Saeeh.GameController#Awake","Saeeh.GameController#Start","Saeeh.GameController#Update","Saeeh.GameController#OnTreadmill","Saeeh.GameController#HatchDuration","Saeeh.GameController#SetNight","Saeeh.GameController#RefreshNightWallTimer","Saeeh.GameController#Deliver","Saeeh.GameController#Place","Saeeh.GameController#Hatch","Saeeh.GameController#TogglePet","Saeeh.GameController#PocketItem","Saeeh.GameController#MoveHotbarItem","Saeeh.GameController#FirstFreePocket","Saeeh.GameController#EquipBest","Saeeh.GameController#Sell","Saeeh.GameController#Fuse","Saeeh.GameController#Spend","Saeeh.GameController#UpgradeTreadmill","Saeeh.GameController#UpgradeBase","Saeeh.GameController#Notify","Saeeh.GameController#Changed","Saeeh.GameController#ClaimPetReward","Saeeh.GameController#BuyOrEquip","Saeeh.GameController#DailyAmount","Saeeh.GameController#DailyLabel","Saeeh.GameController#ClaimDaily","Saeeh.GameController#GrantPet","Saeeh.GameplayJson#Read","Saeeh.HoldButton#OnPointerDown","Saeeh.HoldButton#OnPointerUp","Saeeh.HoldButton#OnPointerExit","Saeeh.HoldButton#OnDisable","Saeeh.InventoryTabButton#SetSelected","Saeeh.InventoryTabButton#OnPointerDown","Saeeh.InventoryTabButton#OnPointerUp","Saeeh.InventoryTabButton#AnimateScale","Saeeh.InventoryTabButton#ScaleTo","Saeeh.InventoryTabButton#OnDisable","Saeeh.ModelView#CreateFall","Saeeh.ModelView#DisableColliders","Saeeh.ModelView#DisablePhysics","Saeeh.OriginalMapBindings#init","Saeeh.OriginalMapBindings#Near","Saeeh.OriginalMapBindings#SetText","Saeeh.OriginalMapBindings#init","Saeeh.OriginalMapBindings#NearUpgradeBoard","Saeeh.OriginalMapBindings#Initialize","Saeeh.OriginalMapBindings#CanInteractWithTutorialBoard","Saeeh.OriginalMapBindings#TryTutorialUpgrade","Saeeh.OriginalMapBindings#RevealTreadmillBoard","Saeeh.OriginalMapBindings#AnimateBoardReveal","Saeeh.OriginalMapBindings#NearbyPage","Saeeh.OriginalMapBindings#Update","Saeeh.OriginalMapBindings#Refresh","Saeeh.OwnedItem#ctor","Saeeh.OwnedItem#$ctor1","Saeeh.PenItemDisplay#ShakeAngle","Saeeh.PenItemDisplay#Ready#get","Saeeh.PenItemDisplay#init","Saeeh.PenItemDisplay#SetFlash","Saeeh.PenItemDisplay#OnDestroy","Saeeh.PenItemDisplay#Initialize","Saeeh.PenItemDisplay#BeginHatch","Saeeh.PenItemDisplay#Update","Saeeh.PenItemDisplay#LateUpdate","Saeeh.PetArt#init","Saeeh.PlayNowPulse#init","Saeeh.PlayNowPulse#Awake","Saeeh.PlayNowPulse#OnEnable","Saeeh.PlayNowPulse#Update","Saeeh.PlayNowPulse#OnDisable","Saeeh.RecordedFall#init","Saeeh.RecordedFall#OnRecordedFloor#get","Saeeh.RecordedFall#init","Saeeh.RecordedFall#ctor","Saeeh.RecordedFall#Begin","Saeeh.RecordedFall#Sample","Saeeh.RecordedFall#RootStep","Saeeh.RecordedFall#Pose","Saeeh.RecordedFall#Restore","Saeeh.RecordedFall#Read","Saeeh.RecordedFall#VectorAt","Saeeh.RecordedFall#Rotation","Saeeh.VirtualStick#init","Saeeh.VirtualStick#OnPointerDown","Saeeh.VirtualStick#OnDrag","Saeeh.VirtualStick#OnPointerUp","Saeeh.VirtualStick#OnDisable","Saeeh.VirtualStick#ResetStick","Saeeh.WorldBillboard#Initialize","Saeeh.WorldBillboard#LateUpdate","Saeeh.WorldEgg#init","SkyCycle#init","SkyCycle#HourAfter","SkyCycle#SetSkyColor","SkyCycle#C","SkyCycle#DayGradient","SkyCycle#MakeGradient","SkyCycle#TimeOfDay#get","SkyCycle#TimeOfDay#set","SkyCycle#SunDirection#get","SkyCycle#init","SkyCycle#SetPhase","SkyCycle#Reset","SkyCycle#OnEnable","SkyCycle#LateUpdate","SkyCycle#OnDisable","SkyCycle#ApplyPetEmission","SkyCycle#Apply","TrailUVScroll#MaterialId#get","TrailUVScroll#ScrollSpeedX#get","TrailUVScroll#ScrollSpeedY#get","TrailUVScroll#init","TrailUVScroll#Start","TrailUVScroll#Update","TrailUVScroll#OnDestroy","TreadmillSpeedBurstEffect#Rotate","TreadmillSpeedBurstEffect#init","TreadmillSpeedBurstEffect#Play","TreadmillSpeedBurstEffect#Update","TreadmillSpeedBurstEffect#Acquire","TreadmillSpeedBurstEffect#EnsurePoolRoot","TreadmillSpeedBurstEffect#OnDisable","TreadmillSpeedBurstItem#init","TreadmillSpeedBurstItem#SetIconMaterial","TreadmillSpeedBurstItem#Awake","TreadmillSpeedBurstItem#Play","TreadmillSpeedBurstItem#Tick","TreadmillSpeedBurstItem#Recycle","TreadmillSpeedBurstItem#SetAlpha"]' ) ); }
 /**
- * @version 1.0.9830.20253
+ * @version 1.0.9831.18353
  * @copyright anton
  * @compiler Bridge.NET 17.9.42-luna
  */
@@ -157,6 +157,130 @@ if ( TRACE ) { TRACE( "EggWorldInfo#SetRemaining", this ); }
         }
     });
     /*EggWorldInfo end.*/
+
+    /*HandTutMoveJoyStick start.*/
+    Bridge.define("HandTutMoveJoyStick", {
+        inherits: [UnityEngine.MonoBehaviour],
+        statics: {
+            fields: {
+                OriginalBackgroundWidth: 0,
+                PressEventTime: 0
+            },
+            ctors: {
+                init: function () {
+if ( TRACE ) { TRACE( "HandTutMoveJoyStick#init", this ); }
+
+                    this.OriginalBackgroundWidth = 243.2;
+                    this.PressEventTime = 0.483333319;
+                }
+            }
+        },
+        fields: {
+            hand: null,
+            handGroup: null,
+            handAnim: null,
+            demoKnob: null,
+            radius: 0,
+            startAngle: 0,
+            dragDuration: 0,
+            circleDuration: 0,
+            fadeDuration: 0,
+            loopDelay: 0,
+            center: null,
+            elapsed: 0,
+            dragging: false,
+            joystick: null
+        },
+        ctors: {
+            init: function () {
+if ( TRACE ) { TRACE( "HandTutMoveJoyStick#init", this ); }
+
+                this.center = new UnityEngine.Vector2();
+            }
+        },
+        methods: {
+            /*HandTutMoveJoyStick.OrbitRadius start.*/
+            OrbitRadius: function (joystickWidth) {
+if ( TRACE ) { TRACE( "HandTutMoveJoyStick#OrbitRadius", this ); }
+
+                return this.radius * joystickWidth / HandTutMoveJoyStick.OriginalBackgroundWidth;
+            },
+            /*HandTutMoveJoyStick.OrbitRadius end.*/
+
+            /*HandTutMoveJoyStick.Awake start.*/
+            Awake: function () {
+if ( TRACE ) { TRACE( "HandTutMoveJoyStick#Awake", this ); }
+
+                this.center = this.hand.anchoredPosition.$clone();
+                this.joystick = Bridge.cast(this.hand.parent, UnityEngine.RectTransform);
+            },
+            /*HandTutMoveJoyStick.Awake end.*/
+
+            /*HandTutMoveJoyStick.OnEnable start.*/
+            OnEnable: function () {
+if ( TRACE ) { TRACE( "HandTutMoveJoyStick#OnEnable", this ); }
+
+                this.ResetHand();
+                this.handAnim.Play$1(this.handAnim.clip.name);
+            },
+            /*HandTutMoveJoyStick.OnEnable end.*/
+
+            /*HandTutMoveJoyStick.ResetHand start.*/
+            ResetHand: function () {
+if ( TRACE ) { TRACE( "HandTutMoveJoyStick#ResetHand", this ); }
+
+                this.dragging = false;
+                this.elapsed = 0.0;
+                this.hand.anchoredPosition = this.center.$clone();
+                this.handGroup.alpha = 1.0;
+                this.demoKnob.SetActive(false);
+            },
+            /*HandTutMoveJoyStick.ResetHand end.*/
+
+            /*HandTutMoveJoyStick.OnHandHoldComplete start.*/
+            OnHandHoldComplete: function () {
+if ( TRACE ) { TRACE( "HandTutMoveJoyStick#OnHandHoldComplete", this ); }
+
+                if (this.dragging) {
+                    return;
+                }
+                this.dragging = true;
+                this.elapsed = 0.0;
+                this.demoKnob.SetActive(true);
+            },
+            /*HandTutMoveJoyStick.OnHandHoldComplete end.*/
+
+            /*HandTutMoveJoyStick.Update start.*/
+            Update: function () {
+if ( TRACE ) { TRACE( "HandTutMoveJoyStick#Update", this ); }
+
+                this.elapsed += UnityEngine.Time.deltaTime;
+                if (!this.dragging) {
+                    // Luna can skip a legacy AnimationEvent when advancing past it.
+                    if (this.elapsed >= HandTutMoveJoyStick.PressEventTime) {
+                        this.OnHandHoldComplete();
+                    }
+                    return;
+                }
+                var drag = Math.max(0, Math.min(1, this.elapsed / this.dragDuration));
+                var turn = Math.max(0, Math.min(1, (this.elapsed - this.dragDuration) / this.circleDuration));
+                var angle = (this.startAngle + 360.0 * turn) * UnityEngine.Mathf.Deg2Rad;
+                var orbit = this.OrbitRadius(this.joystick.rect.width);
+                this.hand.anchoredPosition = this.center.$clone().add( new pc.Vec2( Math.cos(angle), Math.sin(angle) ).scale( (orbit * drag * (2.0 - drag)) ) );
+                var fade = Math.max(0, Math.min(1, (this.elapsed - this.dragDuration - this.circleDuration) / this.fadeDuration));
+                this.handGroup.alpha = (1.0 - fade) * (1.0 - fade);
+                if (this.elapsed < this.dragDuration + this.circleDuration + this.fadeDuration + this.loopDelay) {
+                    return;
+                }
+                this.ResetHand();
+                this.handAnim.Play$1(this.handAnim.clip.name);
+            },
+            /*HandTutMoveJoyStick.Update end.*/
+
+
+        }
+    });
+    /*HandTutMoveJoyStick end.*/
 
     /*IAmAnEmptyScriptJustToMakeCodelessProjectsCompileProperty start.*/
     Bridge.define("IAmAnEmptyScriptJustToMakeCodelessProjectsCompileProperty", {
@@ -392,7 +516,7 @@ if ( TRACE ) { TRACE( "LunaController#OnInteractionPressed", this ); }
                 if (!open) {
                     return;
                 }
-                this.interactionButton.Held = false;
+                this.game.hud.ReleaseInteract();
                 this.OpenStore();
             },
             /*LunaController.OnInteractionPressed end.*/
@@ -1225,7 +1349,7 @@ if ( TRACE ) { TRACE( "Saeeh.EggActor#OnDisable", this ); }
             Jump: function () {
 if ( TRACE ) { TRACE( "Saeeh.EggActor#Jump", this ); }
 
-                if (this.grounded && this.StunRemaining <= 0) {
+                if (this.grounded && this.StunRemaining <= 0 && (this.isBot || !this.session.tutorialCamera.ShowingSafeZone)) {
                     this.jumpRequested = true;
                 }
             },
@@ -1267,7 +1391,6 @@ if ( TRACE ) { TRACE( "Saeeh.EggActor#Update", this ); }
                     this.verticalSpeed = Math.sqrt(75.6);
                     this.jumpRequested = false;
                     if (!this.isBot) {
-                        this.session.hud.RecordJump();
                         this.session.PlayEffect(this.session.jumpSound);
                     }
                 }
@@ -1385,7 +1508,7 @@ if ( TRACE ) { TRACE( "Saeeh.EggActor#PlayerMovement", this ); }
 
                 var input = new pc.Vec2( UnityEngine.Input.GetAxisRaw("Horizontal"), UnityEngine.Input.GetAxisRaw("Vertical") ).add( this.session.hud.MoveInput );
                 input = pc.Vec2.lengthClamp( input, 1 );
-                if (this.session.hud.MenuOpen) {
+                if (this.session.hud.MenuOpen || this.session.tutorialCamera.ShowingSafeZone) {
                     return pc.Vec3.ZERO.clone();
                 }
                 var cam = this.session.GameplayCamera.transform;
@@ -1414,6 +1537,10 @@ if ( TRACE ) { TRACE( "Saeeh.EggActor#HandleInteraction", this ); }
                     this.holdTime = 0;
                     this.HoldProgress = 0;
                     var mapBindings = this.session.world.MapBindings;
+                    if (UnityEngine.Object.op_Implicit(mapBindings) && mapBindings.TryTutorialUpgrade(this.transform.position)) {
+                        this.session.hud.ReleaseInteract();
+                        return;
+                    }
                     if (this.session.world.HatchNearby(this.transform.position)) {
                         this.session.hud.ReleaseInteract();
                         return;
@@ -1460,6 +1587,10 @@ if ( TRACE ) { TRACE( "Saeeh.EggActor#PickUp", this ); }
                 egg.carrier = this;
                 this.targetEgg = null;
                 this.session.world.guardians.getItem(egg.zone).Alert(this);
+                if (!this.isBot && this.session.Progress.tutorial === 0 && egg.zone === 0) {
+                    this.session.hud.ReleaseInteract();
+                    this.session.tutorialCamera.ShowSafeZone(this.session.world.TutorialSafePoint);
+                }
                 return true;
             },
             /*Saeeh.EggActor.PickUp end.*/
@@ -1701,7 +1832,12 @@ if ( TRACE ) { TRACE( "Saeeh.EggCamera#LimitAxis", this ); }
             safeArea: null,
             mapArea: null,
             pivot: null,
-            desiredPitch: 0
+            desiredPitch: 0,
+            safeZoneShown: false,
+            focusTime: 0,
+            focusYaw: 0,
+            focusPitch: 0,
+            ShowingSafeZone: false
         },
         ctors: {
             init: function () {
@@ -1718,6 +1854,22 @@ if ( TRACE ) { TRACE( "Saeeh.EggCamera#init", this ); }
             }
         },
         methods: {
+            /*Saeeh.EggCamera.ShowSafeZone start.*/
+            ShowSafeZone: function (point) {
+if ( TRACE ) { TRACE( "Saeeh.EggCamera#ShowSafeZone", this ); }
+
+                if (this.safeZoneShown) {
+                    return;
+                }
+                this.safeZoneShown = true;
+                this.ShowingSafeZone = true;
+                this.focusTime = 0.0;
+                var delta = point.$clone().add( pc.Vec3.UP.clone().clone().scale( 0.3 ) ).sub( (this.target.position.$clone().add( pc.Vec3.UP.clone().clone().scale( 3.45 ) )) );
+                this.focusYaw = Math.atan2(delta.x, delta.z) * UnityEngine.Mathf.Rad2Deg;
+                this.focusPitch = Math.max(-7.0, Math.min(-Math.atan2(delta.y, new pc.Vec2( delta.x, delta.z ).length()) * UnityEngine.Mathf.Rad2Deg, 80.0));
+            },
+            /*Saeeh.EggCamera.ShowSafeZone end.*/
+
             /*Saeeh.EggCamera.Start start.*/
             Start: function () {
 if ( TRACE ) { TRACE( "Saeeh.EggCamera#Start", this ); }
@@ -1742,7 +1894,7 @@ if ( TRACE ) { TRACE( "Saeeh.EggCamera#LateUpdate", this ); }
                     return;
                 }
                 var look = UnityEngine.Object.op_Implicit(this.lookArea) ? this.lookArea.ConsumeDelta() : pc.Vec2.ZERO.clone();
-                if (!UnityEngine.Object.op_Implicit(this.hud) || !this.hud.MenuOpen) {
+                if (!this.ShowingSafeZone && (!UnityEngine.Object.op_Implicit(this.hud) || !this.hud.MenuOpen)) {
                     if (UnityEngine.Input.GetMouseButton(1)) {
                         look = look.$clone().add( new pc.Vec2( UnityEngine.Input.GetAxis("Mouse X"), UnityEngine.Input.GetAxis("Mouse Y") ).scale( 3.0 ) );
                     }
@@ -1754,12 +1906,19 @@ if ( TRACE ) { TRACE( "Saeeh.EggCamera#LateUpdate", this ); }
 
                 var dt = UnityEngine.Time.deltaTime;
                 var minPitch = pc.math.lerp(-12.0, -7.0, pc.math.inverseLerp(1.0, 25.0, this.distance));
-                var previousPitch = this.pitch;
-                this.pitch = Math.max(minPitch, Math.min(this.desiredPitch, 80.0));
-                if (UnityEngine.Object.op_Implicit(this.hud) && !this.hud.MenuOpen && look.lengthSq() > 0.0) {
-                    this.hud.RecordCameraRotation(Math.abs(look.x) + Math.abs(this.pitch - previousPitch));
+                var focus = 0.0;
+                if (this.ShowingSafeZone) {
+                    this.focusTime += dt;
+                    if (this.focusTime >= 2.5) {
+                        this.yaw = this.focusYaw;
+                    }
+                    focus = pc.math.smoothstep(0.0, 1.0, Math.max(0, Math.min(1, UnityEngine.Mathf.Min(this.focusTime, 3.5 - this.focusTime))));
+                    if (this.focusTime >= 3.5) {
+                        this.ShowingSafeZone = false;
+                    }
                 }
-                this.pivot = new pc.Vec3().lerp( this.pivot, this.target.position.$clone().add( pc.Vec3.UP.clone().clone().scale( 1.45 ) ), 1.0 - UnityEngine.Mathf.Exp(-18.0 * dt) );
+                this.pitch = Math.max(minPitch, Math.min(this.desiredPitch, 80.0));
+                this.pivot = new pc.Vec3().lerp( this.pivot, this.target.position.$clone().add( pc.Vec3.UP.clone().clone().scale( (1.45 + 2.0 * focus) ) ), 1.0 - UnityEngine.Mathf.Exp(-18.0 * dt) );
                 // Keep the near plane inside too, including in landscape.
                 var halfHeight = this.sceneCamera.nearClipPlane * Math.tan(this.sceneCamera.fieldOfView * UnityEngine.Mathf.Deg2Rad * 0.5);
                 var margin = UnityEngine.Mathf.Max(0.25, this.sceneCamera.nearClipPlane + halfHeight * UnityEngine.Mathf.Max(1.0, this.sceneCamera.aspect));
@@ -1775,9 +1934,9 @@ if ( TRACE ) { TRACE( "Saeeh.EggCamera#LateUpdate", this ); }
                         this.pivot.z = entrance;
                     }
                 }
-                var rotation = new pc.Quat().setFromEulerAngles_Unity( this.pitch, this.yaw, 0.0 );
+                var rotation = new pc.Quat().setFromEulerAngles_Unity( pc.math.lerp(this.pitch, this.focusPitch, focus), UnityEngine.Mathf.LerpAngle(this.yaw, this.focusYaw, focus), 0.0 );
                 var back = rotation.transformVector( new pc.Vec3( 0, 0, -1 ) );
-                var radius = this.distance;
+                var radius = pc.math.lerp(this.distance, UnityEngine.Mathf.Max(12.0, this.distance), focus);
                 if (back.y < -0.0001 && this.pivot.y > 0.3) {
                     radius = Math.max(0.6, Math.min((this.pivot.y - 0.3) / -back.y, radius));
                 }
@@ -2220,25 +2379,15 @@ if ( TRACE ) { TRACE( "Saeeh.EggGuardian#OnDestroy", this ); }
 if ( TRACE ) { TRACE( "Saeeh.EggHud#init", this ); }
 
                     this.tutorialHints = System.Array.init([
-                        "Hold to Steal", 
-                        "Tap to Incubate", 
-                        "Tap to Hatch", 
-                        "Run on the treadmill"
+                        "Steal an egg", 
+                        "Place the Egg", 
+                        "Hatch your egg!", 
+                        "Run on the treadmill", 
+                        "Move to the upgrade board"
                     ], System.String);
                 }
             },
             methods: {
-                /*Saeeh.EggHud.Bind:static start.*/
-                Bind: function (button, action) {
-if ( TRACE ) { TRACE( "Saeeh.EggHud#Bind", this ); }
-
-                    button.onClick.RemoveAllListeners();
-                    button.onClick.AddListener(function () {
-                        action();
-                    });
-                },
-                /*Saeeh.EggHud.Bind:static end.*/
-
                 /*Saeeh.EggHud.Number:static start.*/
                 Number: function (value) {
 if ( TRACE ) { TRACE( "Saeeh.EggHud#Number", this ); }
@@ -2311,6 +2460,8 @@ if ( TRACE ) { TRACE( "Saeeh.EggHud#AddDragEvent", this ); }
             hudButtons: null,
             stick: null,
             interact: null,
+            hatchIcon: null,
+            interactIcon: null,
             lookArea: null,
             chaseWarning: null,
             chaseVignette: null,
@@ -2330,10 +2481,14 @@ if ( TRACE ) { TRACE( "Saeeh.EggHud#AddDragEvent", this ); }
             tutorialRunBar: null,
             dailyBadge: null,
             phaseFrame: null,
-            tutorialHand: null,
+            moveHand: null,
+            holdHand: null,
+            dropHand: null,
+            tapHand: null,
+            activeTutorialHand: null,
             moved: false,
-            tutorialRotation: 0,
-            tutorialJumped: false,
+            lastGuide: null,
+            guideStart: 0,
             bagPanel: null,
             blockPanel: null,
             tabFaces: null,
@@ -2379,7 +2534,7 @@ if ( TRACE ) { TRACE( "Saeeh.EggHud#MoveInput#get", this ); }
                 get: function () {
 if ( TRACE ) { TRACE( "Saeeh.EggHud#InteractHeld#get", this ); }
 
-                    return UnityEngine.MonoBehaviour.op_Inequality(this.interact, null) && this.interact.Held;
+                    return this.interact.Held;
                 }
             },
             FeaturePopupOpen: {
@@ -2422,9 +2577,7 @@ if ( TRACE ) { TRACE( "Saeeh.EggHud#ToggleBag", this ); }
             ReleaseInteract: function () {
 if ( TRACE ) { TRACE( "Saeeh.EggHud#ReleaseInteract", this ); }
 
-                if (UnityEngine.MonoBehaviour.op_Inequality(this.interact, null)) {
-                    this.interact.Held = false;
-                }
+                this.interact.Held = false;
             },
             /*Saeeh.EggHud.ReleaseInteract end.*/
 
@@ -2437,10 +2590,6 @@ if ( TRACE ) { TRACE( "Saeeh.EggHud#Initialize", this ); }
                 this.playworks.Initialize(game);
                 this.holdStroke = new UnityEngine.Material.$ctor1(this.holdBar.material);
                 this.holdBar.material = this.holdStroke;
-                if (UnityEngine.Component.op_Inequality(this.tutorialHand.parent, this.root)) {
-                    this.tutorialHand.SetParent(this.root, false);
-                }
-                this.tutorialHand.SetAsLastSibling();
                 $t = Bridge.getEnumerator(this.session.catalog.hudSprites);
                 try {
                     while ($t.moveNext()) {
@@ -2455,21 +2604,21 @@ if ( TRACE ) { TRACE( "Saeeh.EggHud#Initialize", this ); }
                     }
                 }
                 this.BindFullVersionPopup();
-                Saeeh.EggHud.Bind(this.hudButtons[0], Bridge.fn.bind(this, function () {
+                this.Bind(this.hudButtons[0], Bridge.fn.bind(this, function () {
                     this.Open("Settings");
                 }));
-                Saeeh.EggHud.Bind(this.hudButtons[1], Bridge.fn.bind(this, function () {
+                this.Bind(this.hudButtons[1], Bridge.fn.bind(this, function () {
                     this.Open("Daily");
                 }));
-                Saeeh.EggHud.Bind(this.hudButtons[2], Bridge.fn.bind(this, function () {
+                this.Bind(this.hudButtons[2], Bridge.fn.bind(this, function () {
                     this.session.player.Jump();
                 }));
-                Saeeh.EggHud.Bind(this.hudButtons[4], Bridge.fn.cacheBind(this, this.OnDropPressed));
-                Saeeh.EggHud.Bind(this.hudButtons[10], Bridge.fn.cacheBind(this, this.ToggleBag));
+                this.Bind(this.hudButtons[4], Bridge.fn.cacheBind(this, this.OnDropPressed));
+                this.Bind(this.hudButtons[10], Bridge.fn.cacheBind(this, this.ToggleBag));
                 this.InitializeBag();
                 for (var i = 0; i < this.bagTabs.length; i = (i + 1) | 0) {
                     var target = { v : this.bagPages[i] };
-                    Saeeh.EggHud.Bind(this.bagTabs[i], (function ($me, target) {
+                    this.Bind(this.bagTabs[i], (function ($me, target) {
                         return Bridge.fn.bind($me, function () {
                             if (!Bridge.referenceEquals(this.tab, target.v)) {
                                 this.Open(target.v);
@@ -2509,6 +2658,19 @@ if ( TRACE ) { TRACE( "Saeeh.EggHud#OnDestroy", this ); }
                 }
             },
             /*Saeeh.EggHud.OnDestroy end.*/
+
+            /*Saeeh.EggHud.Bind start.*/
+            Bind: function (button, action) {
+if ( TRACE ) { TRACE( "Saeeh.EggHud#Bind", this ); }
+
+                button.onClick.RemoveAllListeners();
+                button.onClick.AddListener(Bridge.fn.bind(this, function () {
+                    if (!this.session.tutorialCamera.ShowingSafeZone) {
+                        action();
+                    }
+                }));
+            },
+            /*Saeeh.EggHud.Bind end.*/
 
             /*Saeeh.EggHud.Update start.*/
             Update: function () {
@@ -2585,52 +2747,15 @@ if ( TRACE ) { TRACE( "Saeeh.EggHud#Open", this ); }
             },
             /*Saeeh.EggHud.Open end.*/
 
-            /*Saeeh.EggHud.RecordCameraRotation start.*/
-            RecordCameraRotation: function (degrees) {
-if ( TRACE ) { TRACE( "Saeeh.EggHud#RecordCameraRotation", this ); }
-
-                if (this.moved && this.tutorialRotation < 8.0) {
-                    this.tutorialRotation += degrees;
-                }
-            },
-            /*Saeeh.EggHud.RecordCameraRotation end.*/
-
-            /*Saeeh.EggHud.RecordJump start.*/
-            RecordJump: function () {
-if ( TRACE ) { TRACE( "Saeeh.EggHud#RecordJump", this ); }
-
-                if (this.tutorialRotation >= 8.0) {
-                    this.tutorialJumped = true;
-                }
-            },
-            /*Saeeh.EggHud.RecordJump end.*/
-
-            /*Saeeh.EggHud.StartHint start.*/
-            StartHint: function (nearEgg) {
-if ( TRACE ) { TRACE( "Saeeh.EggHud#StartHint", this ); }
-
-                if (!this.moved) {
-                    return "Swipe to Move";
-                }
-                if (this.tutorialRotation < 8.0) {
-                    return "Drag to Look";
-                }
-                if (!this.tutorialJumped) {
-                    return "Tap to Jump";
-                }
-                return nearEgg ? "Hold to Steal" : "Move closer to an egg";
-            },
-            /*Saeeh.EggHud.StartHint end.*/
-
             /*Saeeh.EggHud.InitializeBag start.*/
             InitializeBag: function () {
 if ( TRACE ) { TRACE( "Saeeh.EggHud#InitializeBag", this ); }
 
-                Saeeh.EggHud.Bind(this.blockPanel, Bridge.fn.cacheBind(this, this.ClosePanels));
+                this.Bind(this.blockPanel, Bridge.fn.cacheBind(this, this.ClosePanels));
                 for (var i = 0; i < Saeeh.EggProgress.HotbarSize; i = (i + 1) | 0) {
                     var slot = { v : (i + 1) | 0 };
                     this.slotButtons[i] = Bridge.cast(this.hudButtons[((5 + i) | 0)], Saeeh.InventoryTabButton);
-                    Saeeh.EggHud.Bind(this.hudButtons[((5 + i) | 0)], (function ($me, slot) {
+                    this.Bind(this.hudButtons[((5 + i) | 0)], (function ($me, slot) {
                         return Bridge.fn.bind($me, function () {
                             this.UsePocket(slot.v);
                         });
@@ -2744,7 +2869,7 @@ if ( TRACE ) { TRACE( "Saeeh.EggHud#ShowBagCard", this ); }
                 card.itemName.text = this.session.Data.Pet(item.petId).name;
                 card.weight.text = System.String.format("({0}kg)", [Bridge.box(Bridge.Int.mul(item.tier, 20), System.Int32)]);
                 var button = card.button;
-                Saeeh.EggHud.Bind(button, Bridge.fn.bind(this, function () {
+                this.Bind(button, Bridge.fn.bind(this, function () {
                     this.PlayPopupSound();
                     var slot = this.session.FirstFreePocket();
                     if (slot > 0) {
@@ -2810,79 +2935,84 @@ if ( TRACE ) { TRACE( "Saeeh.EggHud#UpdatePreview", this ); }
             /*Saeeh.EggHud.UpdatePreview end.*/
 
             /*Saeeh.EggHud.RefreshTutorialHand start.*/
-            RefreshTutorialHand: function (step, nearEgg, canPlace, canHatch) {
+            RefreshTutorialHand: function (step, nearEgg, canPlace, canHatch, incubator, canUpgrade) {
 if ( TRACE ) { TRACE( "Saeeh.EggHud#RefreshTutorialHand", this ); }
 
                 var world = this.session.world;
-                if (this.MenuOpen || step >= Saeeh.EggHud.tutorialHints.length || this.session.WaitingForTreadmillHint || this.session.player.StunRemaining > 0.0 || (step === 3 && this.session.Training)) {
+                if (this.MenuOpen || step >= Saeeh.EggHud.tutorialHints.length || this.session.player.StunRemaining > 0.0 || (step === 2 && (!UnityEngine.Object.op_Implicit(incubator) || !incubator.Ready)) || (step === 4 && !world.MapBindings.TutorialBoardReady) || (step === 3 && this.session.Training)) {
                     world.HideDirection();
-                    this.tutorialHand.gameObject.SetActive(false);
+                    this.ShowTutorialHand(null);
                     return;
                 }
-                var bounds = this.root.rect.$clone();
-                var control = null;
+                var hand = null;
                 var destination = world.penPosition.$clone();
                 var targetEgg = null;
-                var offset = new pc.Vec2( 22.0, -24.0 + 5.0 * Math.sin(UnityEngine.Time.unscaledTime * 5.0) );
-                if (UnityEngine.Object.op_Implicit(this.session.player.HeldEgg)) {
-                    destination = world.playerSpawn.$clone();
+                var markerHeight = 2.5;
+                if (step === 4) {
+                    destination = world.MapBindings.BoardTopCenter.$clone();
+                    markerHeight = destination.y + 0.6;
+                    if (canUpgrade) {
+                        hand = this.tapHand;
+                    }
+                } else if (UnityEngine.Object.op_Implicit(this.session.player.HeldEgg)) {
+                    destination = world.TutorialSafePoint.$clone();
                 } else {
                     if (step === 0) {
                         if (!this.moved) {
-                            control = Bridge.cast(this.stick.transform, UnityEngine.RectTransform);
-                            var angle = UnityEngine.Time.unscaledTime * 3.0;
-                            offset = offset.$clone().add( new pc.Vec2( Math.cos(angle), Math.sin(angle) ).scale( 30.0 ) );
-                        } else if (this.tutorialRotation < 8.0) {
-                            world.HideDirection();
-                            this.tutorialHand.gameObject.SetActive(true);
-                            this.tutorialHand.anchoredPosition = new pc.Vec2( bounds.width * 0.21 + Math.sin(UnityEngine.Time.unscaledTime * 3.0) * 48.0, bounds.height * 0.08 );
-                            return;
-                        } else if (!this.tutorialJumped) {
-                            control = Bridge.cast(this.hudButtons[2].transform, UnityEngine.RectTransform);
+                            hand = this.moveHand;
                         } else {
-                            var egg = world.NearestEgg(this.session.player.transform.position, 3.40282347E+38);
+                            var egg = world.NearestEgg(this.session.player.transform.position, 3.40282347E+38, 0);
                             if (!UnityEngine.Object.op_Implicit(egg)) {
-                                this.tutorialHand.gameObject.SetActive(false);
+                                this.ShowTutorialHand(null);
                                 world.HideDirection();
                                 return;
                             }
                             destination = egg.transform.position.$clone();
                             targetEgg = egg.model;
                             if (nearEgg) {
-                                control = Bridge.cast(this.interact.transform, UnityEngine.RectTransform);
+                                hand = this.holdHand;
                             }
                         }
                     } else if (step === 1 && canPlace) {
-                        control = Bridge.cast(this.hudButtons[4].transform, UnityEngine.RectTransform);
+                        hand = this.dropHand;
                     } else {
-                        if (step === 2 && canHatch) {
-                            control = Bridge.cast(this.interact.transform, UnityEngine.RectTransform);
-                        } else {
-                            if (step === 2) {
-                                destination = world.TutorialEggPosition.$clone();
-                                targetEgg = world.TutorialEggModel;
-                            } else if (step === 3) {
-                                destination = world.treadmillPosition.$clone();
+                        if (step === 2) {
+                            destination = incubator.transform.position.$clone();
+                            targetEgg = incubator.model;
+                            if (canHatch) {
+                                hand = this.tapHand;
                             }
+                        } else if (step === 3) {
+                            destination = this.session.treadmillTrigger.bounds.center.$clone();
                         }
                     }
                 }
-                if (!UnityEngine.Object.op_Implicit(control)) {
-                    this.tutorialHand.gameObject.SetActive(false);
-                    world.GuideTo(destination.$clone(), targetEgg);
-                    return;
-                }
-                if (UnityEngine.Object.op_Implicit(targetEgg)) {
-                    world.GuideTo(destination.$clone(), targetEgg);
+                if (!UnityEngine.Object.op_Implicit(hand) || UnityEngine.Object.op_Implicit(targetEgg) || step === 4) {
+                    world.GuideTo(destination.$clone(), targetEgg, markerHeight);
                 } else {
                     world.HideDirection();
                 }
-                this.tutorialHand.gameObject.SetActive(true);
-                var point = UnityEngine.Vector2.FromVector3(this.root.InverseTransformPoint(control.TransformPoint$1(UnityEngine.Vector3.FromVector2(control.rect.center)))).sub( bounds.center );
-                point = point.$clone().add( offset.$clone() );
-                this.tutorialHand.anchoredPosition = new pc.Vec2( Math.max(-bounds.width * 0.5 + 34.0, Math.min(point.x, bounds.width * 0.5 - 34.0)), Math.max(-bounds.height * 0.5 + 38.0, Math.min(point.y, bounds.height * 0.5 - 38.0)) );
+                this.ShowTutorialHand(hand);
             },
             /*Saeeh.EggHud.RefreshTutorialHand end.*/
+
+            /*Saeeh.EggHud.ShowTutorialHand start.*/
+            ShowTutorialHand: function (hand) {
+if ( TRACE ) { TRACE( "Saeeh.EggHud#ShowTutorialHand", this ); }
+
+                if (UnityEngine.GameObject.op_Equality(this.activeTutorialHand, hand)) {
+                    return;
+                }
+                this.stick.GuideMovement = UnityEngine.GameObject.op_Equality(hand, this.moveHand);
+                if (UnityEngine.Object.op_Implicit(this.activeTutorialHand)) {
+                    this.activeTutorialHand.SetActive(false);
+                }
+                this.activeTutorialHand = hand;
+                if (UnityEngine.Object.op_Implicit(hand)) {
+                    hand.SetActive(true);
+                }
+            },
+            /*Saeeh.EggHud.ShowTutorialHand end.*/
 
             /*Saeeh.EggHud.RefreshGameHud start.*/
             RefreshGameHud: function () {
@@ -2903,10 +3033,14 @@ if ( TRACE ) { TRACE( "Saeeh.EggHud#RefreshGameHud", this ); }
                 var position = this.session.player.transform.position.$clone();
                 var inSafeZone = this.session.player.IsSafe && !UnityEngine.Object.op_Implicit(this.session.player.HeldEgg);
                 var canHatch = inSafeZone && UnityEngine.Object.op_Implicit(this.session.world.ReadyEggNearby(position));
-                var showHint = progress.tutorial !== 2 || UnityEngine.Object.op_Implicit(this.session.player.HeldEgg) || (canHatch && this.session.player.StunRemaining <= 0.0);
-                this.guideBanner.SetActive(progress.tutorial < Saeeh.EggHud.tutorialHints.length && !this.MenuOpen && showHint && !this.session.WaitingForTreadmillHint);
+                var canUpgrade = inSafeZone && this.session.player.StunRemaining <= 0.0 && this.session.world.MapBindings.CanInteractWithTutorialBoard(position);
+                var incubator = progress.tutorial === 2 ? this.session.world.TutorialIncubator : null;
+                var tutorialActive = progress.tutorial < Saeeh.EggHud.tutorialHints.length;
+                this.hudButtons[0].gameObject.SetActive(!tutorialActive);
+                this.hudButtons[1].gameObject.SetActive(!tutorialActive);
+                var showHint = tutorialActive && !this.MenuOpen && (progress.tutorial !== 2 || (UnityEngine.Object.op_Implicit(incubator) && incubator.Ready)) && (progress.tutorial !== 4 || this.session.world.MapBindings.TutorialBoardReady);
                 var runProgress = this.session.TutorialRunProgress;
-                var showRunBar = progress.tutorial === 3 && runProgress > 0.0 && !this.MenuOpen && !this.session.WaitingForTreadmillHint;
+                var showRunBar = progress.tutorial === 3 && runProgress > 0.0 && !this.MenuOpen;
                 this.tutorialRunBar.gameObject.SetActive(showRunBar);
                 if (showRunBar) {
                     this.tutorialRunBar.normalizedValue = runProgress;
@@ -2914,27 +3048,46 @@ if ( TRACE ) { TRACE( "Saeeh.EggHud#RefreshGameHud", this ); }
                 this.notice.text = this.session.Notice;
                 var canPlace = this.session.player.EggToPlace != null;
                 this.dropControl.SetActive(!this.MenuOpen && this.session.player.StunRemaining <= 0.0 && (UnityEngine.Object.op_Implicit(this.session.player.HeldEgg) || canPlace));
-                var nearEgg = UnityEngine.Object.op_Implicit(this.session.player.NearbyStealableEgg);
-                if (UnityEngine.Object.op_Implicit(this.session.player.HeldEgg)) {
-                    this.guide.text = "Reach the safe zone";
-                } else {
+                var stealTarget = this.session.player.NearbyStealableEgg;
+                var nearEgg = UnityEngine.Object.op_Implicit(stealTarget) && stealTarget.zone === 0;
+                var message = null;
+                if (showHint) {
+                    message = Saeeh.EggHud.tutorialHints[progress.tutorial];
                     if (progress.tutorial === 0) {
-                        this.guide.text = this.StartHint(nearEgg);
+                        message = UnityEngine.Object.op_Implicit(this.session.player.HeldEgg) ? "Move to safe zone" : !this.moved ? "Swipe joystick to move" : nearEgg ? "Hold the button to steal!" : message;
                     } else {
                         if (progress.tutorial === 1 && !canPlace) {
-                            this.guide.text = "Move to the pen";
+                            message = "Go to the Pen";
                         } else {
-                            this.guide.text = Saeeh.EggHud.tutorialHints[Math.max(0, Math.min(progress.tutorial, ((Saeeh.EggHud.tutorialHints.length - 1) | 0)))];
+                            if (progress.tutorial === 3 && this.session.Training) {
+                                message = "Keep running!";
+                            } else {
+                                if (canUpgrade) {
+                                    message = "Tap to upgrade";
+                                }
+                            }
                         }
                     }
                 }
-                if (progress.tutorial === 3 && this.session.Training) {
-                    this.guide.text = "Keep running";
+                if (!Bridge.referenceEquals(message, this.lastGuide)) {
+                    this.lastGuide = message;
+                    this.guideStart = UnityEngine.Time.time;
+                    if (message != null) {
+                        this.guide.text = message;
+                    }
+                }
+                this.guideBanner.SetActive(message != null);
+                if (message != null) {
+                    var t = Math.max(0, Math.min(1, (UnityEngine.Time.time - this.guideStart) / 0.25)) - 1.0;
+                    this.guideBanner.transform.localScale = new pc.Vec3( 1, 1, 1 ).clone().scale( (1.0 + t * t * (2.70158 * t + 1.70158)) );
                 }
                 var stealProgress = this.session.player.HoldProgress;
                 var safeTarget = inSafeZone && (canHatch || (UnityEngine.Object.op_Implicit(this.session.world.MapBindings) && this.session.world.MapBindings.NearbyPage(position) != null));
-                this.interact.gameObject.SetActive(!this.MenuOpen && this.session.player.StunRemaining <= 0.0 && (nearEgg || safeTarget));
-                this.RefreshTutorialHand(progress.tutorial, nearEgg, canPlace, canHatch);
+                this.interact.gameObject.SetActive(!this.MenuOpen && this.session.player.StunRemaining <= 0.0 && (UnityEngine.Object.op_Implicit(stealTarget) || safeTarget));
+                var showHatch = this.interact.gameObject.activeSelf && canHatch && !canUpgrade;
+                this.hatchIcon.SetActive(showHatch);
+                this.interactIcon.SetActive(!showHatch);
+                this.RefreshTutorialHand(progress.tutorial, nearEgg, canPlace, canHatch, incubator, canUpgrade);
                 this.holdBar.enabled = stealProgress > 0.0;
                 if (this.holdBar.enabled) {
                     this.holdStroke.SetFloat$1("_Progress", stealProgress);
@@ -2975,8 +3128,8 @@ if ( TRACE ) { TRACE( "Saeeh.EggHud#BindFullVersionPopup", this ); }
                     while ($t.moveNext()) {
                         var popup = $t.Current;
                         this.featurePanels.add(popup.key, popup.panel);
-                        Saeeh.EggHud.Bind(popup.background, Bridge.fn.cacheBind(this, this.ClosePanels));
-                        Saeeh.EggHud.Bind(popup.close, Bridge.fn.cacheBind(this, this.ClosePanels));
+                        this.Bind(popup.background, Bridge.fn.cacheBind(this, this.ClosePanels));
+                        this.Bind(popup.close, Bridge.fn.cacheBind(this, this.ClosePanels));
                     }
                 } finally {
                     if (Bridge.is($t, System.IDisposable)) {
@@ -3191,6 +3344,7 @@ if ( TRACE ) { TRACE( "Saeeh.EggWorld#EggPosition", this ); }
             mapBindings: null,
             tutorialDirection: null,
             tutorialMarker: null,
+            tutorialSafePoint: null,
             rivalActors: null,
             residentViews: null,
             rivalPens: null,
@@ -3216,6 +3370,13 @@ if ( TRACE ) { TRACE( "Saeeh.EggWorld#EggPosition", this ); }
             playedHatchFireworks: false
         },
         props: {
+            TutorialSafePoint: {
+                get: function () {
+if ( TRACE ) { TRACE( "Saeeh.EggWorld#TutorialSafePoint#get", this ); }
+
+                    return this.tutorialSafePoint.$clone();
+                }
+            },
             MapBindings: {
                 get: function () {
 if ( TRACE ) { TRACE( "Saeeh.EggWorld#MapBindings#get", this ); }
@@ -3234,18 +3395,13 @@ if ( TRACE ) { TRACE( "Saeeh.EggWorld#TotalNests#get", this ); }
                     return count;
                 }
             },
-            TutorialEggPosition: {
+            TutorialIncubator: {
                 get: function () {
-if ( TRACE ) { TRACE( "Saeeh.EggWorld#TutorialEggPosition#get", this ); }
+if ( TRACE ) { TRACE( "Saeeh.EggWorld#TutorialIncubator#get", this ); }
 
-                    return this.incubators.Count > 0 ? this.incubators.getItem(0).model.transform.position.$clone().add( pc.Vec3.UP.clone().clone().scale( 0.5 ) ) : this.penPosition.$clone();
-                }
-            },
-            TutorialEggModel: {
-                get: function () {
-if ( TRACE ) { TRACE( "Saeeh.EggWorld#TutorialEggModel#get", this ); }
-
-                    return this.incubators.Count > 0 ? this.incubators.getItem(0).model : null;
+                    return this.incubators.Find(function (egg) {
+                        return egg.item.tutorialEgg;
+                    });
                 }
             }
         },
@@ -3253,10 +3409,12 @@ if ( TRACE ) { TRACE( "Saeeh.EggWorld#TutorialEggModel#get", this ); }
             init: function () {
 if ( TRACE ) { TRACE( "Saeeh.EggWorld#init", this ); }
 
+                this.tutorialSafePoint = new UnityEngine.Vector3();
                 this.treadmillPosition = new UnityEngine.Vector3();
                 this.penPosition = new UnityEngine.Vector3();
                 this.playerSpawn = new UnityEngine.Vector3();
                 this.penSurfaceY = 0.04104678;
+                this.tutorialSafePoint = new pc.Vec3( 0.0, 0.0, 24.61 );
                 this.treadmillPosition = new pc.Vec3( -8, 0, -7 );
                 this.penPosition = new pc.Vec3( 7, 0, -8 );
                 this.playerSpawn = new pc.Vec3( 0, 0.1, -4 );
@@ -3271,15 +3429,16 @@ if ( TRACE ) { TRACE( "Saeeh.EggWorld#init", this ); }
         },
         methods: {
             /*Saeeh.EggWorld.GuideTo start.*/
-            GuideTo: function (destination, egg) {
+            GuideTo: function (destination, egg, markerHeight) {
 if ( TRACE ) { TRACE( "Saeeh.EggWorld#GuideTo", this ); }
 
                 var $t;
                 if (egg === void 0) { egg = null; }
+                if (markerHeight === void 0) { markerHeight = 2.5; }
                 this.tutorialMarker.enabled = true;
                 var marker = this.tutorialMarker.transform;
                 marker.rotation = this.Session.GameplayCamera.transform.rotation.$clone();
-                var height = UnityEngine.Mathf.Max(2.5, destination.y + 1.0);
+                var height = markerHeight;
                 if (UnityEngine.Object.op_Implicit(egg)) {
                     var top = destination.y;
                     $t = Bridge.getEnumerator(egg.meshes);
@@ -3299,12 +3458,18 @@ if ( TRACE ) { TRACE( "Saeeh.EggWorld#GuideTo", this ); }
                 }
                 marker.position = new pc.Vec3( destination.x, height + 0.25 * Math.sin(2.0 * UnityEngine.Time.time), destination.z );
                 var start = this.Session.player.transform.position.$clone();
-                // The flat map tiles top out at Y=0.05. Keep the strip just above them even during jumps.
-                start.y = 0.055;
+                // Keep the strip on the ground plane, including when the player jumps.
+                start.y = 0.075;
                 destination.y = start.y;
-                this.tutorialDirection.SetPosition(0, start);
-                this.tutorialDirection.SetPosition(1, destination);
-                this.tutorialDirection.enabled = (destination.$clone().sub( start )).lengthSq() > 0.04;
+                var direction = destination.$clone().sub( start );
+                var length = direction.length();
+                this.tutorialDirection.enabled = length > 0.2;
+                if (!this.tutorialDirection.enabled) {
+                    return;
+                }
+                var strip = this.tutorialDirection.transform;
+                strip.SetPositionAndRotation((start.$clone().add( destination )).clone().scale( 0.5 ), new pc.Quat().lookRotation( pc.Vec3.UP.clone(), new pc.Vec3().cross( pc.Vec3.UP.clone(), direction ) ));
+                strip.localScale = new pc.Vec3( length, 1.3, 1.0 );
             },
             /*Saeeh.EggWorld.GuideTo end.*/
 
@@ -3792,16 +3957,17 @@ if ( TRACE ) { TRACE( "Saeeh.EggWorld#CanBotTake", this ); }
             /*Saeeh.EggWorld.CanBotTake end.*/
 
             /*Saeeh.EggWorld.NearestEgg start.*/
-            NearestEgg: function (p, range) {
+            NearestEgg: function (p, range, zone) {
 if ( TRACE ) { TRACE( "Saeeh.EggWorld#NearestEgg", this ); }
 
                 var $t;
+                if (zone === void 0) { zone = -1; }
                 var best = null;
                 $t = Bridge.getEnumerator(this.eggs);
                 try {
                     while ($t.moveNext()) {
                         var egg = $t.Current;
-                        if (UnityEngine.MonoBehaviour.op_Inequality(egg, null) && !egg.returning && UnityEngine.MonoBehaviour.op_Equality(egg.carrier, null)) {
+                        if (UnityEngine.MonoBehaviour.op_Inequality(egg, null) && (zone < 0 || egg.zone === zone) && !egg.returning && UnityEngine.MonoBehaviour.op_Equality(egg.carrier, null)) {
                             var distance = pc.Vec3.distance( p, egg.transform.position );
                             if (distance < range) {
                                 range = distance;
@@ -4170,6 +4336,7 @@ if ( TRACE ) { TRACE( "Saeeh.GameController#init", this ); }
         },
         fields: {
             gameplayCamera: null,
+            tutorialCamera: null,
             catalog: null,
             world: null,
             player: null,
@@ -4208,8 +4375,7 @@ if ( TRACE ) { TRACE( "Saeeh.GameController#init", this ); }
             phaseTime: 0,
             trainTime: 0,
             noticeTime: 0,
-            tutorialRunTime: 0,
-            treadmillHintAt: 0
+            tutorialRunTime: 0
         },
         props: {
             GameplayCamera: {
@@ -4245,13 +4411,6 @@ if ( TRACE ) { TRACE( "Saeeh.GameController#PhaseRemaining#get", this ); }
 if ( TRACE ) { TRACE( "Saeeh.GameController#TutorialRunProgress#get", this ); }
 
                     return Math.max(0, Math.min(1, this.tutorialRunTime / Saeeh.GameController.TutorialRunDuration));
-                }
-            },
-            WaitingForTreadmillHint: {
-                get: function () {
-if ( TRACE ) { TRACE( "Saeeh.GameController#WaitingForTreadmillHint#get", this ); }
-
-                    return this.Progress.tutorial === 3 && UnityEngine.Time.time < this.treadmillHintAt;
                 }
             },
             Capacity: {
@@ -4471,7 +4630,6 @@ if ( TRACE ) { TRACE( "Saeeh.GameController#Update", this ); }
                                 this.world.MapBindings.RevealTreadmillBoard();
                             }
                             this.Changed();
-                            this.hud.playworks.TutorialCompleted();
                         }
                     }
                 } else {
@@ -4569,7 +4727,7 @@ if ( TRACE ) { TRACE( "Saeeh.GameController#Deliver", this ); }
                 ($t = this.Progress).delivered = ($t.delivered + 1) | 0;
                 this.world.eggs.remove(egg);
                 this.player.SelectPocketItem(item, egg.transform);
-                if (this.Progress.tutorial === 0) {
+                if (this.Progress.tutorial === 0 && egg.zone === 0) {
                     this.Progress.tutorial = 1;
                 }
                 this.Notify("Egg secured! Take it to your nest.");
@@ -4654,8 +4812,7 @@ if ( TRACE ) { TRACE( "Saeeh.GameController#Hatch", this ); }
                         $t.System$IDisposable$Dispose();
                     }
                 }
-                if (this.Progress.tutorial === 2) {
-                    this.treadmillHintAt = UnityEngine.Time.time + 1.0;
+                if (this.Progress.tutorial === 2 && item.tutorialEgg) {
                     this.Progress.tutorial = 3;
                 }
                 this.Changed();
@@ -4878,12 +5035,22 @@ if ( TRACE ) { TRACE( "Saeeh.GameController#UpgradeTreadmill", this ); }
 
                 var $t;
                 var next = (this.Progress.treadmill + 1) | 0;
-                if (next >= this.Data.treadmills.length || !this.Spend(($t = this.Data.treadmills)[next].cost)) {
+                if (next >= this.Data.treadmills.length || (this.Progress.tutorial !== 4 && !this.Spend(($t = this.Data.treadmills)[next].cost))) {
                     this.PlayEffect(this.upgradeFail);
                     return false;
                 }
                 this.PlayEffect(this.upgradeSuccess);
                 this.Progress.treadmill = next;
+                var completedTutorial = this.Progress.tutorial === 4;
+                if (completedTutorial) {
+                    this.Progress.tutorial = 5;
+                }
+                if (UnityEngine.Object.op_Implicit(this.world.MapBindings)) {
+                    this.world.MapBindings.Refresh();
+                }
+                if (completedTutorial) {
+                    this.hud.playworks.TutorialCompleted();
+                }
                 this.Notify("Treadmill upgraded!");
                 this.Changed();
                 return true;
@@ -5395,6 +5562,8 @@ if ( TRACE ) { TRACE( "Saeeh.OriginalMapBindings#SetText", this ); }
             machine: null,
             penUpgrade: null,
             treadmillUpgrade: null,
+            treadmillBoardMesh: null,
+            treadmillNotification: null,
             shopPoints: null,
             upgradeButtons: null,
             worldCanvases: null,
@@ -5410,12 +5579,15 @@ if ( TRACE ) { TRACE( "Saeeh.OriginalMapBindings#SetText", this ); }
             treadmillModel: null,
             displayedBase: 0,
             displayedTreadmill: 0,
-            refreshTime: 0
+            refreshTime: 0,
+            TutorialBoardReady: false,
+            BoardTopCenter: null
         },
         ctors: {
             init: function () {
 if ( TRACE ) { TRACE( "Saeeh.OriginalMapBindings#init", this ); }
 
+                this.BoardTopCenter = new UnityEngine.Vector3();
                 this.displayedBase = -1;
             }
         },
@@ -5466,6 +5638,22 @@ if ( TRACE ) { TRACE( "Saeeh.OriginalMapBindings#Initialize", this ); }
             },
             /*Saeeh.OriginalMapBindings.Initialize end.*/
 
+            /*Saeeh.OriginalMapBindings.CanInteractWithTutorialBoard start.*/
+            CanInteractWithTutorialBoard: function (position) {
+if ( TRACE ) { TRACE( "Saeeh.OriginalMapBindings#CanInteractWithTutorialBoard", this ); }
+
+                return this.session.Progress.tutorial === 4 && this.TutorialBoardReady && Saeeh.OriginalMapBindings.Near(this.treadmillUpgrade, position);
+            },
+            /*Saeeh.OriginalMapBindings.CanInteractWithTutorialBoard end.*/
+
+            /*Saeeh.OriginalMapBindings.TryTutorialUpgrade start.*/
+            TryTutorialUpgrade: function (position) {
+if ( TRACE ) { TRACE( "Saeeh.OriginalMapBindings#TryTutorialUpgrade", this ); }
+
+                return this.CanInteractWithTutorialBoard(position) && this.session.UpgradeTreadmill();
+            },
+            /*Saeeh.OriginalMapBindings.TryTutorialUpgrade end.*/
+
             /*Saeeh.OriginalMapBindings.RevealTreadmillBoard start.*/
             RevealTreadmillBoard: function () {
 if ( TRACE ) { TRACE( "Saeeh.OriginalMapBindings#RevealTreadmillBoard", this ); }
@@ -5488,6 +5676,7 @@ if ( TRACE ) { TRACE( "Saeeh.OriginalMapBindings#AnimateBoardReveal", this ); }
                     heightCurve,
                     scaleCurve,
                     t,
+                    board,
                     $async_e;
 
                 var $enumerator = new Bridge.GeneratorEnumerator(Bridge.fn.bind(this, function () {
@@ -5532,6 +5721,10 @@ if ( TRACE ) { TRACE( "Saeeh.OriginalMapBindings#AnimateBoardReveal", this ); }
                                 case 5: {
                                     this.treadmillUpgrade.localPosition = rest.$clone();
                                         this.treadmillUpgrade.localScale = size.$clone();
+                                        this.treadmillNotification.transform.parent.gameObject.SetActive(true);
+                                        board = this.treadmillBoardMesh.bounds;
+                                        this.BoardTopCenter = new pc.Vec3( board.center.x, UnityEngine.Mathf.Max(board.max.y, this.treadmillNotification.bounds.max.y), board.center.z );
+                                        this.TutorialBoardReady = true;
                                         this.session.hud.playworks.TreadmillBoardRevealed();
 
                                 }
@@ -5553,7 +5746,7 @@ if ( TRACE ) { TRACE( "Saeeh.OriginalMapBindings#AnimateBoardReveal", this ); }
             NearbyPage: function (position) {
 if ( TRACE ) { TRACE( "Saeeh.OriginalMapBindings#NearbyPage", this ); }
 
-                if (this.NearUpgradeBoard(position)) {
+                if (this.NearUpgradeBoard(position) && (this.session.Progress.tutorial !== 4 || this.TutorialBoardReady || Saeeh.OriginalMapBindings.Near(this.penUpgrade, position))) {
                     return "Upgrades";
                 }
                 if (UnityEngine.Object.op_Implicit(this.shops)) {
@@ -5582,7 +5775,7 @@ if ( TRACE ) { TRACE( "Saeeh.OriginalMapBindings#Update", this ); }
             Refresh: function () {
 if ( TRACE ) { TRACE( "Saeeh.OriginalMapBindings#Refresh", this ); }
 
-                var $t, $t1, $t2, $t3;
+                var $t, $t1, $t2, $t3, $t4;
                 var baseLevel = this.session.Progress.baseLevel;
                 if (this.displayedBase !== baseLevel) {
                     this.fenceMesh.sharedMesh = ($t = this.session.catalog.fenceMeshes)[baseLevel];
@@ -5590,6 +5783,9 @@ if ( TRACE ) { TRACE( "Saeeh.OriginalMapBindings#Refresh", this ); }
                     this.displayedBase = baseLevel;
                 }
                 var level = this.session.Progress.treadmill;
+                var hasNext = ((level + 1) | 0) < this.session.Data.treadmills.length;
+                var available = hasNext && (this.session.Progress.tutorial === 4 || this.session.Progress.coins >= ($t2 = this.session.Data.treadmills)[((level + 1) | 0)].cost);
+                this.treadmillNotification.transform.parent.gameObject.SetActive(available);
                 if (this.displayedTreadmill !== level) {
                     var prefab = this.session.catalog.ItemVisual("treadmill_" + (((level + 1) | 0)));
                     if (UnityEngine.MonoBehaviour.op_Inequality(prefab, null)) {
@@ -5600,15 +5796,15 @@ if ( TRACE ) { TRACE( "Saeeh.OriginalMapBindings#Refresh", this ); }
                         var view = UnityEngine.Object.Instantiate$3(Saeeh.ModelView, prefab, this.machine.position, this.machine.rotation, this.machine);
                         this.treadmillModel = view.gameObject;
                         view.DisableColliders();
+                        this.displayedTreadmill = level;
                     }
-                    this.displayedTreadmill = level;
                 }
                 Saeeh.OriginalMapBindings.SetText(this.speedText, "+" + (Saeeh.EggHud.Number(this.session.TrainingGain) || "") + " Speed/Step");
                 Saeeh.OriginalMapBindings.SetText(this.treadmillLevel, "Level " + (((level + 1) | 0)));
-                Saeeh.OriginalMapBindings.SetText(this.treadmillPrice, ((level + 1) | 0) < this.session.Data.treadmills.length ? "$" + (Saeeh.EggHud.Number(($t2 = this.session.Data.treadmills)[((level + 1) | 0)].cost) || "") : "MAX");
+                Saeeh.OriginalMapBindings.SetText(this.treadmillPrice, ((level + 1) | 0) < this.session.Data.treadmills.length ? "$" + (Saeeh.EggHud.Number(($t3 = this.session.Data.treadmills)[((level + 1) | 0)].cost) || "") : "MAX");
                 Saeeh.OriginalMapBindings.SetText(this.penLevel, "Level " + (((this.session.Progress.baseLevel + 1) | 0)));
                 Saeeh.OriginalMapBindings.SetText(this.penDetail, "Pets: " + this.session.Occupied + "/" + this.session.Capacity);
-                Saeeh.OriginalMapBindings.SetText(this.penPrice, ((this.session.Progress.baseLevel + 1) | 0) < this.session.Data.bases.length ? "$" + (Saeeh.EggHud.Number(($t3 = this.session.Data.bases)[this.session.Progress.baseLevel].cost) || "") : "MAX");
+                Saeeh.OriginalMapBindings.SetText(this.penPrice, ((this.session.Progress.baseLevel + 1) | 0) < this.session.Data.bases.length ? "$" + (Saeeh.EggHud.Number(($t4 = this.session.Data.bases)[this.session.Progress.baseLevel].cost) || "") : "MAX");
             },
             /*Saeeh.OriginalMapBindings.Refresh end.*/
 
@@ -6210,8 +6406,12 @@ if ( TRACE ) { TRACE( "Saeeh.RecordedFall#Rotation", this ); }
         inherits: [UnityEngine.MonoBehaviour,UnityEngine.EventSystems.IPointerDownHandler,UnityEngine.EventSystems.IDragHandler,UnityEngine.EventSystems.IPointerUpHandler],
         fields: {
             knob: null,
+            moveGuide: null,
             Value: null,
-            pointer: 0
+            pointer: 0,
+            GuideMovement: false,
+            dragOrigin: null,
+            guidedDrag: false
         },
         alias: [
             "OnPointerDown", "UnityEngine$EventSystems$IPointerDownHandler$OnPointerDown",
@@ -6223,6 +6423,7 @@ if ( TRACE ) { TRACE( "Saeeh.RecordedFall#Rotation", this ); }
 if ( TRACE ) { TRACE( "Saeeh.VirtualStick#init", this ); }
 
                 this.Value = new UnityEngine.Vector2();
+                this.dragOrigin = new UnityEngine.Vector2();
                 this.pointer = -2147483648;
             }
         },
@@ -6234,7 +6435,12 @@ if ( TRACE ) { TRACE( "Saeeh.VirtualStick#OnPointerDown", this ); }
                 if (this.pointer !== -2147483648) {
                     return;
                 }
+                var rt = Bridge.cast(this.transform, UnityEngine.RectTransform);
+                if (!UnityEngine.RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, e.position, e.pressEventCamera, Bridge.ref(this, "dragOrigin"))) {
+                    return;
+                }
                 this.pointer = e.pointerId;
+                this.guidedDrag = this.GuideMovement;
                 this.OnDrag(e);
             },
             /*Saeeh.VirtualStick.OnPointerDown end.*/
@@ -6246,11 +6452,22 @@ if ( TRACE ) { TRACE( "Saeeh.VirtualStick#OnDrag", this ); }
                 if (e.pointerId !== this.pointer) {
                     return;
                 }
-                var local = { v : new UnityEngine.Vector2() };
                 var rt = Bridge.cast(this.transform, UnityEngine.RectTransform);
-                UnityEngine.RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, e.position, e.pressEventCamera, local);
-                this.Value = pc.Vec2.lengthClamp( (local.v.$clone().sub( rt.rect.center )).scale( 1.0 / ( 55 ) ), 1 );
-                this.knob.anchoredPosition = this.Value.$clone().scale( 48 );
+                var local = { v : new UnityEngine.Vector2() };
+                if (!UnityEngine.RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, e.position, e.pressEventCamera, local)) {
+                    return;
+                }
+                if (this.guidedDrag) {
+                    var half = rt.rect.size.$clone().scale( 0.5 );
+                    if (half.x <= 0.0 || half.y <= 0.0) {
+                        return;
+                    }
+                    var delta = local.v.$clone().sub( this.dragOrigin );
+                    this.Value = pc.Vec2.lengthClamp( new pc.Vec2( delta.x / half.x, delta.y / half.y ), 1.0 );
+                } else {
+                    this.Value = pc.Vec2.lengthClamp( (local.v.$clone().sub( rt.rect.center )).scale( 1.0 / ( 55.0 ) ), 1.0 );
+                }
+                this.knob.anchoredPosition = pc.Vec2.lengthClamp( local.v.$clone().sub( rt.rect.center ), this.moveGuide.OrbitRadius(rt.rect.width) );
             },
             /*Saeeh.VirtualStick.OnDrag end.*/
 
@@ -7110,6 +7327,10 @@ if ( TRACE ) { TRACE( "TreadmillSpeedBurstItem#SetAlpha", this ); }
     $m("EggWorldInfo", function () { return {"att":1048577,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":4,"n":"RarityName","t":8,"pi":[{"n":"name","pt":$n[1].String,"ps":0},{"n":"rarity","pt":$n[1].Int32,"ps":1}],"sn":"RarityName","rt":$n[1].String,"p":[$n[1].String,$n[1].Int32]},{"a":4,"n":"SetRarity","t":8,"pi":[{"n":"rarity","pt":$n[1].Int32,"ps":0}],"sn":"SetRarity","rt":$n[1].Void,"p":[$n[1].Int32]},{"a":4,"n":"SetRemaining","t":8,"pi":[{"n":"seconds","pt":$n[1].Int32,"ps":0}],"sn":"SetRemaining","rt":$n[1].Void,"p":[$n[1].Int32]},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"cooldownText","t":4,"rt":$n[2].TextMeshPro,"sn":"cooldownText"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"hueShift","t":4,"rt":$n[1].Single,"sn":"hueShift","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"rarityColors","t":4,"rt":System.Array.type(UnityEngine.Color),"sn":"rarityColors"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"saturationBoost","t":4,"rt":$n[1].Single,"sn":"saturationBoost","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"tint","t":4,"rt":$n[1].Single,"sn":"tint","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"titleText","t":4,"rt":$n[2].TextMeshPro,"sn":"titleText"}]}; }, $n);
     /*EggWorldInfo end.*/
 
+    /*HandTutMoveJoyStick start.*/
+    $m("HandTutMoveJoyStick", function () { return {"att":1048577,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":1,"n":"Awake","t":8,"sn":"Awake","rt":$n[1].Void},{"a":1,"n":"OnEnable","t":8,"sn":"OnEnable","rt":$n[1].Void},{"a":2,"n":"OnHandHoldComplete","t":8,"sn":"OnHandHoldComplete","rt":$n[1].Void},{"a":4,"n":"OrbitRadius","t":8,"pi":[{"n":"joystickWidth","pt":$n[1].Single,"ps":0}],"sn":"OrbitRadius","rt":$n[1].Single,"p":[$n[1].Single],"box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"ResetHand","t":8,"sn":"ResetHand","rt":$n[1].Void},{"a":1,"n":"Update","t":8,"sn":"Update","rt":$n[1].Void},{"a":1,"n":"OriginalBackgroundWidth","is":true,"t":4,"rt":$n[1].Single,"sn":"OriginalBackgroundWidth","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"PressEventTime","is":true,"t":4,"rt":$n[1].Single,"sn":"PressEventTime","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"center","t":4,"rt":$n[0].Vector2,"sn":"center"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"circleDuration","t":4,"rt":$n[1].Single,"sn":"circleDuration","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"demoKnob","t":4,"rt":$n[0].GameObject,"sn":"demoKnob"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"dragDuration","t":4,"rt":$n[1].Single,"sn":"dragDuration","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"dragging","t":4,"rt":$n[1].Boolean,"sn":"dragging","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"elapsed","t":4,"rt":$n[1].Single,"sn":"elapsed","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"fadeDuration","t":4,"rt":$n[1].Single,"sn":"fadeDuration","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"hand","t":4,"rt":$n[0].RectTransform,"sn":"hand"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"handAnim","t":4,"rt":$n[0].Animation,"sn":"handAnim"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"handGroup","t":4,"rt":$n[0].CanvasGroup,"sn":"handGroup"},{"a":1,"n":"joystick","t":4,"rt":$n[0].RectTransform,"sn":"joystick"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"loopDelay","t":4,"rt":$n[1].Single,"sn":"loopDelay","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"radius","t":4,"rt":$n[1].Single,"sn":"radius","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"startAngle","t":4,"rt":$n[1].Single,"sn":"startAngle","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}}]}; }, $n);
+    /*HandTutMoveJoyStick end.*/
+
     /*LookAreaPassthrough start.*/
     $m("LookAreaPassthrough", function () { return {"att":1048833,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":2,"n":"OnBeginDrag","t":8,"pi":[{"n":"eventData","pt":$n[3].PointerEventData,"ps":0}],"sn":"OnBeginDrag","rt":$n[1].Void,"p":[$n[3].PointerEventData]},{"a":1,"n":"OnDisable","t":8,"sn":"OnDisable","rt":$n[1].Void},{"a":2,"n":"OnDrag","t":8,"pi":[{"n":"eventData","pt":$n[3].PointerEventData,"ps":0}],"sn":"OnDrag","rt":$n[1].Void,"p":[$n[3].PointerEventData]},{"a":2,"n":"OnPointerDown","t":8,"pi":[{"n":"eventData","pt":$n[3].PointerEventData,"ps":0}],"sn":"OnPointerDown","rt":$n[1].Void,"p":[$n[3].PointerEventData]},{"a":2,"n":"OnPointerUp","t":8,"pi":[{"n":"eventData","pt":$n[3].PointerEventData,"ps":0}],"sn":"OnPointerUp","rt":$n[1].Void,"p":[$n[3].PointerEventData]},{"a":1,"n":"forwardedPointerId","t":4,"rt":$n[1].Int32,"sn":"forwardedPointerId","box":function ($v) { return Bridge.box($v, System.Int32);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"lookArea","t":4,"rt":PortableLookArea,"sn":"lookArea"}]}; }, $n);
     /*LookAreaPassthrough end.*/
@@ -7159,7 +7380,7 @@ if ( TRACE ) { TRACE( "TreadmillSpeedBurstItem#SetAlpha", this ); }
     /*Saeeh.EggActor end.*/
 
     /*Saeeh.EggCamera start.*/
-    $m("Saeeh.EggCamera", function () { return {"att":1048577,"a":2,"at":[new UnityEngine.RequireComponent.$ctor1(UnityEngine.Camera, CameraObstacleAvoider)],"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":1,"n":"LateUpdate","t":8,"sn":"LateUpdate","rt":$n[1].Void},{"a":1,"n":"LimitAxis","is":true,"t":8,"pi":[{"n":"origin","pt":$n[1].Single,"ps":0},{"n":"direction","pt":$n[1].Single,"ps":1},{"n":"min","pt":$n[1].Single,"ps":2},{"n":"max","pt":$n[1].Single,"ps":3},{"n":"distance","pt":$n[1].Single,"ps":4}],"sn":"LimitAxis","rt":$n[1].Single,"p":[$n[1].Single,$n[1].Single,$n[1].Single,$n[1].Single,$n[1].Single],"box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"Start","t":8,"sn":"Start","rt":$n[1].Void},{"a":1,"n":"desiredPitch","t":4,"rt":$n[1].Single,"sn":"desiredPitch","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":2,"n":"distance","t":4,"rt":$n[1].Single,"sn":"distance","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"hud","t":4,"rt":$n[4].EggHud,"sn":"hud"},{"a":1,"n":"lookArea","t":4,"rt":PortableLookArea,"sn":"lookArea"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"mapArea","t":4,"rt":$n[0].Rect,"sn":"mapArea"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"obstacles","t":4,"rt":CameraObstacleAvoider,"sn":"obstacles"},{"a":2,"n":"pitch","t":4,"rt":$n[1].Single,"sn":"pitch","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"pivot","t":4,"rt":$n[0].Vector3,"sn":"pivot"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"safeArea","t":4,"rt":$n[0].Rect,"sn":"safeArea"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"sceneCamera","t":4,"rt":$n[0].Camera,"sn":"sceneCamera"},{"a":2,"n":"target","t":4,"rt":$n[0].Transform,"sn":"target"},{"a":2,"n":"yaw","t":4,"rt":$n[1].Single,"sn":"yaw","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}}]}; }, $n);
+    $m("Saeeh.EggCamera", function () { return {"att":1048577,"a":2,"at":[new UnityEngine.RequireComponent.$ctor1(UnityEngine.Camera, CameraObstacleAvoider)],"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":1,"n":"LateUpdate","t":8,"sn":"LateUpdate","rt":$n[1].Void},{"a":1,"n":"LimitAxis","is":true,"t":8,"pi":[{"n":"origin","pt":$n[1].Single,"ps":0},{"n":"direction","pt":$n[1].Single,"ps":1},{"n":"min","pt":$n[1].Single,"ps":2},{"n":"max","pt":$n[1].Single,"ps":3},{"n":"distance","pt":$n[1].Single,"ps":4}],"sn":"LimitAxis","rt":$n[1].Single,"p":[$n[1].Single,$n[1].Single,$n[1].Single,$n[1].Single,$n[1].Single],"box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":4,"n":"ShowSafeZone","t":8,"pi":[{"n":"point","pt":$n[0].Vector3,"ps":0}],"sn":"ShowSafeZone","rt":$n[1].Void,"p":[$n[0].Vector3]},{"a":1,"n":"Start","t":8,"sn":"Start","rt":$n[1].Void},{"a":4,"n":"ShowingSafeZone","t":16,"rt":$n[1].Boolean,"g":{"a":4,"n":"get_ShowingSafeZone","t":8,"rt":$n[1].Boolean,"fg":"ShowingSafeZone","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"s":{"a":1,"n":"set_ShowingSafeZone","t":8,"p":[$n[1].Boolean],"rt":$n[1].Void,"fs":"ShowingSafeZone"},"fn":"ShowingSafeZone"},{"a":1,"n":"desiredPitch","t":4,"rt":$n[1].Single,"sn":"desiredPitch","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":2,"n":"distance","t":4,"rt":$n[1].Single,"sn":"distance","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"focusPitch","t":4,"rt":$n[1].Single,"sn":"focusPitch","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"focusTime","t":4,"rt":$n[1].Single,"sn":"focusTime","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"focusYaw","t":4,"rt":$n[1].Single,"sn":"focusYaw","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"hud","t":4,"rt":$n[4].EggHud,"sn":"hud"},{"a":1,"n":"lookArea","t":4,"rt":PortableLookArea,"sn":"lookArea"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"mapArea","t":4,"rt":$n[0].Rect,"sn":"mapArea"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"obstacles","t":4,"rt":CameraObstacleAvoider,"sn":"obstacles"},{"a":2,"n":"pitch","t":4,"rt":$n[1].Single,"sn":"pitch","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"pivot","t":4,"rt":$n[0].Vector3,"sn":"pivot"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"safeArea","t":4,"rt":$n[0].Rect,"sn":"safeArea"},{"a":1,"n":"safeZoneShown","t":4,"rt":$n[1].Boolean,"sn":"safeZoneShown","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"sceneCamera","t":4,"rt":$n[0].Camera,"sn":"sceneCamera"},{"a":2,"n":"target","t":4,"rt":$n[0].Transform,"sn":"target"},{"a":2,"n":"yaw","t":4,"rt":$n[1].Single,"sn":"yaw","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"backing":true,"n":"<ShowingSafeZone>k__BackingField","t":4,"rt":$n[1].Boolean,"sn":"ShowingSafeZone","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}}]}; }, $n);
     /*Saeeh.EggCamera end.*/
 
     /*Saeeh.GameplayJson start.*/
@@ -7233,7 +7454,7 @@ if ( TRACE ) { TRACE( "TreadmillSpeedBurstItem#SetAlpha", this ); }
     /*Saeeh.EggGuardian end.*/
 
     /*Saeeh.EggHud start.*/
-    $m("Saeeh.EggHud", function () { return {"nested":[$n[4].EggHud.PopupBinding],"att":1048577,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":1,"n":"AddDragEvent","is":true,"t":8,"pi":[{"n":"trigger","pt":$n[3].EventTrigger,"ps":0},{"n":"type","pt":$n[3].EventTriggerType,"ps":1},{"n":"action","pt":Function,"ps":2}],"sn":"AddDragEvent","rt":$n[1].Void,"p":[$n[3].EventTrigger,$n[3].EventTriggerType,Function]},{"a":1,"n":"Bind","is":true,"t":8,"pi":[{"n":"button","pt":$n[7].Button,"ps":0},{"n":"action","pt":Function,"ps":1}],"sn":"Bind","rt":$n[1].Void,"p":[$n[7].Button,Function]},{"a":1,"n":"BindFullVersionPopup","t":8,"sn":"BindFullVersionPopup","rt":$n[1].Void},{"a":1,"n":"ClosePanels","t":8,"sn":"ClosePanels","rt":$n[1].Void},{"a":1,"n":"ConfigureBagDrag","t":8,"pi":[{"n":"events","pt":$n[3].EventTrigger,"ps":0},{"n":"item","pt":Function,"ps":1}],"sn":"ConfigureBagDrag","rt":$n[1].Void,"p":[$n[3].EventTrigger,Function]},{"a":2,"n":"Initialize","t":8,"pi":[{"n":"game","pt":$n[4].GameController,"ps":0}],"sn":"Initialize","rt":$n[1].Void,"p":[$n[4].GameController]},{"a":1,"n":"InitializeBag","t":8,"sn":"InitializeBag","rt":$n[1].Void},{"a":1,"n":"ItemSprite","t":8,"pi":[{"n":"item","pt":$n[4].OwnedItem,"ps":0}],"sn":"ItemSprite","rt":$n[0].Sprite,"p":[$n[4].OwnedItem]},{"a":2,"n":"Number","is":true,"t":8,"pi":[{"n":"value","pt":$n[1].Double,"ps":0}],"sn":"Number","rt":$n[1].String,"p":[$n[1].Double]},{"a":1,"n":"OnDestroy","t":8,"sn":"OnDestroy","rt":$n[1].Void},{"a":1,"n":"OnDropPressed","t":8,"sn":"OnDropPressed","rt":$n[1].Void},{"a":2,"n":"Open","t":8,"pi":[{"n":"name","pt":$n[1].String,"ps":0}],"sn":"Open","rt":$n[1].Void,"p":[$n[1].String]},{"a":2,"n":"OpenEndWallPopup","t":8,"sn":"OpenEndWallPopup","rt":$n[1].Void},{"a":1,"n":"PlayPopupSound","t":8,"sn":"PlayPopupSound","rt":$n[1].Void},{"a":2,"n":"Rarity","is":true,"t":8,"pi":[{"n":"value","pt":$n[1].Int32,"ps":0}],"sn":"Rarity","rt":$n[1].String,"p":[$n[1].Int32]},{"a":4,"n":"RecordCameraRotation","t":8,"pi":[{"n":"degrees","pt":$n[1].Single,"ps":0}],"sn":"RecordCameraRotation","rt":$n[1].Void,"p":[$n[1].Single]},{"a":4,"n":"RecordJump","t":8,"sn":"RecordJump","rt":$n[1].Void},{"a":1,"n":"RefreshBag","t":8,"sn":"RefreshBag","rt":$n[1].Void},{"a":1,"n":"RefreshChaseWarning","t":8,"sn":"RefreshChaseWarning","rt":$n[1].Void},{"a":1,"n":"RefreshGameHud","t":8,"sn":"RefreshGameHud","rt":$n[1].Void},{"a":1,"n":"RefreshTutorialHand","t":8,"pi":[{"n":"step","pt":$n[1].Int32,"ps":0},{"n":"nearEgg","pt":$n[1].Boolean,"ps":1},{"n":"canPlace","pt":$n[1].Boolean,"ps":2},{"n":"canHatch","pt":$n[1].Boolean,"ps":3}],"sn":"RefreshTutorialHand","rt":$n[1].Void,"p":[$n[1].Int32,$n[1].Boolean,$n[1].Boolean,$n[1].Boolean]},{"a":2,"n":"ReleaseInteract","t":8,"sn":"ReleaseInteract","rt":$n[1].Void},{"a":1,"n":"ShowBagCard","t":8,"pi":[{"n":"index","pt":$n[1].Int32,"ps":0},{"n":"item","pt":$n[4].OwnedItem,"ps":1}],"sn":"ShowBagCard","rt":$n[1].Void,"p":[$n[1].Int32,$n[4].OwnedItem]},{"a":1,"n":"ShowFeaturePopup","t":8,"pi":[{"n":"panel","pt":$n[0].GameObject,"ps":0}],"sn":"ShowFeaturePopup","rt":$n[1].Void,"p":[$n[0].GameObject]},{"a":1,"n":"StartHint","t":8,"pi":[{"n":"nearEgg","pt":$n[1].Boolean,"ps":0}],"sn":"StartHint","rt":$n[1].String,"p":[$n[1].Boolean]},{"a":1,"n":"ToggleBag","t":8,"sn":"ToggleBag","rt":$n[1].Void},{"a":1,"n":"Update","t":8,"sn":"Update","rt":$n[1].Void},{"a":1,"n":"UpdatePreview","t":8,"pi":[{"n":"pointer","pt":$n[3].PointerEventData,"ps":0}],"sn":"UpdatePreview","rt":$n[1].Void,"p":[$n[3].PointerEventData]},{"a":1,"n":"UsePocket","t":8,"pi":[{"n":"slot","pt":$n[1].Int32,"ps":0}],"sn":"UsePocket","rt":$n[1].Void,"p":[$n[1].Int32]},{"a":1,"n":"FeaturePopupOpen","t":16,"rt":$n[1].Boolean,"g":{"a":1,"n":"get_FeaturePopupOpen","t":8,"rt":$n[1].Boolean,"fg":"FeaturePopupOpen","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"FeaturePopupOpen"},{"a":2,"n":"InteractHeld","t":16,"rt":$n[1].Boolean,"g":{"a":2,"n":"get_InteractHeld","t":8,"rt":$n[1].Boolean,"fg":"InteractHeld","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"InteractHeld"},{"a":4,"n":"LookArea","t":16,"rt":PortableLookArea,"g":{"a":4,"n":"get_LookArea","t":8,"rt":PortableLookArea,"fg":"LookArea"},"fn":"LookArea"},{"a":2,"n":"MenuOpen","t":16,"rt":$n[1].Boolean,"g":{"a":2,"n":"get_MenuOpen","t":8,"rt":$n[1].Boolean,"fg":"MenuOpen","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"MenuOpen"},{"a":2,"n":"MoveInput","t":16,"rt":$n[0].Vector2,"g":{"a":2,"n":"get_MoveInput","t":8,"rt":$n[0].Vector2,"fg":"MoveInput"},"fn":"MoveInput"},{"a":1,"n":"activeFeaturePanel","t":4,"rt":$n[0].GameObject,"sn":"activeFeaturePanel"},{"a":1,"n":"bagPages","t":4,"rt":$n[1].Array.type(System.String),"sn":"bagPages","ro":true},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"bagPanel","t":4,"rt":$n[0].GameObject,"sn":"bagPanel"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"bagScroll","t":4,"rt":$n[7].ScrollRect,"sn":"bagScroll"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"bagTabs","t":4,"rt":System.Array.type(UnityEngine.UI.Button),"sn":"bagTabs"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"blockPanel","t":4,"rt":$n[7].Button,"sn":"blockPanel"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"cardPrefab","t":4,"rt":$n[4].BagCardView,"sn":"cardPrefab"},{"a":1,"n":"cards","t":4,"rt":$n[5].List$1(Saeeh.BagCardView),"sn":"cards","ro":true},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"chaseMusic","t":4,"rt":$n[0].AudioSource,"sn":"chaseMusic"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"chaseVignette","t":4,"rt":$n[7].RawImage,"sn":"chaseVignette"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"chaseWarning","t":4,"rt":$n[0].GameObject,"sn":"chaseWarning"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"dailyBadge","t":4,"rt":$n[0].GameObject,"sn":"dailyBadge"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"dragPreview","t":4,"rt":$n[7].Image,"sn":"dragPreview"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"dropControl","t":4,"rt":$n[0].GameObject,"sn":"dropControl"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"endWallLogo","t":4,"rt":$n[7].RawImage,"sn":"endWallLogo"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"endWallTitle","t":4,"rt":$n[2].TMP_Text,"sn":"endWallTitle"},{"a":1,"n":"featurePanels","t":4,"rt":$n[5].Dictionary$2(System.String,UnityEngine.GameObject),"sn":"featurePanels","ro":true},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"firstPocketIcon","t":4,"rt":$n[7].Image,"sn":"firstPocketIcon"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"guide","t":4,"rt":$n[2].TMP_Text,"sn":"guide"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"guideBanner","t":4,"rt":$n[0].GameObject,"sn":"guideBanner"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"holdBar","t":4,"rt":$n[7].RawImage,"sn":"holdBar"},{"a":1,"n":"holdStroke","t":4,"rt":$n[0].Material,"sn":"holdStroke"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"hudButtons","t":4,"rt":System.Array.type(UnityEngine.UI.Button),"sn":"hudButtons"},{"a":1,"n":"icons","t":4,"rt":$n[5].Dictionary$2(System.String,UnityEngine.Sprite),"sn":"icons","ro":true},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"interact","t":4,"rt":$n[4].HoldButton,"sn":"interact"},{"a":1,"n":"lastRevision","t":4,"rt":$n[1].Int32,"sn":"lastRevision","box":function ($v) { return Bridge.box($v, System.Int32);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"lookArea","t":4,"rt":PortableLookArea,"sn":"lookArea"},{"a":1,"n":"moved","t":4,"rt":$n[1].Boolean,"sn":"moved","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"notice","t":4,"rt":$n[2].TMP_Text,"sn":"notice"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"phase","t":4,"rt":$n[2].TMP_Text,"sn":"phase"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"phaseFrame","t":4,"rt":$n[7].Image,"sn":"phaseFrame"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":4,"n":"playworks","t":4,"rt":LunaController,"sn":"playworks"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"pocketIcons","t":4,"rt":System.Array.type(UnityEngine.UI.Image),"sn":"pocketIcons"},{"a":1,"n":"pocketRevision","t":4,"rt":$n[1].Int32,"sn":"pocketRevision","box":function ($v) { return Bridge.box($v, System.Int32);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"popupAudio","t":4,"rt":$n[0].AudioSource,"sn":"popupAudio"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"popupBindings","t":4,"rt":System.Array.type(Saeeh.EggHud.PopupBinding),"sn":"popupBindings"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"popupOpenClip","t":4,"rt":$n[0].AudioClip,"sn":"popupOpenClip"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"root","t":4,"rt":$n[0].RectTransform,"sn":"root"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"runTitleFill","t":4,"rt":$n[7].Image,"sn":"runTitleFill"},{"a":1,"n":"session","t":4,"rt":$n[4].GameController,"sn":"session"},{"a":1,"n":"slotButtons","t":4,"rt":System.Array.type(Saeeh.InventoryTabButton),"sn":"slotButtons","ro":true},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"slotDragEvents","t":4,"rt":System.Array.type(UnityEngine.EventSystems.EventTrigger),"sn":"slotDragEvents"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"speed","t":4,"rt":$n[2].TMP_Text,"sn":"speed"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"stats","t":4,"rt":$n[2].TMP_Text,"sn":"stats"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"stick","t":4,"rt":$n[4].VirtualStick,"sn":"stick"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"sun","t":4,"rt":$n[7].Image,"sn":"sun"},{"a":1,"n":"tab","t":4,"rt":$n[1].String,"sn":"tab"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"tabFaces","t":4,"rt":System.Array.type(UnityEngine.UI.Image),"sn":"tabFaces"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"tabLabels","t":4,"rt":System.Array.type(UnityEngine.GameObject),"sn":"tabLabels"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"tutorialHand","t":4,"rt":$n[0].RectTransform,"sn":"tutorialHand"},{"a":1,"n":"tutorialHints","is":true,"t":4,"rt":$n[1].Array.type(System.String),"sn":"tutorialHints","ro":true},{"a":1,"n":"tutorialJumped","t":4,"rt":$n[1].Boolean,"sn":"tutorialJumped","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"tutorialRotation","t":4,"rt":$n[1].Single,"sn":"tutorialRotation","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"tutorialRunBar","t":4,"rt":$n[7].Slider,"sn":"tutorialRunBar"}]}; }, $n);
+    $m("Saeeh.EggHud", function () { return {"nested":[$n[4].EggHud.PopupBinding],"att":1048577,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":1,"n":"AddDragEvent","is":true,"t":8,"pi":[{"n":"trigger","pt":$n[3].EventTrigger,"ps":0},{"n":"type","pt":$n[3].EventTriggerType,"ps":1},{"n":"action","pt":Function,"ps":2}],"sn":"AddDragEvent","rt":$n[1].Void,"p":[$n[3].EventTrigger,$n[3].EventTriggerType,Function]},{"a":1,"n":"Bind","t":8,"pi":[{"n":"button","pt":$n[7].Button,"ps":0},{"n":"action","pt":Function,"ps":1}],"sn":"Bind","rt":$n[1].Void,"p":[$n[7].Button,Function]},{"a":1,"n":"BindFullVersionPopup","t":8,"sn":"BindFullVersionPopup","rt":$n[1].Void},{"a":1,"n":"ClosePanels","t":8,"sn":"ClosePanels","rt":$n[1].Void},{"a":1,"n":"ConfigureBagDrag","t":8,"pi":[{"n":"events","pt":$n[3].EventTrigger,"ps":0},{"n":"item","pt":Function,"ps":1}],"sn":"ConfigureBagDrag","rt":$n[1].Void,"p":[$n[3].EventTrigger,Function]},{"a":2,"n":"Initialize","t":8,"pi":[{"n":"game","pt":$n[4].GameController,"ps":0}],"sn":"Initialize","rt":$n[1].Void,"p":[$n[4].GameController]},{"a":1,"n":"InitializeBag","t":8,"sn":"InitializeBag","rt":$n[1].Void},{"a":1,"n":"ItemSprite","t":8,"pi":[{"n":"item","pt":$n[4].OwnedItem,"ps":0}],"sn":"ItemSprite","rt":$n[0].Sprite,"p":[$n[4].OwnedItem]},{"a":2,"n":"Number","is":true,"t":8,"pi":[{"n":"value","pt":$n[1].Double,"ps":0}],"sn":"Number","rt":$n[1].String,"p":[$n[1].Double]},{"a":1,"n":"OnDestroy","t":8,"sn":"OnDestroy","rt":$n[1].Void},{"a":1,"n":"OnDropPressed","t":8,"sn":"OnDropPressed","rt":$n[1].Void},{"a":2,"n":"Open","t":8,"pi":[{"n":"name","pt":$n[1].String,"ps":0}],"sn":"Open","rt":$n[1].Void,"p":[$n[1].String]},{"a":2,"n":"OpenEndWallPopup","t":8,"sn":"OpenEndWallPopup","rt":$n[1].Void},{"a":1,"n":"PlayPopupSound","t":8,"sn":"PlayPopupSound","rt":$n[1].Void},{"a":2,"n":"Rarity","is":true,"t":8,"pi":[{"n":"value","pt":$n[1].Int32,"ps":0}],"sn":"Rarity","rt":$n[1].String,"p":[$n[1].Int32]},{"a":1,"n":"RefreshBag","t":8,"sn":"RefreshBag","rt":$n[1].Void},{"a":1,"n":"RefreshChaseWarning","t":8,"sn":"RefreshChaseWarning","rt":$n[1].Void},{"a":1,"n":"RefreshGameHud","t":8,"sn":"RefreshGameHud","rt":$n[1].Void},{"a":1,"n":"RefreshTutorialHand","t":8,"pi":[{"n":"step","pt":$n[1].Int32,"ps":0},{"n":"nearEgg","pt":$n[1].Boolean,"ps":1},{"n":"canPlace","pt":$n[1].Boolean,"ps":2},{"n":"canHatch","pt":$n[1].Boolean,"ps":3},{"n":"incubator","pt":$n[4].PenItemDisplay,"ps":4},{"n":"canUpgrade","pt":$n[1].Boolean,"ps":5}],"sn":"RefreshTutorialHand","rt":$n[1].Void,"p":[$n[1].Int32,$n[1].Boolean,$n[1].Boolean,$n[1].Boolean,$n[4].PenItemDisplay,$n[1].Boolean]},{"a":2,"n":"ReleaseInteract","t":8,"sn":"ReleaseInteract","rt":$n[1].Void},{"a":1,"n":"ShowBagCard","t":8,"pi":[{"n":"index","pt":$n[1].Int32,"ps":0},{"n":"item","pt":$n[4].OwnedItem,"ps":1}],"sn":"ShowBagCard","rt":$n[1].Void,"p":[$n[1].Int32,$n[4].OwnedItem]},{"a":1,"n":"ShowFeaturePopup","t":8,"pi":[{"n":"panel","pt":$n[0].GameObject,"ps":0}],"sn":"ShowFeaturePopup","rt":$n[1].Void,"p":[$n[0].GameObject]},{"a":1,"n":"ShowTutorialHand","t":8,"pi":[{"n":"hand","pt":$n[0].GameObject,"ps":0}],"sn":"ShowTutorialHand","rt":$n[1].Void,"p":[$n[0].GameObject]},{"a":1,"n":"ToggleBag","t":8,"sn":"ToggleBag","rt":$n[1].Void},{"a":1,"n":"Update","t":8,"sn":"Update","rt":$n[1].Void},{"a":1,"n":"UpdatePreview","t":8,"pi":[{"n":"pointer","pt":$n[3].PointerEventData,"ps":0}],"sn":"UpdatePreview","rt":$n[1].Void,"p":[$n[3].PointerEventData]},{"a":1,"n":"UsePocket","t":8,"pi":[{"n":"slot","pt":$n[1].Int32,"ps":0}],"sn":"UsePocket","rt":$n[1].Void,"p":[$n[1].Int32]},{"a":1,"n":"FeaturePopupOpen","t":16,"rt":$n[1].Boolean,"g":{"a":1,"n":"get_FeaturePopupOpen","t":8,"rt":$n[1].Boolean,"fg":"FeaturePopupOpen","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"FeaturePopupOpen"},{"a":2,"n":"InteractHeld","t":16,"rt":$n[1].Boolean,"g":{"a":2,"n":"get_InteractHeld","t":8,"rt":$n[1].Boolean,"fg":"InteractHeld","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"InteractHeld"},{"a":4,"n":"LookArea","t":16,"rt":PortableLookArea,"g":{"a":4,"n":"get_LookArea","t":8,"rt":PortableLookArea,"fg":"LookArea"},"fn":"LookArea"},{"a":2,"n":"MenuOpen","t":16,"rt":$n[1].Boolean,"g":{"a":2,"n":"get_MenuOpen","t":8,"rt":$n[1].Boolean,"fg":"MenuOpen","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"MenuOpen"},{"a":2,"n":"MoveInput","t":16,"rt":$n[0].Vector2,"g":{"a":2,"n":"get_MoveInput","t":8,"rt":$n[0].Vector2,"fg":"MoveInput"},"fn":"MoveInput"},{"a":1,"n":"activeFeaturePanel","t":4,"rt":$n[0].GameObject,"sn":"activeFeaturePanel"},{"a":1,"n":"activeTutorialHand","t":4,"rt":$n[0].GameObject,"sn":"activeTutorialHand"},{"a":1,"n":"bagPages","t":4,"rt":$n[1].Array.type(System.String),"sn":"bagPages","ro":true},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"bagPanel","t":4,"rt":$n[0].GameObject,"sn":"bagPanel"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"bagScroll","t":4,"rt":$n[7].ScrollRect,"sn":"bagScroll"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"bagTabs","t":4,"rt":System.Array.type(UnityEngine.UI.Button),"sn":"bagTabs"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"blockPanel","t":4,"rt":$n[7].Button,"sn":"blockPanel"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"cardPrefab","t":4,"rt":$n[4].BagCardView,"sn":"cardPrefab"},{"a":1,"n":"cards","t":4,"rt":$n[5].List$1(Saeeh.BagCardView),"sn":"cards","ro":true},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"chaseMusic","t":4,"rt":$n[0].AudioSource,"sn":"chaseMusic"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"chaseVignette","t":4,"rt":$n[7].RawImage,"sn":"chaseVignette"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"chaseWarning","t":4,"rt":$n[0].GameObject,"sn":"chaseWarning"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"dailyBadge","t":4,"rt":$n[0].GameObject,"sn":"dailyBadge"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"dragPreview","t":4,"rt":$n[7].Image,"sn":"dragPreview"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"dropControl","t":4,"rt":$n[0].GameObject,"sn":"dropControl"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"dropHand","t":4,"rt":$n[0].GameObject,"sn":"dropHand"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"endWallLogo","t":4,"rt":$n[7].RawImage,"sn":"endWallLogo"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"endWallTitle","t":4,"rt":$n[2].TMP_Text,"sn":"endWallTitle"},{"a":1,"n":"featurePanels","t":4,"rt":$n[5].Dictionary$2(System.String,UnityEngine.GameObject),"sn":"featurePanels","ro":true},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"firstPocketIcon","t":4,"rt":$n[7].Image,"sn":"firstPocketIcon"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"guide","t":4,"rt":$n[2].TMP_Text,"sn":"guide"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"guideBanner","t":4,"rt":$n[0].GameObject,"sn":"guideBanner"},{"a":1,"n":"guideStart","t":4,"rt":$n[1].Single,"sn":"guideStart","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"hatchIcon","t":4,"rt":$n[0].GameObject,"sn":"hatchIcon"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"holdBar","t":4,"rt":$n[7].RawImage,"sn":"holdBar"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"holdHand","t":4,"rt":$n[0].GameObject,"sn":"holdHand"},{"a":1,"n":"holdStroke","t":4,"rt":$n[0].Material,"sn":"holdStroke"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"hudButtons","t":4,"rt":System.Array.type(UnityEngine.UI.Button),"sn":"hudButtons"},{"a":1,"n":"icons","t":4,"rt":$n[5].Dictionary$2(System.String,UnityEngine.Sprite),"sn":"icons","ro":true},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"interact","t":4,"rt":$n[4].HoldButton,"sn":"interact"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"interactIcon","t":4,"rt":$n[0].GameObject,"sn":"interactIcon"},{"a":1,"n":"lastGuide","t":4,"rt":$n[1].String,"sn":"lastGuide"},{"a":1,"n":"lastRevision","t":4,"rt":$n[1].Int32,"sn":"lastRevision","box":function ($v) { return Bridge.box($v, System.Int32);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"lookArea","t":4,"rt":PortableLookArea,"sn":"lookArea"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"moveHand","t":4,"rt":$n[0].GameObject,"sn":"moveHand"},{"a":1,"n":"moved","t":4,"rt":$n[1].Boolean,"sn":"moved","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"notice","t":4,"rt":$n[2].TMP_Text,"sn":"notice"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"phase","t":4,"rt":$n[2].TMP_Text,"sn":"phase"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"phaseFrame","t":4,"rt":$n[7].Image,"sn":"phaseFrame"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":4,"n":"playworks","t":4,"rt":LunaController,"sn":"playworks"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"pocketIcons","t":4,"rt":System.Array.type(UnityEngine.UI.Image),"sn":"pocketIcons"},{"a":1,"n":"pocketRevision","t":4,"rt":$n[1].Int32,"sn":"pocketRevision","box":function ($v) { return Bridge.box($v, System.Int32);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"popupAudio","t":4,"rt":$n[0].AudioSource,"sn":"popupAudio"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"popupBindings","t":4,"rt":System.Array.type(Saeeh.EggHud.PopupBinding),"sn":"popupBindings"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"popupOpenClip","t":4,"rt":$n[0].AudioClip,"sn":"popupOpenClip"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"root","t":4,"rt":$n[0].RectTransform,"sn":"root"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"runTitleFill","t":4,"rt":$n[7].Image,"sn":"runTitleFill"},{"a":1,"n":"session","t":4,"rt":$n[4].GameController,"sn":"session"},{"a":1,"n":"slotButtons","t":4,"rt":System.Array.type(Saeeh.InventoryTabButton),"sn":"slotButtons","ro":true},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"slotDragEvents","t":4,"rt":System.Array.type(UnityEngine.EventSystems.EventTrigger),"sn":"slotDragEvents"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"speed","t":4,"rt":$n[2].TMP_Text,"sn":"speed"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"stats","t":4,"rt":$n[2].TMP_Text,"sn":"stats"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"stick","t":4,"rt":$n[4].VirtualStick,"sn":"stick"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"sun","t":4,"rt":$n[7].Image,"sn":"sun"},{"a":1,"n":"tab","t":4,"rt":$n[1].String,"sn":"tab"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"tabFaces","t":4,"rt":System.Array.type(UnityEngine.UI.Image),"sn":"tabFaces"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"tabLabels","t":4,"rt":System.Array.type(UnityEngine.GameObject),"sn":"tabLabels"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"tapHand","t":4,"rt":$n[0].GameObject,"sn":"tapHand"},{"a":1,"n":"tutorialHints","is":true,"t":4,"rt":$n[1].Array.type(System.String),"sn":"tutorialHints","ro":true},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"tutorialRunBar","t":4,"rt":$n[7].Slider,"sn":"tutorialRunBar"}]}; }, $n);
     /*Saeeh.EggHud end.*/
 
     /*Saeeh.EggHud+PopupBinding start.*/
@@ -7245,7 +7466,7 @@ if ( TRACE ) { TRACE( "TreadmillSpeedBurstItem#SetAlpha", this ); }
     /*Saeeh.EggZoneLayout end.*/
 
     /*Saeeh.EggWorld start.*/
-    $m("Saeeh.EggWorld", function () { return {"att":1048577,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":2,"n":"BeginNight","t":8,"sn":"BeginNight","rt":$n[1].Void},{"a":1,"n":"Box","t":8,"pi":[{"n":"name","pt":$n[1].String,"ps":0},{"n":"p","pt":$n[0].Vector3,"ps":1},{"n":"scale","pt":$n[0].Vector3,"ps":2},{"n":"color","pt":$n[0].Color,"ps":3},{"n":"parent","pt":$n[0].Transform,"ps":4},{"n":"solid","dv":true,"o":true,"pt":$n[1].Boolean,"ps":5}],"sn":"Box","rt":$n[0].GameObject,"p":[$n[1].String,$n[0].Vector3,$n[0].Vector3,$n[0].Color,$n[0].Transform,$n[1].Boolean]},{"a":2,"n":"BuildEnvironment","t":8,"sn":"BuildEnvironment","rt":$n[1].Void},{"a":4,"n":"CanBotTake","t":8,"pi":[{"n":"candidate","pt":$n[4].WorldEgg,"ps":0}],"sn":"CanBotTake","rt":$n[1].Boolean,"p":[$n[4].WorldEgg],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"Center","t":8,"pi":[{"n":"index","pt":$n[1].Int32,"ps":0}],"sn":"Center","rt":$n[0].Vector3,"p":[$n[1].Int32]},{"a":1,"n":"ConfigurePenPet","t":8,"pi":[{"n":"pet","pt":$n[4].ModelView,"ps":0},{"n":"id","pt":$n[1].String,"ps":1},{"n":"tier","pt":$n[1].Int32,"ps":2},{"n":"index","pt":$n[1].Int32,"ps":3},{"n":"position","pt":$n[0].Vector3,"ps":4},{"n":"center","pt":$n[0].Vector3,"ps":5}],"sn":"ConfigurePenPet","rt":PetWanderAgent,"p":[$n[4].ModelView,$n[1].String,$n[1].Int32,$n[1].Int32,$n[0].Vector3,$n[0].Vector3]},{"a":4,"n":"ContainsEggPosition","t":8,"pi":[{"n":"index","pt":$n[1].Int32,"ps":0},{"n":"position","pt":$n[0].Vector3,"ps":1}],"sn":"ContainsEggPosition","rt":$n[1].Boolean,"p":[$n[1].Int32,$n[0].Vector3],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":4,"n":"CreateEggVisual","t":8,"pi":[{"n":"petId","pt":$n[1].String,"ps":0},{"n":"tier","pt":$n[1].Int32,"ps":1},{"n":"parent","pt":$n[0].Transform,"ps":2}],"sn":"CreateEggVisual","rt":$n[4].ModelView,"p":[$n[1].String,$n[1].Int32,$n[0].Transform]},{"a":1,"n":"CreatePenPet","t":8,"pi":[{"n":"id","pt":$n[1].String,"ps":0},{"n":"tier","pt":$n[1].Int32,"ps":1},{"n":"index","pt":$n[1].Int32,"ps":2},{"n":"position","pt":$n[0].Vector3,"ps":3},{"n":"center","pt":$n[0].Vector3,"ps":4},{"n":"parent","pt":$n[0].Transform,"ps":5}],"sn":"CreatePenPet","rt":PetWanderAgent,"p":[$n[1].String,$n[1].Int32,$n[1].Int32,$n[0].Vector3,$n[0].Vector3,$n[0].Transform]},{"a":2,"n":"EggPosition","is":true,"t":8,"pi":[{"n":"zone","pt":$n[1].Int32,"ps":0},{"n":"slot","pt":$n[1].Int32,"ps":1}],"sn":"EggPosition","rt":$n[0].Vector3,"p":[$n[1].Int32,$n[1].Int32]},{"a":4,"n":"GuideTo","t":8,"pi":[{"n":"destination","pt":$n[0].Vector3,"ps":0},{"n":"egg","dv":null,"o":true,"pt":$n[4].ModelView,"ps":1}],"sn":"GuideTo","rt":$n[1].Void,"p":[$n[0].Vector3,$n[4].ModelView]},{"a":2,"n":"HatchNearby","t":8,"pi":[{"n":"position","pt":$n[0].Vector3,"ps":0}],"sn":"HatchNearby","rt":$n[1].Boolean,"p":[$n[0].Vector3],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":4,"n":"HideDirection","t":8,"sn":"HideDirection","rt":$n[1].Void},{"a":2,"n":"Initialize","t":8,"pi":[{"n":"session","pt":$n[4].GameController,"ps":0}],"sn":"Initialize","rt":$n[1].Void,"p":[$n[4].GameController]},{"a":1,"n":"InitializePenPets","t":8,"pi":[{"n":"center","pt":$n[0].Vector3,"ps":0},{"n":"penIndex","pt":$n[1].Int32,"ps":1}],"sn":"InitializePenPets","rt":$n[1].Void,"p":[$n[0].Vector3,$n[1].Int32]},{"a":2,"n":"Label","t":8,"pi":[{"n":"text","pt":$n[1].String,"ps":0},{"n":"p","pt":$n[0].Vector3,"ps":1},{"n":"size","pt":$n[1].Single,"ps":2},{"n":"parent","pt":$n[0].Transform,"ps":3}],"sn":"Label","rt":$n[2].TextMeshPro,"p":[$n[1].String,$n[0].Vector3,$n[1].Single,$n[0].Transform]},{"a":2,"n":"NearestEgg","t":8,"pi":[{"n":"p","pt":$n[0].Vector3,"ps":0},{"n":"range","pt":$n[1].Single,"ps":1}],"sn":"NearestEgg","rt":$n[4].WorldEgg,"p":[$n[0].Vector3,$n[1].Single]},{"a":2,"n":"Nest","t":8,"pi":[{"n":"index","pt":$n[1].Int32,"ps":0},{"n":"slot","pt":$n[1].Int32,"ps":1}],"sn":"Nest","rt":$n[0].Vector3,"p":[$n[1].Int32,$n[1].Int32]},{"a":2,"n":"NestCount","t":8,"pi":[{"n":"index","pt":$n[1].Int32,"ps":0}],"sn":"NestCount","rt":$n[1].Int32,"p":[$n[1].Int32],"box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":2,"n":"NewDay","t":8,"pi":[{"n":"bonus","pt":$n[1].Boolean,"ps":0}],"sn":"NewDay","rt":$n[1].Void,"p":[$n[1].Boolean]},{"a":4,"n":"ReadyEggNearby","t":8,"pi":[{"n":"position","pt":$n[0].Vector3,"ps":0}],"sn":"ReadyEggNearby","rt":$n[4].PenItemDisplay,"p":[$n[0].Vector3]},{"a":2,"n":"RefreshPen","t":8,"sn":"RefreshPen","rt":$n[1].Void},{"a":2,"n":"RemoveEgg","t":8,"pi":[{"n":"egg","pt":$n[4].WorldEgg,"ps":0}],"sn":"RemoveEgg","rt":$n[1].Void,"p":[$n[4].WorldEgg]},{"a":2,"n":"ResidentSpecies","is":true,"t":8,"pi":[{"n":"penIndex","pt":$n[1].Int32,"ps":0},{"n":"slot","pt":$n[1].Int32,"ps":1},{"n":"tier","out":true,"pt":$n[1].Int32,"ps":2}],"sn":"ResidentSpecies","rt":$n[1].String,"p":[$n[1].Int32,$n[1].Int32,$n[1].Int32]},{"a":2,"n":"RevealPet","t":8,"pi":[{"n":"item","pt":$n[4].OwnedItem,"ps":0}],"sn":"RevealPet","rt":$n[1].Void,"p":[$n[4].OwnedItem]},{"a":1,"n":"Shape","t":8,"pi":[{"n":"primitive","pt":$n[0].PrimitiveType,"ps":0},{"n":"name","pt":$n[1].String,"ps":1},{"n":"p","pt":$n[0].Vector3,"ps":2},{"n":"scale","pt":$n[0].Vector3,"ps":3},{"n":"color","pt":$n[0].Color,"ps":4},{"n":"parent","pt":$n[0].Transform,"ps":5},{"n":"solid","pt":$n[1].Boolean,"ps":6}],"sn":"Shape","rt":$n[0].GameObject,"p":[$n[0].PrimitiveType,$n[1].String,$n[0].Vector3,$n[0].Vector3,$n[0].Color,$n[0].Transform,$n[1].Boolean]},{"a":2,"n":"SpawnEgg","t":8,"pi":[{"n":"zone","pt":$n[1].Int32,"ps":0},{"n":"position","pt":$n[0].Vector3,"ps":1},{"n":"petId","pt":$n[1].String,"ps":2},{"n":"tier","pt":$n[1].Int32,"ps":3},{"n":"nestSlot","dv":-1,"o":true,"pt":$n[1].Int32,"ps":4}],"sn":"SpawnEgg","rt":$n[4].WorldEgg,"p":[$n[1].Int32,$n[0].Vector3,$n[1].String,$n[1].Int32,$n[1].Int32]},{"a":1,"n":"Sphere","t":8,"pi":[{"n":"name","pt":$n[1].String,"ps":0},{"n":"p","pt":$n[0].Vector3,"ps":1},{"n":"scale","pt":$n[0].Vector3,"ps":2},{"n":"color","pt":$n[0].Color,"ps":3},{"n":"parent","pt":$n[0].Transform,"ps":4}],"sn":"Sphere","rt":$n[0].GameObject,"p":[$n[1].String,$n[0].Vector3,$n[0].Vector3,$n[0].Color,$n[0].Transform]},{"a":1,"n":"Update","t":8,"sn":"Update","rt":$n[1].Void},{"a":4,"n":"Visual","t":8,"pi":[{"n":"prefab","pt":$n[4].ModelView,"ps":0},{"n":"position","pt":$n[0].Vector3,"ps":1},{"n":"height","pt":$n[1].Single,"ps":2},{"n":"parent","pt":$n[0].Transform,"ps":3}],"sn":"Visual","rt":$n[4].ModelView,"p":[$n[4].ModelView,$n[0].Vector3,$n[1].Single,$n[0].Transform]},{"a":2,"n":"ZoneCenter","is":true,"t":8,"pi":[{"n":"index","pt":$n[1].Int32,"ps":0}],"sn":"ZoneCenter","rt":$n[0].Vector3,"p":[$n[1].Int32]},{"a":2,"n":"ZoneColor","is":true,"t":8,"pi":[{"n":"index","pt":$n[1].Int32,"ps":0}],"sn":"ZoneColor","rt":$n[0].Color,"p":[$n[1].Int32]},{"a":4,"n":"MapBindings","t":16,"rt":$n[4].OriginalMapBindings,"g":{"a":4,"n":"get_MapBindings","t":8,"rt":$n[4].OriginalMapBindings,"fg":"MapBindings"},"fn":"MapBindings"},{"a":2,"n":"PlayerZoneIndex","t":16,"rt":$n[1].Int32,"g":{"a":2,"n":"get_PlayerZoneIndex","t":8,"rt":$n[1].Int32,"fg":"PlayerZoneIndex","box":function ($v) { return Bridge.box($v, System.Int32);}},"s":{"a":1,"n":"set_PlayerZoneIndex","t":8,"p":[$n[1].Int32],"rt":$n[1].Void,"fs":"PlayerZoneIndex"},"fn":"PlayerZoneIndex"},{"a":2,"n":"Session","t":16,"rt":$n[4].GameController,"g":{"a":2,"n":"get_Session","t":8,"rt":$n[4].GameController,"fg":"Session"},"s":{"a":1,"n":"set_Session","t":8,"p":[$n[4].GameController],"rt":$n[1].Void,"fs":"Session"},"fn":"Session"},{"a":2,"n":"TotalNests","t":16,"rt":$n[1].Int32,"g":{"a":2,"n":"get_TotalNests","t":8,"rt":$n[1].Int32,"fg":"TotalNests","box":function ($v) { return Bridge.box($v, System.Int32);}},"fn":"TotalNests"},{"a":4,"n":"TutorialEggModel","t":16,"rt":$n[4].ModelView,"g":{"a":4,"n":"get_TutorialEggModel","t":8,"rt":$n[4].ModelView,"fg":"TutorialEggModel"},"fn":"TutorialEggModel"},{"a":4,"n":"TutorialEggPosition","t":16,"rt":$n[0].Vector3,"g":{"a":4,"n":"get_TutorialEggPosition","t":8,"rt":$n[0].Vector3,"fg":"TutorialEggPosition"},"fn":"TutorialEggPosition"},{"a":2,"n":"LargePenPetId","is":true,"t":4,"rt":$n[1].String,"sn":"LargePenPetId"},{"a":2,"n":"LavaDragonId","is":true,"t":4,"rt":$n[1].String,"sn":"LavaDragonId"},{"a":1,"n":"PenPetTiers","is":true,"t":4,"rt":$n[1].Array.type(System.Int32),"sn":"PenPetTiers","ro":true},{"a":1,"n":"PenSpecies","is":true,"t":4,"rt":$n[1].Array.type(System.String),"sn":"PenSpecies","ro":true},{"a":4,"n":"ReadyEggScale","is":true,"t":4,"rt":$n[1].Single,"sn":"ReadyEggScale","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"__Property__Initializer__PlayerZoneIndex","t":4,"rt":$n[1].Int32,"sn":"__Property__Initializer__PlayerZoneIndex","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":2,"n":"actors","t":4,"rt":$n[5].List$1(Saeeh.EggActor),"sn":"actors","ro":true},{"a":2,"n":"catalog","t":4,"rt":$n[4].EggGameData,"sn":"catalog"},{"a":1,"n":"displayedSpeedPower","t":4,"rt":$n[1].Double,"sn":"displayedSpeedPower","box":function ($v) { return Bridge.box($v, System.Double, System.Double.format, System.Double.getHashCode);}},{"a":2,"n":"dynamicRoot","t":4,"rt":$n[0].Transform,"sn":"dynamicRoot"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"eggInfoPrefab","t":4,"rt":EggWorldInfo,"sn":"eggInfoPrefab"},{"a":2,"n":"eggs","t":4,"rt":$n[5].List$1(Saeeh.WorldEgg),"sn":"eggs","ro":true},{"a":2,"n":"environmentRoot","t":4,"rt":$n[0].Transform,"sn":"environmentRoot"},{"a":2,"n":"guardians","t":4,"rt":$n[5].List$1(Saeeh.EggGuardian),"sn":"guardians","ro":true},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"incomePopupPrefab","t":4,"rt":PetIncomePopup,"sn":"incomePopupPrefab"},{"a":1,"n":"incubators","t":4,"rt":$n[5].List$1(Saeeh.PenItemDisplay),"sn":"incubators","ro":true},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"labelPrefab","t":4,"rt":$n[2].TextMeshPro,"sn":"labelPrefab"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"labelView","t":4,"rt":$n[4].WorldBillboard,"sn":"labelView"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"mapBindings","t":4,"rt":$n[4].OriginalMapBindings,"sn":"mapBindings"},{"a":2,"n":"nightWall","t":4,"rt":$n[0].GameObject,"sn":"nightWall"},{"a":2,"n":"originalZones","t":4,"rt":System.Array.type(Saeeh.EggZoneLayout),"sn":"originalZones"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"penInfoView","t":4,"rt":$n[4].WorldBillboard,"sn":"penInfoView"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"penPetInfo","t":4,"rt":$n[0].GameObject,"sn":"penPetInfo"},{"a":1,"n":"penPets","t":4,"rt":$n[5].Dictionary$2(Saeeh.OwnedItem,PetWanderAgent),"sn":"penPets","ro":true},{"a":2,"n":"penPosition","t":4,"rt":$n[0].Vector3,"sn":"penPosition"},{"a":2,"n":"penRoot","t":4,"rt":$n[0].Transform,"sn":"penRoot"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"penSurfaceY","t":4,"rt":$n[1].Single,"sn":"penSurfaceY","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"playedHatchFireworks","t":4,"rt":$n[1].Boolean,"sn":"playedHatchFireworks","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"playerSpawn","t":4,"rt":$n[0].Vector3,"sn":"playerSpawn"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"residentPets","t":4,"rt":System.Array.type(UnityEngine.GameObject),"sn":"residentPets"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"residentViews","t":4,"rt":System.Array.type(Saeeh.ModelView),"sn":"residentViews"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"rivalActors","t":4,"rt":System.Array.type(Saeeh.EggActor),"sn":"rivalActors"},{"a":2,"n":"rivalPens","t":4,"rt":System.Array.type(UnityEngine.Transform),"sn":"rivalPens"},{"a":2,"n":"safeBoundaryZ","t":4,"rt":$n[1].Single,"sn":"safeBoundaryZ","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":2,"n":"treadmillPosition","t":4,"rt":$n[0].Vector3,"sn":"treadmillPosition"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"tutorialDirection","t":4,"rt":$n[0].LineRenderer,"sn":"tutorialDirection"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"tutorialMarker","t":4,"rt":$n[0].SpriteRenderer,"sn":"tutorialMarker"},{"a":1,"n":"zoneBounds","t":4,"rt":System.Array.type(UnityEngine.Bounds),"sn":"zoneBounds"},{"a":1,"backing":true,"n":"<PlayerZoneIndex>k__BackingField","t":4,"rt":$n[1].Int32,"sn":"PlayerZoneIndex","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"backing":true,"n":"<Session>k__BackingField","t":4,"rt":$n[4].GameController,"sn":"Session"}]}; }, $n);
+    $m("Saeeh.EggWorld", function () { return {"att":1048577,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":2,"n":"BeginNight","t":8,"sn":"BeginNight","rt":$n[1].Void},{"a":1,"n":"Box","t":8,"pi":[{"n":"name","pt":$n[1].String,"ps":0},{"n":"p","pt":$n[0].Vector3,"ps":1},{"n":"scale","pt":$n[0].Vector3,"ps":2},{"n":"color","pt":$n[0].Color,"ps":3},{"n":"parent","pt":$n[0].Transform,"ps":4},{"n":"solid","dv":true,"o":true,"pt":$n[1].Boolean,"ps":5}],"sn":"Box","rt":$n[0].GameObject,"p":[$n[1].String,$n[0].Vector3,$n[0].Vector3,$n[0].Color,$n[0].Transform,$n[1].Boolean]},{"a":2,"n":"BuildEnvironment","t":8,"sn":"BuildEnvironment","rt":$n[1].Void},{"a":4,"n":"CanBotTake","t":8,"pi":[{"n":"candidate","pt":$n[4].WorldEgg,"ps":0}],"sn":"CanBotTake","rt":$n[1].Boolean,"p":[$n[4].WorldEgg],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"Center","t":8,"pi":[{"n":"index","pt":$n[1].Int32,"ps":0}],"sn":"Center","rt":$n[0].Vector3,"p":[$n[1].Int32]},{"a":1,"n":"ConfigurePenPet","t":8,"pi":[{"n":"pet","pt":$n[4].ModelView,"ps":0},{"n":"id","pt":$n[1].String,"ps":1},{"n":"tier","pt":$n[1].Int32,"ps":2},{"n":"index","pt":$n[1].Int32,"ps":3},{"n":"position","pt":$n[0].Vector3,"ps":4},{"n":"center","pt":$n[0].Vector3,"ps":5}],"sn":"ConfigurePenPet","rt":PetWanderAgent,"p":[$n[4].ModelView,$n[1].String,$n[1].Int32,$n[1].Int32,$n[0].Vector3,$n[0].Vector3]},{"a":4,"n":"ContainsEggPosition","t":8,"pi":[{"n":"index","pt":$n[1].Int32,"ps":0},{"n":"position","pt":$n[0].Vector3,"ps":1}],"sn":"ContainsEggPosition","rt":$n[1].Boolean,"p":[$n[1].Int32,$n[0].Vector3],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":4,"n":"CreateEggVisual","t":8,"pi":[{"n":"petId","pt":$n[1].String,"ps":0},{"n":"tier","pt":$n[1].Int32,"ps":1},{"n":"parent","pt":$n[0].Transform,"ps":2}],"sn":"CreateEggVisual","rt":$n[4].ModelView,"p":[$n[1].String,$n[1].Int32,$n[0].Transform]},{"a":1,"n":"CreatePenPet","t":8,"pi":[{"n":"id","pt":$n[1].String,"ps":0},{"n":"tier","pt":$n[1].Int32,"ps":1},{"n":"index","pt":$n[1].Int32,"ps":2},{"n":"position","pt":$n[0].Vector3,"ps":3},{"n":"center","pt":$n[0].Vector3,"ps":4},{"n":"parent","pt":$n[0].Transform,"ps":5}],"sn":"CreatePenPet","rt":PetWanderAgent,"p":[$n[1].String,$n[1].Int32,$n[1].Int32,$n[0].Vector3,$n[0].Vector3,$n[0].Transform]},{"a":2,"n":"EggPosition","is":true,"t":8,"pi":[{"n":"zone","pt":$n[1].Int32,"ps":0},{"n":"slot","pt":$n[1].Int32,"ps":1}],"sn":"EggPosition","rt":$n[0].Vector3,"p":[$n[1].Int32,$n[1].Int32]},{"a":4,"n":"GuideTo","t":8,"pi":[{"n":"destination","pt":$n[0].Vector3,"ps":0},{"n":"egg","dv":null,"o":true,"pt":$n[4].ModelView,"ps":1},{"n":"markerHeight","dv":2.5,"o":true,"pt":$n[1].Single,"ps":2}],"sn":"GuideTo","rt":$n[1].Void,"p":[$n[0].Vector3,$n[4].ModelView,$n[1].Single]},{"a":2,"n":"HatchNearby","t":8,"pi":[{"n":"position","pt":$n[0].Vector3,"ps":0}],"sn":"HatchNearby","rt":$n[1].Boolean,"p":[$n[0].Vector3],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":4,"n":"HideDirection","t":8,"sn":"HideDirection","rt":$n[1].Void},{"a":2,"n":"Initialize","t":8,"pi":[{"n":"session","pt":$n[4].GameController,"ps":0}],"sn":"Initialize","rt":$n[1].Void,"p":[$n[4].GameController]},{"a":1,"n":"InitializePenPets","t":8,"pi":[{"n":"center","pt":$n[0].Vector3,"ps":0},{"n":"penIndex","pt":$n[1].Int32,"ps":1}],"sn":"InitializePenPets","rt":$n[1].Void,"p":[$n[0].Vector3,$n[1].Int32]},{"a":2,"n":"Label","t":8,"pi":[{"n":"text","pt":$n[1].String,"ps":0},{"n":"p","pt":$n[0].Vector3,"ps":1},{"n":"size","pt":$n[1].Single,"ps":2},{"n":"parent","pt":$n[0].Transform,"ps":3}],"sn":"Label","rt":$n[2].TextMeshPro,"p":[$n[1].String,$n[0].Vector3,$n[1].Single,$n[0].Transform]},{"a":2,"n":"NearestEgg","t":8,"pi":[{"n":"p","pt":$n[0].Vector3,"ps":0},{"n":"range","pt":$n[1].Single,"ps":1},{"n":"zone","dv":-1,"o":true,"pt":$n[1].Int32,"ps":2}],"sn":"NearestEgg","rt":$n[4].WorldEgg,"p":[$n[0].Vector3,$n[1].Single,$n[1].Int32]},{"a":2,"n":"Nest","t":8,"pi":[{"n":"index","pt":$n[1].Int32,"ps":0},{"n":"slot","pt":$n[1].Int32,"ps":1}],"sn":"Nest","rt":$n[0].Vector3,"p":[$n[1].Int32,$n[1].Int32]},{"a":2,"n":"NestCount","t":8,"pi":[{"n":"index","pt":$n[1].Int32,"ps":0}],"sn":"NestCount","rt":$n[1].Int32,"p":[$n[1].Int32],"box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":2,"n":"NewDay","t":8,"pi":[{"n":"bonus","pt":$n[1].Boolean,"ps":0}],"sn":"NewDay","rt":$n[1].Void,"p":[$n[1].Boolean]},{"a":4,"n":"ReadyEggNearby","t":8,"pi":[{"n":"position","pt":$n[0].Vector3,"ps":0}],"sn":"ReadyEggNearby","rt":$n[4].PenItemDisplay,"p":[$n[0].Vector3]},{"a":2,"n":"RefreshPen","t":8,"sn":"RefreshPen","rt":$n[1].Void},{"a":2,"n":"RemoveEgg","t":8,"pi":[{"n":"egg","pt":$n[4].WorldEgg,"ps":0}],"sn":"RemoveEgg","rt":$n[1].Void,"p":[$n[4].WorldEgg]},{"a":2,"n":"ResidentSpecies","is":true,"t":8,"pi":[{"n":"penIndex","pt":$n[1].Int32,"ps":0},{"n":"slot","pt":$n[1].Int32,"ps":1},{"n":"tier","out":true,"pt":$n[1].Int32,"ps":2}],"sn":"ResidentSpecies","rt":$n[1].String,"p":[$n[1].Int32,$n[1].Int32,$n[1].Int32]},{"a":2,"n":"RevealPet","t":8,"pi":[{"n":"item","pt":$n[4].OwnedItem,"ps":0}],"sn":"RevealPet","rt":$n[1].Void,"p":[$n[4].OwnedItem]},{"a":1,"n":"Shape","t":8,"pi":[{"n":"primitive","pt":$n[0].PrimitiveType,"ps":0},{"n":"name","pt":$n[1].String,"ps":1},{"n":"p","pt":$n[0].Vector3,"ps":2},{"n":"scale","pt":$n[0].Vector3,"ps":3},{"n":"color","pt":$n[0].Color,"ps":4},{"n":"parent","pt":$n[0].Transform,"ps":5},{"n":"solid","pt":$n[1].Boolean,"ps":6}],"sn":"Shape","rt":$n[0].GameObject,"p":[$n[0].PrimitiveType,$n[1].String,$n[0].Vector3,$n[0].Vector3,$n[0].Color,$n[0].Transform,$n[1].Boolean]},{"a":2,"n":"SpawnEgg","t":8,"pi":[{"n":"zone","pt":$n[1].Int32,"ps":0},{"n":"position","pt":$n[0].Vector3,"ps":1},{"n":"petId","pt":$n[1].String,"ps":2},{"n":"tier","pt":$n[1].Int32,"ps":3},{"n":"nestSlot","dv":-1,"o":true,"pt":$n[1].Int32,"ps":4}],"sn":"SpawnEgg","rt":$n[4].WorldEgg,"p":[$n[1].Int32,$n[0].Vector3,$n[1].String,$n[1].Int32,$n[1].Int32]},{"a":1,"n":"Sphere","t":8,"pi":[{"n":"name","pt":$n[1].String,"ps":0},{"n":"p","pt":$n[0].Vector3,"ps":1},{"n":"scale","pt":$n[0].Vector3,"ps":2},{"n":"color","pt":$n[0].Color,"ps":3},{"n":"parent","pt":$n[0].Transform,"ps":4}],"sn":"Sphere","rt":$n[0].GameObject,"p":[$n[1].String,$n[0].Vector3,$n[0].Vector3,$n[0].Color,$n[0].Transform]},{"a":1,"n":"Update","t":8,"sn":"Update","rt":$n[1].Void},{"a":4,"n":"Visual","t":8,"pi":[{"n":"prefab","pt":$n[4].ModelView,"ps":0},{"n":"position","pt":$n[0].Vector3,"ps":1},{"n":"height","pt":$n[1].Single,"ps":2},{"n":"parent","pt":$n[0].Transform,"ps":3}],"sn":"Visual","rt":$n[4].ModelView,"p":[$n[4].ModelView,$n[0].Vector3,$n[1].Single,$n[0].Transform]},{"a":2,"n":"ZoneCenter","is":true,"t":8,"pi":[{"n":"index","pt":$n[1].Int32,"ps":0}],"sn":"ZoneCenter","rt":$n[0].Vector3,"p":[$n[1].Int32]},{"a":2,"n":"ZoneColor","is":true,"t":8,"pi":[{"n":"index","pt":$n[1].Int32,"ps":0}],"sn":"ZoneColor","rt":$n[0].Color,"p":[$n[1].Int32]},{"a":4,"n":"MapBindings","t":16,"rt":$n[4].OriginalMapBindings,"g":{"a":4,"n":"get_MapBindings","t":8,"rt":$n[4].OriginalMapBindings,"fg":"MapBindings"},"fn":"MapBindings"},{"a":2,"n":"PlayerZoneIndex","t":16,"rt":$n[1].Int32,"g":{"a":2,"n":"get_PlayerZoneIndex","t":8,"rt":$n[1].Int32,"fg":"PlayerZoneIndex","box":function ($v) { return Bridge.box($v, System.Int32);}},"s":{"a":1,"n":"set_PlayerZoneIndex","t":8,"p":[$n[1].Int32],"rt":$n[1].Void,"fs":"PlayerZoneIndex"},"fn":"PlayerZoneIndex"},{"a":2,"n":"Session","t":16,"rt":$n[4].GameController,"g":{"a":2,"n":"get_Session","t":8,"rt":$n[4].GameController,"fg":"Session"},"s":{"a":1,"n":"set_Session","t":8,"p":[$n[4].GameController],"rt":$n[1].Void,"fs":"Session"},"fn":"Session"},{"a":2,"n":"TotalNests","t":16,"rt":$n[1].Int32,"g":{"a":2,"n":"get_TotalNests","t":8,"rt":$n[1].Int32,"fg":"TotalNests","box":function ($v) { return Bridge.box($v, System.Int32);}},"fn":"TotalNests"},{"a":4,"n":"TutorialIncubator","t":16,"rt":$n[4].PenItemDisplay,"g":{"a":4,"n":"get_TutorialIncubator","t":8,"rt":$n[4].PenItemDisplay,"fg":"TutorialIncubator"},"fn":"TutorialIncubator"},{"a":4,"n":"TutorialSafePoint","t":16,"rt":$n[0].Vector3,"g":{"a":4,"n":"get_TutorialSafePoint","t":8,"rt":$n[0].Vector3,"fg":"TutorialSafePoint"},"fn":"TutorialSafePoint"},{"a":2,"n":"LargePenPetId","is":true,"t":4,"rt":$n[1].String,"sn":"LargePenPetId"},{"a":2,"n":"LavaDragonId","is":true,"t":4,"rt":$n[1].String,"sn":"LavaDragonId"},{"a":1,"n":"PenPetTiers","is":true,"t":4,"rt":$n[1].Array.type(System.Int32),"sn":"PenPetTiers","ro":true},{"a":1,"n":"PenSpecies","is":true,"t":4,"rt":$n[1].Array.type(System.String),"sn":"PenSpecies","ro":true},{"a":4,"n":"ReadyEggScale","is":true,"t":4,"rt":$n[1].Single,"sn":"ReadyEggScale","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"__Property__Initializer__PlayerZoneIndex","t":4,"rt":$n[1].Int32,"sn":"__Property__Initializer__PlayerZoneIndex","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":2,"n":"actors","t":4,"rt":$n[5].List$1(Saeeh.EggActor),"sn":"actors","ro":true},{"a":2,"n":"catalog","t":4,"rt":$n[4].EggGameData,"sn":"catalog"},{"a":1,"n":"displayedSpeedPower","t":4,"rt":$n[1].Double,"sn":"displayedSpeedPower","box":function ($v) { return Bridge.box($v, System.Double, System.Double.format, System.Double.getHashCode);}},{"a":2,"n":"dynamicRoot","t":4,"rt":$n[0].Transform,"sn":"dynamicRoot"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"eggInfoPrefab","t":4,"rt":EggWorldInfo,"sn":"eggInfoPrefab"},{"a":2,"n":"eggs","t":4,"rt":$n[5].List$1(Saeeh.WorldEgg),"sn":"eggs","ro":true},{"a":2,"n":"environmentRoot","t":4,"rt":$n[0].Transform,"sn":"environmentRoot"},{"a":2,"n":"guardians","t":4,"rt":$n[5].List$1(Saeeh.EggGuardian),"sn":"guardians","ro":true},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"incomePopupPrefab","t":4,"rt":PetIncomePopup,"sn":"incomePopupPrefab"},{"a":1,"n":"incubators","t":4,"rt":$n[5].List$1(Saeeh.PenItemDisplay),"sn":"incubators","ro":true},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"labelPrefab","t":4,"rt":$n[2].TextMeshPro,"sn":"labelPrefab"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"labelView","t":4,"rt":$n[4].WorldBillboard,"sn":"labelView"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"mapBindings","t":4,"rt":$n[4].OriginalMapBindings,"sn":"mapBindings"},{"a":2,"n":"nightWall","t":4,"rt":$n[0].GameObject,"sn":"nightWall"},{"a":2,"n":"originalZones","t":4,"rt":System.Array.type(Saeeh.EggZoneLayout),"sn":"originalZones"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"penInfoView","t":4,"rt":$n[4].WorldBillboard,"sn":"penInfoView"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"penPetInfo","t":4,"rt":$n[0].GameObject,"sn":"penPetInfo"},{"a":1,"n":"penPets","t":4,"rt":$n[5].Dictionary$2(Saeeh.OwnedItem,PetWanderAgent),"sn":"penPets","ro":true},{"a":2,"n":"penPosition","t":4,"rt":$n[0].Vector3,"sn":"penPosition"},{"a":2,"n":"penRoot","t":4,"rt":$n[0].Transform,"sn":"penRoot"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"penSurfaceY","t":4,"rt":$n[1].Single,"sn":"penSurfaceY","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"playedHatchFireworks","t":4,"rt":$n[1].Boolean,"sn":"playedHatchFireworks","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"playerSpawn","t":4,"rt":$n[0].Vector3,"sn":"playerSpawn"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"residentPets","t":4,"rt":System.Array.type(UnityEngine.GameObject),"sn":"residentPets"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"residentViews","t":4,"rt":System.Array.type(Saeeh.ModelView),"sn":"residentViews"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"rivalActors","t":4,"rt":System.Array.type(Saeeh.EggActor),"sn":"rivalActors"},{"a":2,"n":"rivalPens","t":4,"rt":System.Array.type(UnityEngine.Transform),"sn":"rivalPens"},{"a":2,"n":"safeBoundaryZ","t":4,"rt":$n[1].Single,"sn":"safeBoundaryZ","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":2,"n":"treadmillPosition","t":4,"rt":$n[0].Vector3,"sn":"treadmillPosition"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"tutorialDirection","t":4,"rt":$n[0].MeshRenderer,"sn":"tutorialDirection"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"tutorialMarker","t":4,"rt":$n[0].SpriteRenderer,"sn":"tutorialMarker"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"tutorialSafePoint","t":4,"rt":$n[0].Vector3,"sn":"tutorialSafePoint"},{"a":1,"n":"zoneBounds","t":4,"rt":System.Array.type(UnityEngine.Bounds),"sn":"zoneBounds"},{"a":1,"backing":true,"n":"<PlayerZoneIndex>k__BackingField","t":4,"rt":$n[1].Int32,"sn":"PlayerZoneIndex","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"backing":true,"n":"<Session>k__BackingField","t":4,"rt":$n[4].GameController,"sn":"Session"}]}; }, $n);
     /*Saeeh.EggWorld end.*/
 
     /*Saeeh.WorldEgg start.*/
@@ -7261,7 +7482,7 @@ if ( TRACE ) { TRACE( "TreadmillSpeedBurstItem#SetAlpha", this ); }
     /*Saeeh.EndWallRing end.*/
 
     /*Saeeh.GameController start.*/
-    $m("Saeeh.GameController", function () { return {"att":1048577,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":1,"n":"Awake","t":8,"sn":"Awake","rt":$n[1].Void},{"a":2,"n":"BuyOrEquip","t":8,"pi":[{"n":"item","pt":$n[4].ShopDefinition,"ps":0}],"sn":"BuyOrEquip","rt":$n[1].Boolean,"p":[$n[4].ShopDefinition],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"Changed","t":8,"sn":"Changed","rt":$n[1].Void},{"a":2,"n":"ClaimDaily","t":8,"sn":"ClaimDaily","rt":$n[1].Boolean,"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"ClaimPetReward","t":8,"pi":[{"n":"id","pt":$n[1].String,"ps":0}],"sn":"ClaimPetReward","rt":$n[1].Boolean,"p":[$n[1].String],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"DailyAmount","t":8,"pi":[{"n":"reward","pt":$n[4].DailyDefinition,"ps":0}],"sn":"DailyAmount","rt":$n[1].Double,"p":[$n[4].DailyDefinition],"box":function ($v) { return Bridge.box($v, System.Double, System.Double.format, System.Double.getHashCode);}},{"a":2,"n":"DailyLabel","t":8,"pi":[{"n":"reward","pt":$n[4].DailyDefinition,"ps":0}],"sn":"DailyLabel","rt":$n[1].String,"p":[$n[4].DailyDefinition]},{"a":2,"n":"Deliver","t":8,"pi":[{"n":"egg","pt":$n[4].WorldEgg,"ps":0}],"sn":"Deliver","rt":$n[1].Void,"p":[$n[4].WorldEgg]},{"a":2,"n":"EquipBest","t":8,"sn":"EquipBest","rt":$n[1].Void},{"a":4,"n":"FirstFreePocket","t":8,"sn":"FirstFreePocket","rt":$n[1].Int32,"box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":2,"n":"Fuse","t":8,"pi":[{"n":"items","pt":$n[5].List$1(Saeeh.OwnedItem),"ps":0}],"sn":"Fuse","rt":$n[1].Boolean,"p":[$n[5].List$1(Saeeh.OwnedItem)],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"GrantPet","t":8,"pi":[{"n":"id","pt":$n[1].String,"ps":0},{"n":"tier","pt":$n[1].Int32,"ps":1}],"sn":"GrantPet","rt":$n[1].Void,"p":[$n[1].String,$n[1].Int32]},{"a":2,"n":"Hatch","t":8,"pi":[{"n":"item","pt":$n[4].OwnedItem,"ps":0}],"sn":"Hatch","rt":$n[1].Boolean,"p":[$n[4].OwnedItem],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"HatchDuration","t":8,"pi":[{"n":"item","pt":$n[4].OwnedItem,"ps":0}],"sn":"HatchDuration","rt":$n[1].Single,"p":[$n[4].OwnedItem],"box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":2,"n":"ItemIncome","t":8,"pi":[{"n":"item","pt":$n[4].OwnedItem,"ps":0}],"sn":"ItemIncome","rt":$n[1].Double,"p":[$n[4].OwnedItem],"box":function ($v) { return Bridge.box($v, System.Double, System.Double.format, System.Double.getHashCode);}},{"a":4,"n":"MoveHotbarItem","t":8,"pi":[{"n":"item","pt":$n[4].OwnedItem,"ps":0},{"n":"target","pt":$n[1].Int32,"ps":1}],"sn":"MoveHotbarItem","rt":$n[1].Void,"p":[$n[4].OwnedItem,$n[1].Int32]},{"a":2,"n":"Notify","t":8,"pi":[{"n":"message","pt":$n[1].String,"ps":0}],"sn":"Notify","rt":$n[1].Void,"p":[$n[1].String]},{"a":1,"n":"OnTreadmill","t":8,"sn":"OnTreadmill","rt":$n[1].Boolean,"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"Place","t":8,"pi":[{"n":"item","pt":$n[4].OwnedItem,"ps":0}],"sn":"Place","rt":$n[1].Boolean,"p":[$n[4].OwnedItem],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":4,"n":"PlayEffect","t":8,"pi":[{"n":"clip","pt":$n[0].AudioClip,"ps":0}],"sn":"PlayEffect","rt":$n[1].Void,"p":[$n[0].AudioClip]},{"a":4,"n":"PlayPlacementSound","t":8,"sn":"PlayPlacementSound","rt":$n[1].Void},{"a":4,"n":"PocketItem","t":8,"pi":[{"n":"pocket","pt":$n[1].Int32,"ps":0}],"sn":"PocketItem","rt":$n[4].OwnedItem,"p":[$n[1].Int32]},{"a":1,"n":"RefreshNightWallTimer","t":8,"sn":"RefreshNightWallTimer","rt":$n[1].Void},{"a":2,"n":"Sell","t":8,"pi":[{"n":"item","pt":$n[4].OwnedItem,"ps":0}],"sn":"Sell","rt":$n[1].Boolean,"p":[$n[4].OwnedItem],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"SetNight","t":8,"pi":[{"n":"night","pt":$n[1].Boolean,"ps":0}],"sn":"SetNight","rt":$n[1].Void,"p":[$n[1].Boolean]},{"a":2,"n":"Spend","t":8,"pi":[{"n":"amount","pt":$n[1].Double,"ps":0}],"sn":"Spend","rt":$n[1].Boolean,"p":[$n[1].Double],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"Start","t":8,"sn":"Start","rt":$n[1].Void},{"a":2,"n":"TogglePet","t":8,"pi":[{"n":"item","pt":$n[4].OwnedItem,"ps":0}],"sn":"TogglePet","rt":$n[1].Void,"p":[$n[4].OwnedItem]},{"a":1,"n":"Update","t":8,"sn":"Update","rt":$n[1].Void},{"a":2,"n":"UpgradeBase","t":8,"sn":"UpgradeBase","rt":$n[1].Boolean,"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"UpgradeTreadmill","t":8,"sn":"UpgradeTreadmill","rt":$n[1].Boolean,"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"CanClaimDaily","t":16,"rt":$n[1].Boolean,"g":{"a":2,"n":"get_CanClaimDaily","t":8,"rt":$n[1].Boolean,"fg":"CanClaimDaily","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"CanClaimDaily"},{"a":2,"n":"Capacity","t":16,"rt":$n[1].Int32,"g":{"a":2,"n":"get_Capacity","t":8,"rt":$n[1].Int32,"fg":"Capacity","box":function ($v) { return Bridge.box($v, System.Int32);}},"fn":"Capacity"},{"a":2,"n":"Data","t":16,"rt":$n[4].BalanceData,"g":{"a":2,"n":"get_Data","t":8,"rt":$n[4].BalanceData,"fg":"Data"},"fn":"Data"},{"a":4,"n":"GameplayCamera","t":16,"rt":$n[0].Camera,"g":{"a":4,"n":"get_GameplayCamera","t":8,"rt":$n[0].Camera,"fg":"GameplayCamera"},"fn":"GameplayCamera"},{"a":2,"n":"Income","t":16,"rt":$n[1].Double,"g":{"a":2,"n":"get_Income","t":8,"rt":$n[1].Double,"fg":"Income","box":function ($v) { return Bridge.box($v, System.Double, System.Double.format, System.Double.getHashCode);}},"fn":"Income"},{"a":2,"n":"IsNight","t":16,"rt":$n[1].Boolean,"g":{"a":2,"n":"get_IsNight","t":8,"rt":$n[1].Boolean,"fg":"IsNight","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"s":{"a":1,"n":"set_IsNight","t":8,"p":[$n[1].Boolean],"rt":$n[1].Void,"fs":"IsNight"},"fn":"IsNight"},{"a":2,"n":"NextDaily","t":16,"rt":$n[4].DailyDefinition,"g":{"a":2,"n":"get_NextDaily","t":8,"rt":$n[4].DailyDefinition,"fg":"NextDaily"},"fn":"NextDaily"},{"a":2,"n":"Notice","t":16,"rt":$n[1].String,"g":{"a":2,"n":"get_Notice","t":8,"rt":$n[1].String,"fg":"Notice"},"s":{"a":1,"n":"set_Notice","t":8,"p":[$n[1].String],"rt":$n[1].Void,"fs":"Notice"},"fn":"Notice"},{"a":2,"n":"Occupied","t":16,"rt":$n[1].Int32,"g":{"a":2,"n":"get_Occupied","t":8,"rt":$n[1].Int32,"fg":"Occupied","box":function ($v) { return Bridge.box($v, System.Int32);}},"fn":"Occupied"},{"a":2,"n":"PhaseRemaining","t":16,"rt":$n[1].Single,"g":{"a":2,"n":"get_PhaseRemaining","t":8,"rt":$n[1].Single,"fg":"PhaseRemaining","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},"fn":"PhaseRemaining"},{"a":2,"n":"Progress","t":16,"rt":$n[4].EggProgress,"g":{"a":2,"n":"get_Progress","t":8,"rt":$n[4].EggProgress,"fg":"Progress"},"s":{"a":1,"n":"set_Progress","t":8,"p":[$n[4].EggProgress],"rt":$n[1].Void,"fs":"Progress"},"fn":"Progress"},{"a":2,"n":"Revision","t":16,"rt":$n[1].Int32,"g":{"a":2,"n":"get_Revision","t":8,"rt":$n[1].Int32,"fg":"Revision","box":function ($v) { return Bridge.box($v, System.Int32);}},"s":{"a":1,"n":"set_Revision","t":8,"p":[$n[1].Int32],"rt":$n[1].Void,"fs":"Revision"},"fn":"Revision"},{"a":4,"n":"SoundEnabled","t":16,"rt":$n[1].Boolean,"g":{"a":4,"n":"get_SoundEnabled","t":8,"rt":$n[1].Boolean,"fg":"SoundEnabled","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"SoundEnabled"},{"a":2,"n":"Training","t":16,"rt":$n[1].Boolean,"g":{"a":2,"n":"get_Training","t":8,"rt":$n[1].Boolean,"fg":"Training","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"s":{"a":1,"n":"set_Training","t":8,"p":[$n[1].Boolean],"rt":$n[1].Void,"fs":"Training"},"fn":"Training"},{"a":2,"n":"TrainingGain","t":16,"rt":$n[1].Double,"g":{"a":2,"n":"get_TrainingGain","t":8,"rt":$n[1].Double,"fg":"TrainingGain","box":function ($v) { return Bridge.box($v, System.Double, System.Double.format, System.Double.getHashCode);}},"fn":"TrainingGain"},{"a":4,"n":"TutorialRunProgress","t":16,"rt":$n[1].Single,"g":{"a":4,"n":"get_TutorialRunProgress","t":8,"rt":$n[1].Single,"fg":"TutorialRunProgress","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},"fn":"TutorialRunProgress"},{"a":4,"n":"WaitingForTreadmillHint","t":16,"rt":$n[1].Boolean,"g":{"a":4,"n":"get_WaitingForTreadmillHint","t":8,"rt":$n[1].Boolean,"fg":"WaitingForTreadmillHint","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"WaitingForTreadmillHint"},{"a":1,"n":"TutorialRunDuration","is":true,"t":4,"rt":$n[1].Single,"sn":"TutorialRunDuration","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":2,"n":"attackSound","t":4,"rt":$n[0].AudioClip,"sn":"attackSound"},{"a":2,"n":"catalog","t":4,"rt":$n[4].EggGameData,"sn":"catalog"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"collectCoin","t":4,"rt":$n[0].AudioClip,"sn":"collectCoin"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"comeHome","t":4,"rt":$n[0].AudioClip,"sn":"comeHome"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"countdown","t":4,"rt":$n[0].AudioClip,"sn":"countdown"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"countdownDone","t":4,"rt":$n[0].AudioClip,"sn":"countdownDone"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":4,"n":"crackEgg","t":4,"rt":$n[0].AudioClip,"sn":"crackEgg"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":4,"n":"dayMusic","t":4,"rt":$n[0].AudioClip,"sn":"dayMusic"},{"a":2,"n":"daySeconds","t":4,"rt":$n[1].Single,"sn":"daySeconds","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"displayedNightSecond","t":4,"rt":$n[1].Int32,"sn":"displayedNightSecond","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"effects","t":4,"rt":$n[0].AudioSource,"sn":"effects"},{"a":2,"n":"footsteps","t":4,"rt":$n[0].AudioClip,"sn":"footsteps"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"gameplayCamera","t":4,"rt":$n[0].Camera,"sn":"gameplayCamera"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"hatchEgg","t":4,"rt":$n[0].AudioClip,"sn":"hatchEgg"},{"a":2,"n":"hud","t":4,"rt":$n[4].EggHud,"sn":"hud"},{"a":2,"n":"jumpSound","t":4,"rt":$n[0].AudioClip,"sn":"jumpSound"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":4,"n":"monsterSleep","t":4,"rt":$n[0].AudioClip,"sn":"monsterSleep"},{"a":2,"n":"nightHatchMultiplier","t":4,"rt":$n[1].Single,"sn":"nightHatchMultiplier","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":4,"n":"nightMusic","t":4,"rt":$n[0].AudioClip,"sn":"nightMusic"},{"a":2,"n":"nightSeconds","t":4,"rt":$n[1].Single,"sn":"nightSeconds","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"nightWallTimer","t":4,"rt":$n[2].TextMeshPro,"sn":"nightWallTimer"},{"a":1,"n":"noticeTime","t":4,"rt":$n[1].Single,"sn":"noticeTime","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"phaseTime","t":4,"rt":$n[1].Single,"sn":"phaseTime","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"placeEgg","t":4,"rt":$n[0].AudioClip,"sn":"placeEgg"},{"a":2,"n":"player","t":4,"rt":$n[4].EggActor,"sn":"player"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":4,"n":"runMusic","t":4,"rt":$n[0].AudioClip,"sn":"runMusic"},{"a":2,"n":"sky","t":4,"rt":SkyCycle,"sn":"sky"},{"a":1,"n":"trainTime","t":4,"rt":$n[1].Single,"sn":"trainTime","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":2,"n":"treadmillBurst","t":4,"rt":TreadmillSpeedBurstEffect,"sn":"treadmillBurst"},{"a":1,"n":"treadmillHintAt","t":4,"rt":$n[1].Single,"sn":"treadmillHintAt","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":2,"n":"treadmillTrigger","t":4,"rt":$n[0].BoxCollider,"sn":"treadmillTrigger"},{"a":1,"n":"tutorialRunTime","t":4,"rt":$n[1].Single,"sn":"tutorialRunTime","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"upgradeFail","t":4,"rt":$n[0].AudioClip,"sn":"upgradeFail"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"upgradeSuccess","t":4,"rt":$n[0].AudioClip,"sn":"upgradeSuccess"},{"a":2,"n":"warningSound","t":4,"rt":$n[0].AudioClip,"sn":"warningSound"},{"a":2,"n":"world","t":4,"rt":$n[4].EggWorld,"sn":"world"},{"a":1,"backing":true,"n":"<IsNight>k__BackingField","t":4,"rt":$n[1].Boolean,"sn":"IsNight","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"backing":true,"n":"<Notice>k__BackingField","t":4,"rt":$n[1].String,"sn":"Notice"},{"a":1,"backing":true,"n":"<Progress>k__BackingField","t":4,"rt":$n[4].EggProgress,"sn":"Progress"},{"a":1,"backing":true,"n":"<Revision>k__BackingField","t":4,"rt":$n[1].Int32,"sn":"Revision","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"backing":true,"n":"<Training>k__BackingField","t":4,"rt":$n[1].Boolean,"sn":"Training","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}}]}; }, $n);
+    $m("Saeeh.GameController", function () { return {"att":1048577,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":1,"n":"Awake","t":8,"sn":"Awake","rt":$n[1].Void},{"a":2,"n":"BuyOrEquip","t":8,"pi":[{"n":"item","pt":$n[4].ShopDefinition,"ps":0}],"sn":"BuyOrEquip","rt":$n[1].Boolean,"p":[$n[4].ShopDefinition],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"Changed","t":8,"sn":"Changed","rt":$n[1].Void},{"a":2,"n":"ClaimDaily","t":8,"sn":"ClaimDaily","rt":$n[1].Boolean,"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"ClaimPetReward","t":8,"pi":[{"n":"id","pt":$n[1].String,"ps":0}],"sn":"ClaimPetReward","rt":$n[1].Boolean,"p":[$n[1].String],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"DailyAmount","t":8,"pi":[{"n":"reward","pt":$n[4].DailyDefinition,"ps":0}],"sn":"DailyAmount","rt":$n[1].Double,"p":[$n[4].DailyDefinition],"box":function ($v) { return Bridge.box($v, System.Double, System.Double.format, System.Double.getHashCode);}},{"a":2,"n":"DailyLabel","t":8,"pi":[{"n":"reward","pt":$n[4].DailyDefinition,"ps":0}],"sn":"DailyLabel","rt":$n[1].String,"p":[$n[4].DailyDefinition]},{"a":2,"n":"Deliver","t":8,"pi":[{"n":"egg","pt":$n[4].WorldEgg,"ps":0}],"sn":"Deliver","rt":$n[1].Void,"p":[$n[4].WorldEgg]},{"a":2,"n":"EquipBest","t":8,"sn":"EquipBest","rt":$n[1].Void},{"a":4,"n":"FirstFreePocket","t":8,"sn":"FirstFreePocket","rt":$n[1].Int32,"box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":2,"n":"Fuse","t":8,"pi":[{"n":"items","pt":$n[5].List$1(Saeeh.OwnedItem),"ps":0}],"sn":"Fuse","rt":$n[1].Boolean,"p":[$n[5].List$1(Saeeh.OwnedItem)],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"GrantPet","t":8,"pi":[{"n":"id","pt":$n[1].String,"ps":0},{"n":"tier","pt":$n[1].Int32,"ps":1}],"sn":"GrantPet","rt":$n[1].Void,"p":[$n[1].String,$n[1].Int32]},{"a":2,"n":"Hatch","t":8,"pi":[{"n":"item","pt":$n[4].OwnedItem,"ps":0}],"sn":"Hatch","rt":$n[1].Boolean,"p":[$n[4].OwnedItem],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"HatchDuration","t":8,"pi":[{"n":"item","pt":$n[4].OwnedItem,"ps":0}],"sn":"HatchDuration","rt":$n[1].Single,"p":[$n[4].OwnedItem],"box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":2,"n":"ItemIncome","t":8,"pi":[{"n":"item","pt":$n[4].OwnedItem,"ps":0}],"sn":"ItemIncome","rt":$n[1].Double,"p":[$n[4].OwnedItem],"box":function ($v) { return Bridge.box($v, System.Double, System.Double.format, System.Double.getHashCode);}},{"a":4,"n":"MoveHotbarItem","t":8,"pi":[{"n":"item","pt":$n[4].OwnedItem,"ps":0},{"n":"target","pt":$n[1].Int32,"ps":1}],"sn":"MoveHotbarItem","rt":$n[1].Void,"p":[$n[4].OwnedItem,$n[1].Int32]},{"a":2,"n":"Notify","t":8,"pi":[{"n":"message","pt":$n[1].String,"ps":0}],"sn":"Notify","rt":$n[1].Void,"p":[$n[1].String]},{"a":1,"n":"OnTreadmill","t":8,"sn":"OnTreadmill","rt":$n[1].Boolean,"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"Place","t":8,"pi":[{"n":"item","pt":$n[4].OwnedItem,"ps":0}],"sn":"Place","rt":$n[1].Boolean,"p":[$n[4].OwnedItem],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":4,"n":"PlayEffect","t":8,"pi":[{"n":"clip","pt":$n[0].AudioClip,"ps":0}],"sn":"PlayEffect","rt":$n[1].Void,"p":[$n[0].AudioClip]},{"a":4,"n":"PlayPlacementSound","t":8,"sn":"PlayPlacementSound","rt":$n[1].Void},{"a":4,"n":"PocketItem","t":8,"pi":[{"n":"pocket","pt":$n[1].Int32,"ps":0}],"sn":"PocketItem","rt":$n[4].OwnedItem,"p":[$n[1].Int32]},{"a":1,"n":"RefreshNightWallTimer","t":8,"sn":"RefreshNightWallTimer","rt":$n[1].Void},{"a":2,"n":"Sell","t":8,"pi":[{"n":"item","pt":$n[4].OwnedItem,"ps":0}],"sn":"Sell","rt":$n[1].Boolean,"p":[$n[4].OwnedItem],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"SetNight","t":8,"pi":[{"n":"night","pt":$n[1].Boolean,"ps":0}],"sn":"SetNight","rt":$n[1].Void,"p":[$n[1].Boolean]},{"a":2,"n":"Spend","t":8,"pi":[{"n":"amount","pt":$n[1].Double,"ps":0}],"sn":"Spend","rt":$n[1].Boolean,"p":[$n[1].Double],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"Start","t":8,"sn":"Start","rt":$n[1].Void},{"a":2,"n":"TogglePet","t":8,"pi":[{"n":"item","pt":$n[4].OwnedItem,"ps":0}],"sn":"TogglePet","rt":$n[1].Void,"p":[$n[4].OwnedItem]},{"a":1,"n":"Update","t":8,"sn":"Update","rt":$n[1].Void},{"a":2,"n":"UpgradeBase","t":8,"sn":"UpgradeBase","rt":$n[1].Boolean,"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"UpgradeTreadmill","t":8,"sn":"UpgradeTreadmill","rt":$n[1].Boolean,"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"CanClaimDaily","t":16,"rt":$n[1].Boolean,"g":{"a":2,"n":"get_CanClaimDaily","t":8,"rt":$n[1].Boolean,"fg":"CanClaimDaily","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"CanClaimDaily"},{"a":2,"n":"Capacity","t":16,"rt":$n[1].Int32,"g":{"a":2,"n":"get_Capacity","t":8,"rt":$n[1].Int32,"fg":"Capacity","box":function ($v) { return Bridge.box($v, System.Int32);}},"fn":"Capacity"},{"a":2,"n":"Data","t":16,"rt":$n[4].BalanceData,"g":{"a":2,"n":"get_Data","t":8,"rt":$n[4].BalanceData,"fg":"Data"},"fn":"Data"},{"a":4,"n":"GameplayCamera","t":16,"rt":$n[0].Camera,"g":{"a":4,"n":"get_GameplayCamera","t":8,"rt":$n[0].Camera,"fg":"GameplayCamera"},"fn":"GameplayCamera"},{"a":2,"n":"Income","t":16,"rt":$n[1].Double,"g":{"a":2,"n":"get_Income","t":8,"rt":$n[1].Double,"fg":"Income","box":function ($v) { return Bridge.box($v, System.Double, System.Double.format, System.Double.getHashCode);}},"fn":"Income"},{"a":2,"n":"IsNight","t":16,"rt":$n[1].Boolean,"g":{"a":2,"n":"get_IsNight","t":8,"rt":$n[1].Boolean,"fg":"IsNight","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"s":{"a":1,"n":"set_IsNight","t":8,"p":[$n[1].Boolean],"rt":$n[1].Void,"fs":"IsNight"},"fn":"IsNight"},{"a":2,"n":"NextDaily","t":16,"rt":$n[4].DailyDefinition,"g":{"a":2,"n":"get_NextDaily","t":8,"rt":$n[4].DailyDefinition,"fg":"NextDaily"},"fn":"NextDaily"},{"a":2,"n":"Notice","t":16,"rt":$n[1].String,"g":{"a":2,"n":"get_Notice","t":8,"rt":$n[1].String,"fg":"Notice"},"s":{"a":1,"n":"set_Notice","t":8,"p":[$n[1].String],"rt":$n[1].Void,"fs":"Notice"},"fn":"Notice"},{"a":2,"n":"Occupied","t":16,"rt":$n[1].Int32,"g":{"a":2,"n":"get_Occupied","t":8,"rt":$n[1].Int32,"fg":"Occupied","box":function ($v) { return Bridge.box($v, System.Int32);}},"fn":"Occupied"},{"a":2,"n":"PhaseRemaining","t":16,"rt":$n[1].Single,"g":{"a":2,"n":"get_PhaseRemaining","t":8,"rt":$n[1].Single,"fg":"PhaseRemaining","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},"fn":"PhaseRemaining"},{"a":2,"n":"Progress","t":16,"rt":$n[4].EggProgress,"g":{"a":2,"n":"get_Progress","t":8,"rt":$n[4].EggProgress,"fg":"Progress"},"s":{"a":1,"n":"set_Progress","t":8,"p":[$n[4].EggProgress],"rt":$n[1].Void,"fs":"Progress"},"fn":"Progress"},{"a":2,"n":"Revision","t":16,"rt":$n[1].Int32,"g":{"a":2,"n":"get_Revision","t":8,"rt":$n[1].Int32,"fg":"Revision","box":function ($v) { return Bridge.box($v, System.Int32);}},"s":{"a":1,"n":"set_Revision","t":8,"p":[$n[1].Int32],"rt":$n[1].Void,"fs":"Revision"},"fn":"Revision"},{"a":4,"n":"SoundEnabled","t":16,"rt":$n[1].Boolean,"g":{"a":4,"n":"get_SoundEnabled","t":8,"rt":$n[1].Boolean,"fg":"SoundEnabled","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"SoundEnabled"},{"a":2,"n":"Training","t":16,"rt":$n[1].Boolean,"g":{"a":2,"n":"get_Training","t":8,"rt":$n[1].Boolean,"fg":"Training","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"s":{"a":1,"n":"set_Training","t":8,"p":[$n[1].Boolean],"rt":$n[1].Void,"fs":"Training"},"fn":"Training"},{"a":2,"n":"TrainingGain","t":16,"rt":$n[1].Double,"g":{"a":2,"n":"get_TrainingGain","t":8,"rt":$n[1].Double,"fg":"TrainingGain","box":function ($v) { return Bridge.box($v, System.Double, System.Double.format, System.Double.getHashCode);}},"fn":"TrainingGain"},{"a":4,"n":"TutorialRunProgress","t":16,"rt":$n[1].Single,"g":{"a":4,"n":"get_TutorialRunProgress","t":8,"rt":$n[1].Single,"fg":"TutorialRunProgress","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},"fn":"TutorialRunProgress"},{"a":1,"n":"TutorialRunDuration","is":true,"t":4,"rt":$n[1].Single,"sn":"TutorialRunDuration","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":2,"n":"attackSound","t":4,"rt":$n[0].AudioClip,"sn":"attackSound"},{"a":2,"n":"catalog","t":4,"rt":$n[4].EggGameData,"sn":"catalog"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"collectCoin","t":4,"rt":$n[0].AudioClip,"sn":"collectCoin"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"comeHome","t":4,"rt":$n[0].AudioClip,"sn":"comeHome"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"countdown","t":4,"rt":$n[0].AudioClip,"sn":"countdown"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"countdownDone","t":4,"rt":$n[0].AudioClip,"sn":"countdownDone"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":4,"n":"crackEgg","t":4,"rt":$n[0].AudioClip,"sn":"crackEgg"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":4,"n":"dayMusic","t":4,"rt":$n[0].AudioClip,"sn":"dayMusic"},{"a":2,"n":"daySeconds","t":4,"rt":$n[1].Single,"sn":"daySeconds","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"displayedNightSecond","t":4,"rt":$n[1].Int32,"sn":"displayedNightSecond","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"effects","t":4,"rt":$n[0].AudioSource,"sn":"effects"},{"a":2,"n":"footsteps","t":4,"rt":$n[0].AudioClip,"sn":"footsteps"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"gameplayCamera","t":4,"rt":$n[0].Camera,"sn":"gameplayCamera"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"hatchEgg","t":4,"rt":$n[0].AudioClip,"sn":"hatchEgg"},{"a":2,"n":"hud","t":4,"rt":$n[4].EggHud,"sn":"hud"},{"a":2,"n":"jumpSound","t":4,"rt":$n[0].AudioClip,"sn":"jumpSound"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":4,"n":"monsterSleep","t":4,"rt":$n[0].AudioClip,"sn":"monsterSleep"},{"a":2,"n":"nightHatchMultiplier","t":4,"rt":$n[1].Single,"sn":"nightHatchMultiplier","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":4,"n":"nightMusic","t":4,"rt":$n[0].AudioClip,"sn":"nightMusic"},{"a":2,"n":"nightSeconds","t":4,"rt":$n[1].Single,"sn":"nightSeconds","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"nightWallTimer","t":4,"rt":$n[2].TextMeshPro,"sn":"nightWallTimer"},{"a":1,"n":"noticeTime","t":4,"rt":$n[1].Single,"sn":"noticeTime","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"phaseTime","t":4,"rt":$n[1].Single,"sn":"phaseTime","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"placeEgg","t":4,"rt":$n[0].AudioClip,"sn":"placeEgg"},{"a":2,"n":"player","t":4,"rt":$n[4].EggActor,"sn":"player"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":4,"n":"runMusic","t":4,"rt":$n[0].AudioClip,"sn":"runMusic"},{"a":2,"n":"sky","t":4,"rt":SkyCycle,"sn":"sky"},{"a":1,"n":"trainTime","t":4,"rt":$n[1].Single,"sn":"trainTime","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":2,"n":"treadmillBurst","t":4,"rt":TreadmillSpeedBurstEffect,"sn":"treadmillBurst"},{"a":2,"n":"treadmillTrigger","t":4,"rt":$n[0].BoxCollider,"sn":"treadmillTrigger"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":4,"n":"tutorialCamera","t":4,"rt":$n[4].EggCamera,"sn":"tutorialCamera"},{"a":1,"n":"tutorialRunTime","t":4,"rt":$n[1].Single,"sn":"tutorialRunTime","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"upgradeFail","t":4,"rt":$n[0].AudioClip,"sn":"upgradeFail"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"upgradeSuccess","t":4,"rt":$n[0].AudioClip,"sn":"upgradeSuccess"},{"a":2,"n":"warningSound","t":4,"rt":$n[0].AudioClip,"sn":"warningSound"},{"a":2,"n":"world","t":4,"rt":$n[4].EggWorld,"sn":"world"},{"a":1,"backing":true,"n":"<IsNight>k__BackingField","t":4,"rt":$n[1].Boolean,"sn":"IsNight","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"backing":true,"n":"<Notice>k__BackingField","t":4,"rt":$n[1].String,"sn":"Notice"},{"a":1,"backing":true,"n":"<Progress>k__BackingField","t":4,"rt":$n[4].EggProgress,"sn":"Progress"},{"a":1,"backing":true,"n":"<Revision>k__BackingField","t":4,"rt":$n[1].Int32,"sn":"Revision","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"backing":true,"n":"<Training>k__BackingField","t":4,"rt":$n[1].Boolean,"sn":"Training","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}}]}; }, $n);
     /*Saeeh.GameController end.*/
 
     /*Saeeh.HoldButton start.*/
@@ -7277,7 +7498,7 @@ if ( TRACE ) { TRACE( "TreadmillSpeedBurstItem#SetAlpha", this ); }
     /*Saeeh.ModelView end.*/
 
     /*Saeeh.OriginalMapBindings start.*/
-    $m("Saeeh.OriginalMapBindings", function () { return {"att":1048577,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":1,"n":"AnimateBoardReveal","t":8,"sn":"AnimateBoardReveal","rt":$n[6].IEnumerator},{"a":2,"n":"Initialize","t":8,"pi":[{"n":"game","pt":$n[4].GameController,"ps":0}],"sn":"Initialize","rt":$n[1].Void,"p":[$n[4].GameController]},{"a":1,"n":"Near","is":true,"t":8,"pi":[{"n":"target","pt":$n[0].Transform,"ps":0},{"n":"position","pt":$n[0].Vector3,"ps":1}],"sn":"Near","rt":$n[1].Boolean,"p":[$n[0].Transform,$n[0].Vector3],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":4,"n":"NearUpgradeBoard","t":8,"pi":[{"n":"position","pt":$n[0].Vector3,"ps":0}],"sn":"NearUpgradeBoard","rt":$n[1].Boolean,"p":[$n[0].Vector3],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":4,"n":"NearbyPage","t":8,"pi":[{"n":"position","pt":$n[0].Vector3,"ps":0}],"sn":"NearbyPage","rt":$n[1].String,"p":[$n[0].Vector3]},{"a":1,"n":"Refresh","t":8,"sn":"Refresh","rt":$n[1].Void},{"a":4,"n":"RevealTreadmillBoard","t":8,"sn":"RevealTreadmillBoard","rt":$n[1].Void},{"a":1,"n":"SetText","is":true,"t":8,"pi":[{"n":"text","pt":$n[2].TMP_Text,"ps":0},{"n":"value","pt":$n[1].String,"ps":1}],"sn":"SetText","rt":$n[1].Void,"p":[$n[2].TMP_Text,$n[1].String]},{"a":1,"n":"Update","t":8,"sn":"Update","rt":$n[1].Void},{"a":1,"n":"ShopPages","is":true,"t":4,"rt":$n[1].Array.type(System.String),"sn":"ShopPages","ro":true},{"a":1,"n":"displayedBase","t":4,"rt":$n[1].Int32,"sn":"displayedBase","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"displayedTreadmill","t":4,"rt":$n[1].Int32,"sn":"displayedTreadmill","box":function ($v) { return Bridge.box($v, System.Int32);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"fenceMesh","t":4,"rt":$n[0].MeshFilter,"sn":"fenceMesh"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"fenceRenderer","t":4,"rt":$n[0].MeshRenderer,"sn":"fenceRenderer"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"machine","t":4,"rt":$n[0].Transform,"sn":"machine"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"penDetail","t":4,"rt":$n[2].TMP_Text,"sn":"penDetail"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"penLevel","t":4,"rt":$n[2].TMP_Text,"sn":"penLevel"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"penPrice","t":4,"rt":$n[2].TMP_Text,"sn":"penPrice"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"penUpgrade","t":4,"rt":$n[0].Transform,"sn":"penUpgrade"},{"a":1,"n":"refreshTime","t":4,"rt":$n[1].Single,"sn":"refreshTime","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"session","t":4,"rt":$n[4].GameController,"sn":"session"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"shopPoints","t":4,"rt":System.Array.type(UnityEngine.Transform),"sn":"shopPoints"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"shops","t":4,"rt":$n[0].Transform,"sn":"shops"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"speedBillboard","t":4,"rt":$n[4].WorldBillboard,"sn":"speedBillboard"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"speedText","t":4,"rt":$n[2].TMP_Text,"sn":"speedText"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"treadmillLevel","t":4,"rt":$n[2].TMP_Text,"sn":"treadmillLevel"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"treadmillModel","t":4,"rt":$n[0].GameObject,"sn":"treadmillModel"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"treadmillPrice","t":4,"rt":$n[2].TMP_Text,"sn":"treadmillPrice"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"treadmillUpgrade","t":4,"rt":$n[0].Transform,"sn":"treadmillUpgrade"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"upgradeButtons","t":4,"rt":System.Array.type(UnityEngine.UI.Button),"sn":"upgradeButtons"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"worldCanvases","t":4,"rt":System.Array.type(UnityEngine.Canvas),"sn":"worldCanvases"}]}; }, $n);
+    $m("Saeeh.OriginalMapBindings", function () { return {"att":1048577,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":1,"n":"AnimateBoardReveal","t":8,"sn":"AnimateBoardReveal","rt":$n[6].IEnumerator},{"a":4,"n":"CanInteractWithTutorialBoard","t":8,"pi":[{"n":"position","pt":$n[0].Vector3,"ps":0}],"sn":"CanInteractWithTutorialBoard","rt":$n[1].Boolean,"p":[$n[0].Vector3],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"Initialize","t":8,"pi":[{"n":"game","pt":$n[4].GameController,"ps":0}],"sn":"Initialize","rt":$n[1].Void,"p":[$n[4].GameController]},{"a":1,"n":"Near","is":true,"t":8,"pi":[{"n":"target","pt":$n[0].Transform,"ps":0},{"n":"position","pt":$n[0].Vector3,"ps":1}],"sn":"Near","rt":$n[1].Boolean,"p":[$n[0].Transform,$n[0].Vector3],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":4,"n":"NearUpgradeBoard","t":8,"pi":[{"n":"position","pt":$n[0].Vector3,"ps":0}],"sn":"NearUpgradeBoard","rt":$n[1].Boolean,"p":[$n[0].Vector3],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":4,"n":"NearbyPage","t":8,"pi":[{"n":"position","pt":$n[0].Vector3,"ps":0}],"sn":"NearbyPage","rt":$n[1].String,"p":[$n[0].Vector3]},{"a":4,"n":"Refresh","t":8,"sn":"Refresh","rt":$n[1].Void},{"a":4,"n":"RevealTreadmillBoard","t":8,"sn":"RevealTreadmillBoard","rt":$n[1].Void},{"a":1,"n":"SetText","is":true,"t":8,"pi":[{"n":"text","pt":$n[2].TMP_Text,"ps":0},{"n":"value","pt":$n[1].String,"ps":1}],"sn":"SetText","rt":$n[1].Void,"p":[$n[2].TMP_Text,$n[1].String]},{"a":4,"n":"TryTutorialUpgrade","t":8,"pi":[{"n":"position","pt":$n[0].Vector3,"ps":0}],"sn":"TryTutorialUpgrade","rt":$n[1].Boolean,"p":[$n[0].Vector3],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"Update","t":8,"sn":"Update","rt":$n[1].Void},{"a":4,"n":"BoardTopCenter","t":16,"rt":$n[0].Vector3,"g":{"a":4,"n":"get_BoardTopCenter","t":8,"rt":$n[0].Vector3,"fg":"BoardTopCenter"},"s":{"a":1,"n":"set_BoardTopCenter","t":8,"p":[$n[0].Vector3],"rt":$n[1].Void,"fs":"BoardTopCenter"},"fn":"BoardTopCenter"},{"a":4,"n":"TutorialBoardReady","t":16,"rt":$n[1].Boolean,"g":{"a":4,"n":"get_TutorialBoardReady","t":8,"rt":$n[1].Boolean,"fg":"TutorialBoardReady","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"s":{"a":1,"n":"set_TutorialBoardReady","t":8,"p":[$n[1].Boolean],"rt":$n[1].Void,"fs":"TutorialBoardReady"},"fn":"TutorialBoardReady"},{"a":1,"n":"ShopPages","is":true,"t":4,"rt":$n[1].Array.type(System.String),"sn":"ShopPages","ro":true},{"a":1,"n":"displayedBase","t":4,"rt":$n[1].Int32,"sn":"displayedBase","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"displayedTreadmill","t":4,"rt":$n[1].Int32,"sn":"displayedTreadmill","box":function ($v) { return Bridge.box($v, System.Int32);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"fenceMesh","t":4,"rt":$n[0].MeshFilter,"sn":"fenceMesh"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"fenceRenderer","t":4,"rt":$n[0].MeshRenderer,"sn":"fenceRenderer"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"machine","t":4,"rt":$n[0].Transform,"sn":"machine"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"penDetail","t":4,"rt":$n[2].TMP_Text,"sn":"penDetail"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"penLevel","t":4,"rt":$n[2].TMP_Text,"sn":"penLevel"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"penPrice","t":4,"rt":$n[2].TMP_Text,"sn":"penPrice"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"penUpgrade","t":4,"rt":$n[0].Transform,"sn":"penUpgrade"},{"a":1,"n":"refreshTime","t":4,"rt":$n[1].Single,"sn":"refreshTime","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"n":"session","t":4,"rt":$n[4].GameController,"sn":"session"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"shopPoints","t":4,"rt":System.Array.type(UnityEngine.Transform),"sn":"shopPoints"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"shops","t":4,"rt":$n[0].Transform,"sn":"shops"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"speedBillboard","t":4,"rt":$n[4].WorldBillboard,"sn":"speedBillboard"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"speedText","t":4,"rt":$n[2].TMP_Text,"sn":"speedText"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"treadmillBoardMesh","t":4,"rt":$n[0].MeshRenderer,"sn":"treadmillBoardMesh"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"treadmillLevel","t":4,"rt":$n[2].TMP_Text,"sn":"treadmillLevel"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"treadmillModel","t":4,"rt":$n[0].GameObject,"sn":"treadmillModel"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"treadmillNotification","t":4,"rt":$n[0].SpriteRenderer,"sn":"treadmillNotification"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"treadmillPrice","t":4,"rt":$n[2].TMP_Text,"sn":"treadmillPrice"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"treadmillUpgrade","t":4,"rt":$n[0].Transform,"sn":"treadmillUpgrade"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"upgradeButtons","t":4,"rt":System.Array.type(UnityEngine.UI.Button),"sn":"upgradeButtons"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"worldCanvases","t":4,"rt":System.Array.type(UnityEngine.Canvas),"sn":"worldCanvases"},{"a":1,"backing":true,"n":"<BoardTopCenter>k__BackingField","t":4,"rt":$n[0].Vector3,"sn":"BoardTopCenter"},{"a":1,"backing":true,"n":"<TutorialBoardReady>k__BackingField","t":4,"rt":$n[1].Boolean,"sn":"TutorialBoardReady","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}}]}; }, $n);
     /*Saeeh.OriginalMapBindings end.*/
 
     /*Saeeh.PlayNowPulse start.*/
@@ -7289,7 +7510,7 @@ if ( TRACE ) { TRACE( "TreadmillSpeedBurstItem#SetAlpha", this ); }
     /*Saeeh.RecordedFall end.*/
 
     /*Saeeh.VirtualStick start.*/
-    $m("Saeeh.VirtualStick", function () { return {"att":1048577,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":1,"n":"OnDisable","t":8,"sn":"OnDisable","rt":$n[1].Void},{"a":2,"n":"OnDrag","t":8,"pi":[{"n":"e","pt":$n[3].PointerEventData,"ps":0}],"sn":"OnDrag","rt":$n[1].Void,"p":[$n[3].PointerEventData]},{"a":2,"n":"OnPointerDown","t":8,"pi":[{"n":"e","pt":$n[3].PointerEventData,"ps":0}],"sn":"OnPointerDown","rt":$n[1].Void,"p":[$n[3].PointerEventData]},{"a":2,"n":"OnPointerUp","t":8,"pi":[{"n":"e","pt":$n[3].PointerEventData,"ps":0}],"sn":"OnPointerUp","rt":$n[1].Void,"p":[$n[3].PointerEventData]},{"a":1,"n":"ResetStick","t":8,"sn":"ResetStick","rt":$n[1].Void},{"a":2,"n":"Value","t":16,"rt":$n[0].Vector2,"g":{"a":2,"n":"get_Value","t":8,"rt":$n[0].Vector2,"fg":"Value"},"s":{"a":1,"n":"set_Value","t":8,"p":[$n[0].Vector2],"rt":$n[1].Void,"fs":"Value"},"fn":"Value"},{"a":2,"n":"knob","t":4,"rt":$n[0].RectTransform,"sn":"knob"},{"a":1,"n":"pointer","t":4,"rt":$n[1].Int32,"sn":"pointer","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"backing":true,"n":"<Value>k__BackingField","t":4,"rt":$n[0].Vector2,"sn":"Value"}]}; }, $n);
+    $m("Saeeh.VirtualStick", function () { return {"att":1048577,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":1,"n":"OnDisable","t":8,"sn":"OnDisable","rt":$n[1].Void},{"a":2,"n":"OnDrag","t":8,"pi":[{"n":"e","pt":$n[3].PointerEventData,"ps":0}],"sn":"OnDrag","rt":$n[1].Void,"p":[$n[3].PointerEventData]},{"a":2,"n":"OnPointerDown","t":8,"pi":[{"n":"e","pt":$n[3].PointerEventData,"ps":0}],"sn":"OnPointerDown","rt":$n[1].Void,"p":[$n[3].PointerEventData]},{"a":2,"n":"OnPointerUp","t":8,"pi":[{"n":"e","pt":$n[3].PointerEventData,"ps":0}],"sn":"OnPointerUp","rt":$n[1].Void,"p":[$n[3].PointerEventData]},{"a":1,"n":"ResetStick","t":8,"sn":"ResetStick","rt":$n[1].Void},{"a":4,"n":"GuideMovement","t":16,"rt":$n[1].Boolean,"g":{"a":4,"n":"get_GuideMovement","t":8,"rt":$n[1].Boolean,"fg":"GuideMovement","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"s":{"a":4,"n":"set_GuideMovement","t":8,"p":[$n[1].Boolean],"rt":$n[1].Void,"fs":"GuideMovement"},"fn":"GuideMovement"},{"a":2,"n":"Value","t":16,"rt":$n[0].Vector2,"g":{"a":2,"n":"get_Value","t":8,"rt":$n[0].Vector2,"fg":"Value"},"s":{"a":1,"n":"set_Value","t":8,"p":[$n[0].Vector2],"rt":$n[1].Void,"fs":"Value"},"fn":"Value"},{"a":1,"n":"dragOrigin","t":4,"rt":$n[0].Vector2,"sn":"dragOrigin"},{"a":1,"n":"guidedDrag","t":4,"rt":$n[1].Boolean,"sn":"guidedDrag","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"knob","t":4,"rt":$n[0].RectTransform,"sn":"knob"},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"moveGuide","t":4,"rt":HandTutMoveJoyStick,"sn":"moveGuide"},{"a":1,"n":"pointer","t":4,"rt":$n[1].Int32,"sn":"pointer","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"backing":true,"n":"<GuideMovement>k__BackingField","t":4,"rt":$n[1].Boolean,"sn":"GuideMovement","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"backing":true,"n":"<Value>k__BackingField","t":4,"rt":$n[0].Vector2,"sn":"Value"}]}; }, $n);
     /*Saeeh.VirtualStick end.*/
 
     /*Saeeh.WorldBillboard start.*/

@@ -130,14 +130,12 @@ public static class GameplayReferences
         var fields = new SerializedObject(hud);
         var root = (RectTransform)fields.FindProperty("root").objectReferenceValue;
         var phase = (TMP_Text)fields.FindProperty("phase").objectReferenceValue;
-        var stick = (Component)fields.FindProperty("stick").objectReferenceValue;
         var buttons = fields.FindProperty("hudButtons");
         var daily = (Button)buttons.GetArrayElementAtIndex(1).objectReferenceValue;
         var bag = root.Find("InventoryPanel");
         var scroll = bag.GetComponentInChildren<ScrollRect>(true);
         Set(hud, "dailyBadge", daily.transform.Find("Notify").gameObject);
         Set(hud, "phaseFrame", phase.transform.parent.GetComponent<Image>());
-        Set(hud, "tutorialHand", stick.transform.Find("Tutorial Hand"));
         Set(hud, "bagPanel", bag.gameObject);
         Set(hud, "bagScroll", scroll);
         Set(hud, "dragPreview", At<Image>(bag, "DragPreview"));
@@ -186,6 +184,8 @@ public static class GameplayReferences
         Set(map, "machine", machine);
         Set(map, "penUpgrade", pen);
         Set(map, "treadmillUpgrade", upgrade);
+        Set(map, "treadmillBoardMesh", At<MeshRenderer>(upgrade, "SM_UpgradeTable1"));
+        Set(map, "treadmillNotification", At<SpriteRenderer>(upgrade, "Noti/Square"));
         Set(map, "treadmillModel", machine.Find("Treadmill_1")?.gameObject);
         SetMany(map, "shopPoints", new[] {"ShopSellItem", "ShopTrail", "FuseMachine"}.Select(n => shops.Find(n)));
         SetMany(map, "worldCanvases", world.environmentRoot.GetComponentsInChildren<Canvas>(true));

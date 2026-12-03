@@ -132,7 +132,7 @@ namespace Saeeh
         {
             if (footsteps) footsteps.Stop();
         }
-        public void Jump() { if (grounded && StunRemaining <= 0) jumpRequested = true; }
+        public void Jump() { if (grounded && StunRemaining <= 0 && (isBot || !session.tutorialCamera.ShowingSafeZone)) jumpRequested = true; }
         private void Update()
         {
             if (!initialized) return;
@@ -157,7 +157,6 @@ namespace Saeeh
                 jumpRequested = false;
                 if (!isBot)
                 {
-                    session.hud.RecordJump();
                     session.PlayEffect(session.jumpSound);
                 }
             }
@@ -266,7 +265,7 @@ namespace Saeeh
         {
             Vector2 input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")) + session.hud.MoveInput;
             input = Vector2.ClampMagnitude(input, 1);
-            if (session.hud.MenuOpen) return Vector3.zero;
+            if (session.hud.MenuOpen || session.tutorialCamera.ShowingSafeZone) return Vector3.zero;
             Transform cam = session.GameplayCamera.transform;
             Vector3 forward = cam.forward; forward.y = 0; forward.Normalize(); Vector3 right = cam.right; right.y = 0; right.Normalize();
             return right * input.x + forward * input.y;
@@ -291,6 +290,7 @@ namespace Saeeh
             {
                 targetEgg = null; holdTime = 0; HoldProgress = 0;
                 var mapBindings = session.world.MapBindings;
+                if (mapBindings && mapBindings.TryTutorialUpgrade(transform.position)) { session.hud.ReleaseInteract(); return; }
                 if (session.world.HatchNearby(transform.position)) { session.hud.ReleaseInteract(); return; }
                 string page = mapBindings ? mapBindings.NearbyPage(transform.position) : null;
                 if (page != null) { session.hud.Open(page); session.hud.ReleaseInteract(); return; }
@@ -308,7 +308,13 @@ namespace Saeeh
             if (isBot && !session.world.CanBotTake(egg)) return false;
             SelectPocketItem(null);
             HeldEgg = egg; egg.carrier = this; targetEgg = null;
-            session.world.guardians[egg.zone].Alert(this); return true;
+            session.world.guardians[egg.zone].Alert(this);
+            if (!isBot && session.Progress.tutorial == 0 && egg.zone == 0)
+            {
+                session.hud.ReleaseInteract();
+                session.tutorialCamera.ShowSafeZone(session.world.TutorialSafePoint);
+            }
+            return true;
         }
         public void Drop()
         {

@@ -9,6 +9,8 @@ namespace Saeeh
     {
         private GameController session;
         [SerializeField] private Transform shops, machine, penUpgrade, treadmillUpgrade;
+        [SerializeField] private MeshRenderer treadmillBoardMesh;
+        [SerializeField] private SpriteRenderer treadmillNotification;
         [SerializeField] private Transform[] shopPoints;
         [SerializeField] private Button[] upgradeButtons;
         [SerializeField] private Canvas[] worldCanvases;
@@ -37,6 +39,19 @@ namespace Saeeh
         }
 
 
+        internal bool TutorialBoardReady { get; private set; }
+        internal Vector3 BoardTopCenter { get; private set; }
+
+        internal bool CanInteractWithTutorialBoard(Vector3 position)
+        {
+            return session.Progress.tutorial == 4 && TutorialBoardReady && Near(treadmillUpgrade, position);
+        }
+
+        internal bool TryTutorialUpgrade(Vector3 position)
+        {
+            return CanInteractWithTutorialBoard(position) && session.UpgradeTreadmill();
+        }
+
         internal void RevealTreadmillBoard()
         {
             if (!treadmillUpgrade.gameObject.activeSelf) StartCoroutine(AnimateBoardReveal());
@@ -60,12 +75,16 @@ namespace Saeeh
             }
             treadmillUpgrade.localPosition = rest;
             treadmillUpgrade.localScale = size;
+            treadmillNotification.transform.parent.gameObject.SetActive(true);
+            Bounds board = treadmillBoardMesh.bounds;
+            BoardTopCenter = new Vector3(board.center.x, Mathf.Max(board.max.y, treadmillNotification.bounds.max.y), board.center.z);
+            TutorialBoardReady = true;
             session.hud.playworks.TreadmillBoardRevealed();
         }
 
         internal string NearbyPage(Vector3 position)
         {
-            if (NearUpgradeBoard(position)) return "Upgrades";
+            if (NearUpgradeBoard(position) && (session.Progress.tutorial != 4 || TutorialBoardReady || Near(penUpgrade, position))) return "Upgrades";
             if (shops)
                 for (int i = 0; i < shopPoints.Length; i++)
                     if (Near(shopPoints[i], position)) return ShopPages[i];
@@ -73,7 +92,7 @@ namespace Saeeh
         }
         private static bool Near(Transform target, Vector3 position) { return target && target.gameObject.activeInHierarchy && Vector3.Distance(target.position, position) < 3; }
         private void Update() { if (session != null && Time.time >= refreshTime) { refreshTime = Time.time + 0.25f; Refresh(); } }
-        private void Refresh()
+        internal void Refresh()
         {
             int baseLevel = session.Progress.baseLevel;
             if (displayedBase != baseLevel)
@@ -83,6 +102,9 @@ namespace Saeeh
                 displayedBase = baseLevel;
             }
             int level = session.Progress.treadmill;
+            bool hasNext = level + 1 < session.Data.treadmills.Length;
+            bool available = hasNext && (session.Progress.tutorial == 4 || session.Progress.coins >= session.Data.treadmills[level + 1].cost);
+            treadmillNotification.transform.parent.gameObject.SetActive(available);
             if (displayedTreadmill != level)
             {
                 ModelView prefab = session.catalog.ItemVisual("treadmill_" + (level + 1));
@@ -92,8 +114,8 @@ namespace Saeeh
                     var view = Instantiate(prefab, machine.position, machine.rotation, machine);
                     treadmillModel = view.gameObject;
                     view.DisableColliders();
+                    displayedTreadmill = level;
                 }
-                displayedTreadmill = level;
             }
             SetText(speedText, "+" + EggHud.Number(session.TrainingGain) + " Speed/Step");
             SetText(treadmillLevel, "Level " + (level + 1));

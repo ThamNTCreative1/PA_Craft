@@ -16,28 +16,12 @@ namespace Saeeh
         [SerializeField] private Slider tutorialRunBar;
         [SerializeField] private GameObject dailyBadge;
         [SerializeField] private Image phaseFrame;
-        [SerializeField] private RectTransform tutorialHand;
+        [SerializeField] private GameObject moveHand, holdHand, dropHand, tapHand;
+        private GameObject activeTutorialHand;
         private bool moved;
-        private float tutorialRotation;
-        private bool tutorialJumped;
+        private string lastGuide;
+        private float guideStart;
 
-        internal void RecordCameraRotation(float degrees)
-        {
-            if (moved && tutorialRotation < 8f) tutorialRotation += degrees;
-        }
-
-        internal void RecordJump()
-        {
-            if (tutorialRotation >= 8f) tutorialJumped = true;
-        }
-
-        private string StartHint(bool nearEgg)
-        {
-            if (!moved) return "Swipe to Move";
-            if (tutorialRotation < 8f) return "Drag to Look";
-            if (!tutorialJumped) return "Tap to Jump";
-            return nearEgg ? "Hold to Steal" : "Move closer to an egg";
-        }
         [SerializeField] private GameObject bagPanel;
         [SerializeField] private Button blockPanel;
         [SerializeField] private Image[] tabFaces;
@@ -179,71 +163,69 @@ namespace Saeeh
             trigger.triggers.Add(entry);
         }
 
-        private static readonly string[] tutorialHints = { "Hold to Steal", "Tap to Incubate", "Tap to Hatch", "Run on the treadmill" };
-        private void RefreshTutorialHand(int step, bool nearEgg, bool canPlace, bool canHatch)
+        private static readonly string[] tutorialHints = { "Steal an egg", "Place the Egg", "Hatch your egg!", "Run on the treadmill", "Move to the upgrade board" };
+        private void RefreshTutorialHand(int step, bool nearEgg, bool canPlace, bool canHatch, PenItemDisplay incubator, bool canUpgrade)
         {
             var world = session.world;
-            if (MenuOpen || step >= tutorialHints.Length || session.WaitingForTreadmillHint || session.player.StunRemaining > 0f || (step == 3 && session.Training))
+            if (MenuOpen || step >= tutorialHints.Length || session.player.StunRemaining > 0f || (step == 2 && (!incubator || !incubator.Ready)) || (step == 4 && !world.MapBindings.TutorialBoardReady) || (step == 3 && session.Training))
             {
                 world.HideDirection();
-                tutorialHand.gameObject.SetActive(false);
+                ShowTutorialHand(null);
                 return;
             }
-            Rect bounds = root.rect;
-            RectTransform control = null;
+            GameObject hand = null;
             Vector3 destination = world.penPosition;
             ModelView targetEgg = null;
-            Vector2 offset = new Vector2(22f, -24f + 5f * Mathf.Sin(Time.unscaledTime * 5f));
-            if (session.player.HeldEgg) destination = world.playerSpawn;
+            float markerHeight = 2.5f;
+            if (step == 4)
+            {
+                destination = world.MapBindings.BoardTopCenter;
+                markerHeight = destination.y + 0.6f;
+                if (canUpgrade) hand = tapHand;
+            }
+            else if (session.player.HeldEgg) destination = world.TutorialSafePoint;
             else if (step == 0)
             {
                 if (!moved)
                 {
-                    control = (RectTransform)stick.transform;
-                    float angle = Time.unscaledTime * 3f;
-                    offset += new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 30f;
+                    hand = moveHand;
                 }
-                else if (tutorialRotation < 8f)
-                {
-                    world.HideDirection();
-                    tutorialHand.gameObject.SetActive(true);
-                    tutorialHand.anchoredPosition = new Vector2(bounds.width * 0.21f + Mathf.Sin(Time.unscaledTime * 3f) * 48f, bounds.height * 0.08f);
-                    return;
-                }
-                else if (!tutorialJumped) control = (RectTransform)hudButtons[2].transform;
                 else
                 {
-                    var egg = world.NearestEgg(session.player.transform.position, float.MaxValue);
+                    var egg = world.NearestEgg(session.player.transform.position, float.MaxValue, 0);
                     if (!egg)
                     {
-                        tutorialHand.gameObject.SetActive(false);
+                        ShowTutorialHand(null);
                         world.HideDirection();
                         return;
                     }
                     destination = egg.transform.position;
                     targetEgg = egg.model;
-                    if (nearEgg) control = (RectTransform)interact.transform;
+                    if (nearEgg) hand = holdHand;
                 }
             }
-            else if (step == 1 && canPlace) control = (RectTransform)hudButtons[4].transform;
-            else if (step == 2 && canHatch) control = (RectTransform)interact.transform;
-            else if (step == 2) { destination = world.TutorialEggPosition; targetEgg = world.TutorialEggModel; }
-            else if (step == 3) destination = world.treadmillPosition;
-            if (!control)
+            else if (step == 1 && canPlace) hand = dropHand;
+            else if (step == 2)
             {
-                tutorialHand.gameObject.SetActive(false);
-                world.GuideTo(destination, targetEgg);
-                return;
+                destination = incubator.transform.position;
+                targetEgg = incubator.model;
+                if (canHatch) hand = tapHand;
             }
-            if (targetEgg) world.GuideTo(destination, targetEgg);
+            else if (step == 3) destination = session.treadmillTrigger.bounds.center;
+            if (!hand || targetEgg || step == 4) world.GuideTo(destination, targetEgg, markerHeight);
             else world.HideDirection();
-            tutorialHand.gameObject.SetActive(true);
-            Vector2 point = (Vector2)root.InverseTransformPoint(control.TransformPoint(control.rect.center)) - bounds.center;
-            point += offset;
-            tutorialHand.anchoredPosition = new Vector2(
-                Mathf.Clamp(point.x, -bounds.width * 0.5f + 34f, bounds.width * 0.5f - 34f),
-                Mathf.Clamp(point.y, -bounds.height * 0.5f + 38f, bounds.height * 0.5f - 38f));
+            ShowTutorialHand(hand);
         }
+
+        private void ShowTutorialHand(GameObject hand)
+        {
+            if (activeTutorialHand == hand) return;
+            stick.GuideMovement = hand == moveHand;
+            if (activeTutorialHand) activeTutorialHand.SetActive(false);
+            activeTutorialHand = hand;
+            if (hand) hand.SetActive(true);
+        }
+
         private void RefreshGameHud()
         {
             var progress = session.Progress;
@@ -259,27 +241,54 @@ namespace Saeeh
             var position = session.player.transform.position;
             bool inSafeZone = session.player.IsSafe && !session.player.HeldEgg;
             bool canHatch = inSafeZone && session.world.ReadyEggNearby(position);
-            bool showHint = progress.tutorial != 2 || session.player.HeldEgg ||
-                (canHatch && session.player.StunRemaining <= 0f);
-            guideBanner.SetActive(progress.tutorial < tutorialHints.Length && !MenuOpen && showHint && !session.WaitingForTreadmillHint);
+            bool canUpgrade = inSafeZone && session.player.StunRemaining <= 0f && session.world.MapBindings.CanInteractWithTutorialBoard(position);
+            var incubator = progress.tutorial == 2 ? session.world.TutorialIncubator : null;
+            bool tutorialActive = progress.tutorial < tutorialHints.Length;
+            hudButtons[0].gameObject.SetActive(!tutorialActive);
+            hudButtons[1].gameObject.SetActive(!tutorialActive);
+            bool showHint = tutorialActive && !MenuOpen &&
+                (progress.tutorial != 2 || (incubator && incubator.Ready)) &&
+                (progress.tutorial != 4 || session.world.MapBindings.TutorialBoardReady);
             float runProgress = session.TutorialRunProgress;
-            bool showRunBar = progress.tutorial == 3 && runProgress > 0f && !MenuOpen && !session.WaitingForTreadmillHint;
+            bool showRunBar = progress.tutorial == 3 && runProgress > 0f && !MenuOpen;
             tutorialRunBar.gameObject.SetActive(showRunBar);
             if (showRunBar) tutorialRunBar.normalizedValue = runProgress;
             notice.text = session.Notice;
             bool canPlace = session.player.EggToPlace != null;
             dropControl.SetActive(!MenuOpen && session.player.StunRemaining <= 0f && (session.player.HeldEgg || canPlace));
-            bool nearEgg = session.player.NearbyStealableEgg;
-            if (session.player.HeldEgg) guide.text = "Reach the safe zone";
-            else if (progress.tutorial == 0) guide.text = StartHint(nearEgg);
-            else if (progress.tutorial == 1 && !canPlace) guide.text = "Move to the pen";
-            else guide.text = tutorialHints[Mathf.Clamp(progress.tutorial, 0, tutorialHints.Length - 1)];
-            if (progress.tutorial == 3 && session.Training) guide.text = "Keep running";
+            var stealTarget = session.player.NearbyStealableEgg;
+            bool nearEgg = stealTarget && stealTarget.zone == 0;
+            string message = null;
+            if (showHint)
+            {
+                message = tutorialHints[progress.tutorial];
+                if (progress.tutorial == 0)
+                    message = session.player.HeldEgg ? "Move to safe zone" : !moved ? "Swipe joystick to move" :
+                        nearEgg ? "Hold the button to steal!" : message;
+                else if (progress.tutorial == 1 && !canPlace) message = "Go to the Pen";
+                else if (progress.tutorial == 3 && session.Training) message = "Keep running!";
+                else if (canUpgrade) message = "Tap to upgrade";
+            }
+            if (message != lastGuide)
+            {
+                lastGuide = message;
+                guideStart = Time.time;
+                if (message != null) guide.text = message;
+            }
+            guideBanner.SetActive(message != null);
+            if (message != null)
+            {
+                float t = Mathf.Clamp01((Time.time - guideStart) / 0.25f) - 1f;
+                guideBanner.transform.localScale = Vector3.one * (1f + t * t * (2.70158f * t + 1.70158f));
+            }
             float stealProgress = session.player.HoldProgress;
             bool safeTarget = inSafeZone && (canHatch ||
                 (session.world.MapBindings && session.world.MapBindings.NearbyPage(position) != null));
-            interact.gameObject.SetActive(!MenuOpen && session.player.StunRemaining <= 0f && (nearEgg || safeTarget));
-            RefreshTutorialHand(progress.tutorial, nearEgg, canPlace, canHatch);
+            interact.gameObject.SetActive(!MenuOpen && session.player.StunRemaining <= 0f && (stealTarget || safeTarget));
+            bool showHatch = interact.gameObject.activeSelf && canHatch && !canUpgrade;
+            hatchIcon.SetActive(showHatch);
+            interactIcon.SetActive(!showHatch);
+            RefreshTutorialHand(progress.tutorial, nearEgg, canPlace, canHatch, incubator, canUpgrade);
             holdBar.enabled = stealProgress > 0f;
             if (holdBar.enabled) holdStroke.SetFloat("_Progress", stealProgress);
             bool showHotbar = !session.player.HeldEgg;

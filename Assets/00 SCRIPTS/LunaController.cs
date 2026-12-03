@@ -25,7 +25,10 @@ public class LunaController : MonoBehaviour
     private bool movementPopupShown;
     internal bool EndCardVisible => endCard && endCard.activeSelf;
 
-    internal void Initialize(GameController session) { game = session; }
+    internal void Initialize(GameController session)
+    {
+        game = session;
+    }
 
     private IEnumerator Start()
     {
@@ -51,7 +54,7 @@ public class LunaController : MonoBehaviour
         if (!player.IsSafe) open = CTAOnStealTap && player.NearbyStealableEgg;
         else open = CTAOnHatchTap && game.world.ReadyEggNearby(player.transform.position);
         if (!open) return;
-        interactionButton.Held = false;
+        game.hud.ReleaseInteract();
         OpenStore();
     }
 
