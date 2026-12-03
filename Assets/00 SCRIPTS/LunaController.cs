@@ -3,13 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public enum GuardianBoss
-{
-    KingKong = 1,
-    OniTiger = 2,
-    Lion = 3
-}
-
 // Luna Playworks integration only: lifecycle, playground fields, CTA and end card. Gameplay lives in StealEggGame.
 public class LunaController : MonoBehaviour
 {
@@ -18,10 +11,6 @@ public class LunaController : MonoBehaviour
     [LunaPlaygroundField("Limit Time Play?")] public bool LimitTimePlay;
     [LunaPlaygroundField("Time Play")] public float TimePlay;
     [LunaPlaygroundAsset("BGM")] public AudioClip BGM;
-
-    [LunaPlaygroundField("Level 1 Boss")] public GuardianBoss Level1Boss = GuardianBoss.KingKong;
-    [LunaPlaygroundField("Level 2 Boss")] public GuardianBoss Level2Boss = GuardianBoss.OniTiger;
-    [LunaPlaygroundField("Level 3 Boss")] public GuardianBoss Level3Boss = GuardianBoss.Lion;
 
     [LunaPlaygroundField("Limit Count Click?")] public bool LimitCountClick;
     [LunaPlaygroundField("Count Click")] public int MaxCountClick;

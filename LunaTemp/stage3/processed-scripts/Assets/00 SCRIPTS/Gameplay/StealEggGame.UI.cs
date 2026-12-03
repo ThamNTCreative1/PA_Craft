@@ -82,7 +82,8 @@ public partial class StealEggGame
         {
             // After the three control hints, "Steal An Egg" pulses until the first egg is taken (then never again).
             bool steal=free && jumped && !stoleEgg;
-            string text=drag?"Use the joystick to move":swipe?"Swipe to turn the camera":jump?"Tap to jump":steal?"Steal An Egg":"";
+            bool nextEgg=free && TutorialCompleted && !IsCarrying && hand==null && NearestIncubator(true)==null;
+            string text=nextEgg?"Steal another egg":drag?"Use the joystick to move":swipe?"Swipe to turn the camera":jump?"Tap to jump":steal?"Steal An Egg":"";
             bool showText=text!="";
             if(tutorialText.gameObject.activeSelf!=showText)tutorialText.gameObject.SetActive(showText);
             if(showText)
@@ -100,7 +101,7 @@ public partial class StealEggGame
         UpdateTapHint(hudUI.incubateTapHint,TutorialStep.Incubate,"[Button] Incubate");
         UpdateTapHint(hudUI.hatchTapHint,TutorialStep.Hatch,"[Button] Hatch");
         UpdateTapHint(hudUI.equipTapHint,TutorialStep.Equip,"[Button] Equip Monster");
-        UpdateTapHint(hudUI.trainTapHint,TutorialStep.Train,"[Button] Use Treadmil");
+        if(hudUI.trainTapHint)Show(hudUI.trainTapHint.gameObject,false);
     }
     private void UpdateTapHint(TapHintView hint,TutorialStep step,string action)
     {

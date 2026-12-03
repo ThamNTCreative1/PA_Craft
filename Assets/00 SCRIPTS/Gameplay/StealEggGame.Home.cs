@@ -273,11 +273,12 @@ public partial class StealEggGame
     {
         if(item==null || item.kind!=ItemKind.Pet)return false;
         if(coopPets.Count>=MaxSlots){ShowDialog("you do not have enough slots");return false;}
-        RemoveItem(item);
         CoopPet pet=SpawnCoopPet(item,MyHouse.Coop,MyHouse.petContainer);
-        if(pet!=null)coopPets.Add(pet);
+        if(pet==null)return false;
+        RemoveItem(item);
+        coopPets.Add(pet);
         PlaySound(equipSound);RefreshPetsPopup();
-        if(Step==TutorialStep.Equip)SetStep(TutorialStep.Train);
+        if(Step==TutorialStep.Equip)SetStep(TutorialStep.Done);
         if(TutorialCompleted && !endCardShown && capturesForEndCard>0 && coopPets.Count>=capturesForEndCard){endCardShown=true;}
         return true;
     }
@@ -309,7 +310,6 @@ public partial class StealEggGame
         Transform slot=MyHouse.TrainSlot;
         training=true;trainingClock=0;motor.enabled=false;player.position=slot.position;player.rotation=slot.rotation;motor.enabled=true;
         joystick.ResetInput();
-        if(Step==TutorialStep.Train)SetStep(TutorialStep.Done);
     }
     private void UpdateTraining()
     {

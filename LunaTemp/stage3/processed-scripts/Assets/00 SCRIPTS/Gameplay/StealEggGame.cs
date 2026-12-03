@@ -9,7 +9,7 @@ public partial class StealEggGame : MonoBehaviour
     [Serializable] public class Zone
     {
         public string name;
-        public Transform root, guardian, bossVisual;
+        public Transform root, guardian;
         public Transform[] nests;
         public GameObject[] eggPrefabs, petPrefabs;
         public PlayableEggRules[] eggRules;
@@ -33,9 +33,8 @@ public partial class StealEggGame : MonoBehaviour
         [NonSerialized] public float stateAt;
     }
     public enum GuardState { Idle, Wait, Chase, Fetch, Return }
-    public enum TutorialStep { Steal, BringHome, Incubate, Hatch, Equip, Train, Done }
+    public enum TutorialStep { Steal, BringHome, Incubate, Hatch, Equip, Done }
     public Zone[] zones;
-    [SerializeField] private GameObject[] bossModels;
     public Transform player, home, safePoint;
     [Tooltip("Original RightHandSlot as SAE_Player Variant sets it (under mixamorig:RightHand_end): the bat follows it so the swing turns it.")]
     public Transform rightHandSlot;
@@ -142,7 +141,6 @@ public partial class StealEggGame : MonoBehaviour
         // The weapon slot hangs under RightHand_end, which Luna leaves stale: drive it from the hand bone (see BoneFollower).
         if(rightHandSlot && carryHand){rightHandSlot.SetParent(player,true);FollowBone(rightHandSlot,carryHand,player);}
         playerActor.isPlayer=true;playerActor.root=player;playerActor.animator=playerAnimator;playerActor.stealSlot=carryPoint;
-        ConfigureBosses();
         foreach(Zone zone in zones)
         {
             zone.thieves=new List<Actor>();zone.revive=new List<Egg>();zone.state=GuardState.Idle;
@@ -150,9 +148,6 @@ public partial class StealEggGame : MonoBehaviour
             if(zone.guardian){zone.guardianHome=zone.guardian.position;zone.guardianRotation=zone.guardian.rotation;zone.animator=zone.guardian.GetComponentInChildren<Animator>();}
             foreach(Transform t in zone.guardian.GetComponentsInChildren<Transform>(true))
             {if(t.name=="Exclamation_mark")zone.warningMark=t.gameObject;if(t.name=="[VFX] Sleeping")zone.sleepingEffect=t.gameObject;}
-            Transform sleepOrigin = zone.bossVisual ? zone.bossVisual.Find("Sleep Effect Origin") : null;
-            if (zone.sleepingEffect && sleepOrigin)
-                zone.sleepingEffect.transform.position = sleepOrigin.position;
             foreach(TMPro.TMP_Text label in zone.root.GetComponentsInChildren<TMPro.TMP_Text>(true))
                 if(label.name=="Text_Speed")label.text=Num(SpeedPowerFor(zone.guardianSpeed));
             for(int n=0;n<zone.nests.Length;n++)SpawnNestEgg(zone,n);
@@ -174,27 +169,6 @@ public partial class StealEggGame : MonoBehaviour
                 if(c.enabled && c.gameObject.activeInHierarchy)triggerBounds[c]=new Bounds(c.bounds.center,c.bounds.size);
                 c.enabled=false;
             }
-    }
-    private void ConfigureBosses()
-    {
-        if (bossModels == null || bossModels.Length < 3) return;
-        LunaController luna = LunaController.Instance;
-        if (!luna) return;
-        GuardianBoss[] choices = { luna.Level1Boss, luna.Level2Boss, luna.Level3Boss };
-        for (int level = 0; level < Mathf.Min(choices.Length, zones.Length); level++)
-        {
-            int choice = (int)choices[level];
-            int selected = choice >= 1 && choice <= 3 ? choice - 1 : level;
-            Transform visual = zones[level].bossVisual;
-            if (selected == level || !visual || !bossModels[selected]) continue;
-            Transform replacement = Instantiate(bossModels[selected], visual.parent, false).transform;
-            replacement.localPosition = visual.localPosition;
-            replacement.localRotation = visual.localRotation;
-            replacement.localScale = visual.localScale;
-            zones[level].bossVisual = replacement;
-            visual.gameObject.SetActive(false);
-            Destroy(visual.gameObject);
-        }
     }
     private void PlaySound(AudioClip clip,float volume=1){if(sound && clip)sound.PlayOneShot(clip,volume);}
     // Original SAE_FootStep on the player: one step each time 0.5 * min(speed, 30) units have been covered while walking.
@@ -225,6 +199,15 @@ public partial class StealEggGame : MonoBehaviour
             if(Input.GetKeyDown(KeyCode.E))PressPrimaryAction();if(Input.GetKeyDown(KeyCode.Q))DropEgg();if(Input.GetKeyDown(KeyCode.F))Attack();
         }
         else playerForward=0;
+        if(!EndCardVisible && LunaController.Instance)
+        {
+            for(int i=1;i<houses.Length;i++)
+                if(InsideBox(houses[i].Coop,player.position,0))
+                {
+                    LunaController.Instance.ShowEndCard();
+                    break;
+                }
+        }
         UpdatePlayerAnimation();
         UpdateInteraction();
         UpdateGuardians();UpdateNpcs();UpdateHome();UpdateWorld();UpdateCombat();UpdateGuide();UpdateHud();UpdateTutorialHints();
@@ -523,7 +506,7 @@ public partial class StealEggGame : MonoBehaviour
     }
     private void UpdateGuide()
     {
-        Vector3 target=player.position;bool show=!TutorialCompleted && !IsKnockedDown && !Blocked;
+        Vector3 target=player.position;bool show=!IsKnockedDown && !Blocked && !training;
         if(Step==TutorialStep.Steal)
         {
             Egg first=null;
@@ -535,7 +518,19 @@ public partial class StealEggGame : MonoBehaviour
         else if(Step==TutorialStep.Incubate)target=CoopCenter;
         else if(Step==TutorialStep.Hatch)target=incubators.Count>0 && incubators[0].obj?incubators[0].obj.position:CoopCenter;
         else if(Step==TutorialStep.Equip)target=CoopCenter;
-        else if(Step==TutorialStep.Train)target=MyHouse.TrainSlot.position;
+        else if(IsCarrying)target=CoopCenter;
+        else if(hand!=null || NearestIncubator(true)!=null)show=false;
+        else
+        {
+            Egg nearest=null;
+            float best=float.MaxValue;
+            foreach(Egg egg in eggs)if(egg.Available)
+            {
+                float distance=FlatDistance(player.position,egg.transform.position);
+                if(distance<best){best=distance;nearest=egg;}
+            }
+            if(nearest!=null)target=nearest.transform.position;else show=false;
+        }
         guide.enabled=show;
         guide.SetPosition(0,player.position+Vector3.up*.1f);guide.SetPosition(1,new Vector3(target.x,player.position.y+.1f,target.z));
     }
