@@ -9,22 +9,25 @@ namespace Playable
     {
         public static GameManager Instance;
 
-        [Header("Luna Field")] [LunaPlaygroundField("Total Event For CTA")] [SerializeField]
+        [Header("Luna Field")]
+        [LunaPlaygroundSection("Game Settings", 3)]
+        [LunaPlaygroundField("Total Event For CTA", 2, "Game Settings")] [SerializeField]
         private int _totalEvent;
 
-        [LunaPlaygroundField("Ignore Count Event")] [SerializeField]
+        [LunaPlaygroundField("Ignore Count Event", 3, "Game Settings")] [SerializeField]
         private bool _ignoreCountEvent;
 
-        [LunaPlaygroundField("End Time")] [SerializeField]
+        [LunaPlaygroundField("End Time", 1, "Game Settings", false, "Seconds before the game ends and opens the store")] [SerializeField]
         private int _endTime = 30;
 
-        [LunaPlaygroundField("Applovin")] [SerializeField]
+        [LunaPlaygroundField("Applovin", 4, "Game Settings")] [SerializeField]
         private bool _isApplovin;
 
-        [LunaPlaygroundAsset("Background Music")] [SerializeField]
+        [LunaPlaygroundSection("Audio & Background", 4)]
+        [LunaPlaygroundAsset("Background Music", 1, "Audio & Background")] [SerializeField]
         private AudioClip _backgroundMusic;
 
-        [LunaPlaygroundAsset("Background Texture")] [SerializeField]
+        [LunaPlaygroundAsset("Background Texture", 2, "Audio & Background")] [SerializeField]
         private Texture2D _backgroundTexture;
 
         [SerializeField] private Button _btnBlock;

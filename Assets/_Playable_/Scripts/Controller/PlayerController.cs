@@ -225,7 +225,7 @@ namespace Playable
             _groundCheckLegacySphereRadius = _capsuleCollider.radius * 0.95f;
         }
 
-        // Applied once by MapController at startup, before player input is processed.
+        // Chọn model player (S_Base_06 / S_Base_03).
         public void SelectPlayerModel(bool useBase03)
         {
             if (_defaultModel == null || (useBase03 && (_base03Model == null || _base03Animator == null)))
