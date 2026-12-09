@@ -25,6 +25,8 @@ public class RoamController : MonoBehaviour
     [SerializeField] GameObject tutLabel;       // "DRAG TO MOVE" text near the joystick
     [Tooltip("Touches that start on these (active) buttons are not used for move / look.")]
     public RectTransform[] blockRects;
+    [Tooltip("Touches that start on these (active) rects always turn the camera, even on the left half (e.g. the centred swipe tutorial).")]
+    public RectTransform[] lookRects;
     float tutT;
 
     int joyId = -99;
@@ -85,7 +87,9 @@ public class RoamController : MonoBehaviour
             moved = true;
             target.rotation = Quaternion.Slerp(target.rotation, Quaternion.LookRotation(dir), 12f * dt);
             if (!running && !lockAnim && anim != null) anim.Play("Run", 0, 0f);
-            running = true;
+            // while the animation is locked (hit / push back) Run was not played: keep 'running' false
+            // so it is played as soon as the lock is released
+            if (!lockAnim) running = true;
         }
         else
         {
@@ -167,10 +171,15 @@ public class RoamController : MonoBehaviour
 
     bool InBlock(Vector2 pos)
     {
-        if (blockRects == null) return false;
-        for (int i = 0; i < blockRects.Length; i++)
+        return InRects(blockRects, pos);
+    }
+
+    static bool InRects(RectTransform[] rects, Vector2 pos)
+    {
+        if (rects == null) return false;
+        for (int i = 0; i < rects.Length; i++)
         {
-            RectTransform r = blockRects[i];
+            RectTransform r = rects[i];
             if (r != null && r.gameObject.activeInHierarchy && RectTransformUtility.RectangleContainsScreenPoint(r, pos, null)) return true;
         }
         return false;
@@ -181,7 +190,7 @@ public class RoamController : MonoBehaviour
         if (began && InBlock(pos)) return;
         if (began)
         {
-            if (pos.x < Screen.width * 0.5f && joyId == -99)
+            if (pos.x < Screen.width * 0.5f && joyId == -99 && !InRects(lookRects, pos))
             {
                 joyId = id;
                 joyStart = pos;
