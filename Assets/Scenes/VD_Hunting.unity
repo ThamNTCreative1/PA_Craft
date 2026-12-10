@@ -9187,6 +9187,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 65a2d0326874ce344a58b18f0ee36a0b, type: 3}
   m_PrefabInstance: {fileID: 521951296}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &521951298 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 65a2d0326874ce344a58b18f0ee36a0b, type: 3}
+  m_PrefabInstance: {fileID: 521951296}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &522212663
 GameObject:
   m_ObjectHideFlags: 0
@@ -12580,6 +12585,7 @@ MonoBehaviour:
   firstPerson: 1
   killerBody:
   - {fileID: 672508317}
+  - {fileID: 521951298}
   viewModel: {fileID: 294880032}
   distanceShadow: {fileID: 1575089062}
   joystickRect: {fileID: 1128620396}
@@ -20252,7 +20258,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7, y: 0.7, z: 1}
+  m_LocalScale: {x: 0.45, y: 0.45, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}

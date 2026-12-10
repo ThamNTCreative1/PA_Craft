@@ -2,8 +2,8 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-// VD_Hunting: the player is the Killer. Find the hidden survivor (shaking bushes, tracks, path), then chase her
-// through a winding crate maze. She throws 4 pallets down behind her; tap BREAK to smash each one. Catch her before the timer ends.
+// VD_Hunting: the player is the Killer. Find the hidden survivor (shaking bushes, tracks, path), then chase him
+// through a winding crate maze. He throws 4 pallets down behind him; tap BREAK to smash each one. Catch him before the timer ends.
 // Luna: only GameStarted / GameEnded / InstallFullGame are called. Coroutines only, no allocation in Update.
 public class HuntingGame : MonoBehaviour
 {
@@ -42,7 +42,19 @@ public class HuntingGame : MonoBehaviour
     [SerializeField] RectTransform joystickRect;
     [SerializeField] Transform guideArrow;      // flat arrow quad pointing down at the guide footprints
     Vector3[] footPos, footBase;
-    const int ArrowFoot = 2; // footprint the start arrow points at
+    const int ArrowFoot = 7; // footprint the start arrow points at (far enough to stay small and above the HUD)
+    float hintBottomY, hintTopY;
+    bool hintAtTop;
+
+    // "FOLLOW THE TRACKS" sits at the top; the BREAK hint stays low, near the button
+    void SetHintTop(bool top)
+    {
+        hintAtTop = top;
+        float y = top ? 1f : 0f;
+        hintRect.anchorMin = new Vector2(0.5f, y);
+        hintRect.anchorMax = new Vector2(0.5f, y);
+        hintRect.anchoredPosition = new Vector2(0f, top ? hintTopY : hintBottomY);
+    }
     int footCount;
     Vector3 vmBase = new Vector3(0.3f, -0.2f, 0.62f);
     Quaternion vmBaseRot;
@@ -97,7 +109,7 @@ public class HuntingGame : MonoBehaviour
     [SerializeField] AudioClip introClip;        // chain rattle under the intro banner
     [SerializeField] AudioClip goClip;           // chase starts
     [SerializeField] AudioClip tickClip;         // last seconds of the timer
-    [SerializeField] AudioClip survivorStepClip; // her steps, louder when close
+    [SerializeField] AudioClip survivorStepClip; // his steps, louder when close
     [SerializeField] AudioClip palletClip;       // optional dedicated pallet slam (else drop + hit)
 
     [Header("UI")]
@@ -234,6 +246,7 @@ public class HuntingGame : MonoBehaviour
             lookHintT = 0f;
         }
         hintText.text = textFind;
+        SetHintTop(true);
         hintRoot.SetActive(true);
         phase = 1;
         timerRunning = true;
@@ -265,7 +278,7 @@ public class HuntingGame : MonoBehaviour
         survivorBusy = false;
     }
 
-    // DBD pallet: she slips past, turns and slams it down. A killer right on it gets stunned and pushed back.
+    // DBD pallet: he slips past, turns and slams it down. A killer right on it gets stunned and pushed back.
     IEnumerator DropPallet(int i)
     {
         survivorBusy = true;
@@ -306,7 +319,7 @@ public class HuntingGame : MonoBehaviour
         shake = 0.35f;
         // push back to the killer's side of the pallet
         Vector3 c = PalletCenter(i);
-        Vector3 dir = -AlongCorridor(i); // always back toward where the killer came from (the route runs toward her)
+        Vector3 dir = -AlongCorridor(i); // always back toward where the killer came from (the route runs toward him)
         Vector3 from = killer.position;
         Vector3 to = new Vector3(from.x, 0f, from.z);
         float alongNow = Vector3.Dot(Flat(from - c), dir);
@@ -420,7 +433,7 @@ public class HuntingGame : MonoBehaviour
         SurvAnim("Fall");
         if (firstPerson)
         {
-            // killer's eyes looking down at her
+            // killer's eyes looking down at him
             camTarget = killer;
             camOffset = new Vector3(0f, EyeHeight, 0f);
             camLook = Flat(survivor.position - killer.position) + Vector3.up * 0.3f;
@@ -452,10 +465,10 @@ public class HuntingGame : MonoBehaviour
         hintRoot.SetActive(false);
         HideDots(0);
         PlayAnim(killerAnim, "Idle");
-        // she runs out through the exit fog
+        // he runs out through the exit fog
         if (firstPerson)
         {
-            // watch her run off from where the killer stands
+            // watch him run off from where the killer stands
             camTarget = killer;
             camOffset = new Vector3(0f, EyeHeight, 0f);
             camLook = Flat(survivor.position - killer.position) + Vector3.up * 1.2f;
@@ -640,6 +653,7 @@ public class HuntingGame : MonoBehaviour
                 if (!palletBroken[0])
                 {
                     hintText.text = textBreakHint;
+                    SetHintTop(false);
                     hintRoot.SetActive(true);
                 }
             }
@@ -694,8 +708,8 @@ public class HuntingGame : MonoBehaviour
         }
     }
 
-    // Scripted survivor: runs the route, keeps her lead while she still has pallets, waits for the killer at each pallet,
-    // slows down after the last one so a chasing player catches her.
+    // Scripted survivor: runs the route, keeps his lead while he still has pallets, waits for the killer at each pallet,
+    // slows down after the last one so a chasing player catches him.
     void UpdateSurvivor(float dt)
     {
         if (survivorBusy) return;
@@ -704,7 +718,7 @@ public class HuntingGame : MonoBehaviour
         float want;
         if (np >= 0)
         {
-            if (d < 5.5f) want = killerSpeed + 0.6f; // keep a lead while she still has pallets
+            if (d < 5.5f) want = killerSpeed + 0.6f; // keep a lead while he still has pallets
             else if (d > 13f) want = 2.2f;
             else want = survivorSpeed;
         }
@@ -739,7 +753,7 @@ public class HuntingGame : MonoBehaviour
         sDist = s;
         PlaceSurvivor();
         SurvAnim(survSpeedNow > 0.5f ? "Run" : "Idle");
-        // her footsteps: faster when sprinting, fade with distance
+        // his footsteps: faster when sprinting, fade with distance
         if (survSpeedNow > 0.5f && survivorStepClip != null && sfx != null)
         {
             survStepT -= dt;
@@ -765,7 +779,7 @@ public class HuntingGame : MonoBehaviour
         return -1;
     }
 
-    // a down, unbroken pallet between the killer and her (no catching through it)
+    // a down, unbroken pallet between the killer and him (no catching through it)
     bool PalletBetween()
     {
         float ks = ProjectOnRoute(killer.position);
@@ -803,7 +817,7 @@ public class HuntingGame : MonoBehaviour
     {
         if (distanceRoot == null) return;
         float d = Flat(killer.position - survivor.position).magnitude;
-        if (phase == 0 || phase == 1) d = d > 15f ? 15f : d; // "DISTANCE 15m" while she hides
+        if (phase == 0 || phase == 1) d = d > 15f ? 15f : d; // "DISTANCE 15m" while he hides
         float r = Mathf.Round(d);
         if (force || r != lastDistShown)
         {
@@ -904,7 +918,7 @@ public class HuntingGame : MonoBehaviour
             if (guideArrow.gameObject.activeSelf != arrowOn) guideArrow.gameObject.SetActive(arrowOn);
             if (!arrowOn) return;
             Vector3 fp = footPos[ai];
-            guideArrow.position = new Vector3(fp.x, 0.9f + Mathf.Abs(Mathf.Sin(pulseT * 3.5f)) * 0.3f, fp.z);
+            guideArrow.position = new Vector3(fp.x, 0.55f + Mathf.Abs(Mathf.Sin(pulseT * 3.5f)) * 0.2f, fp.z);
             Vector3 face = Flat(guideArrow.position - cam.position);
             if (face.sqrMagnitude > 0.01f) guideArrow.rotation = Quaternion.LookRotation(face.normalized, Vector3.up);
         }
@@ -1298,7 +1312,9 @@ public class HuntingGame : MonoBehaviour
         actionRect.anchoredPosition = new Vector2(-250f * hs, (portrait ? 330f : 190f) * hs);
         actionRect.localScale = new Vector3(hs, hs, 1f);
         actionBaseScale = hs;
-        hintRect.anchoredPosition = new Vector2(0f, (portrait ? 620f : 300f) * hs);
+        hintBottomY = (portrait ? 620f : 300f) * hs;
+        hintTopY = -300f * hs; // under the timer, clear of the joystick label and the guide arrow
+        SetHintTop(hintAtTop);
         hintRect.localScale = new Vector3(hs, hs, 1f);
         // distance bar on top, timer under it, banners under the timer
         if (distanceRoot != null)
