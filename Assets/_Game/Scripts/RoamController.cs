@@ -27,6 +27,8 @@ public class RoamController : MonoBehaviour
     public RectTransform[] blockRects;
     [Tooltip("Touches that start on these (active) rects always turn the camera, even on the left half (e.g. the centred swipe tutorial).")]
     public RectTransform[] lookRects;
+    [Tooltip("Joystick stays at its home spot; touches on it move, touches anywhere else turn the camera.")]
+    public bool fixedJoystick;
     float tutT;
 
     int joyId = -99;
@@ -54,6 +56,17 @@ public class RoamController : MonoBehaviour
         showTutorial = false;
         tutT = 0f;
         if (joyBase != null) joyBase.gameObject.SetActive(true);
+    }
+
+    // Screen rotated / resized: drop any held touch (its end event may never come) and move the joystick home.
+    public void ResetInput(Vector2 home)
+    {
+        joyHome = home;
+        joyId = -99;
+        lookId = -99;
+        move = Vector2.zero;
+        if (joyBase != null) joyBase.anchoredPosition = home;
+        if (joyKnob != null) joyKnob.anchoredPosition = Vector2.zero;
     }
 
     public void Stop()
@@ -188,7 +201,23 @@ public class RoamController : MonoBehaviour
     void Pointer(int id, Vector2 pos, bool began, bool ended, float radius)
     {
         if (began && InBlock(pos)) return;
-        if (began)
+        if (began && fixedJoystick)
+        {
+            // fixed stick: grab it only near its centre (a bit bigger than the ring); everything else looks around
+            Vector2 c = joyBase != null ? (Vector2)joyBase.position : Vector2.zero;
+            float r = joyBase != null ? joyBase.rect.width * 0.5f * joyBase.lossyScale.x * 1.5f : radius;
+            if (joyId == -99 && joyBase != null && (pos - c).magnitude <= r)
+            {
+                joyId = id;
+                joyStart = c;
+            }
+            else if (lookId == -99)
+            {
+                lookId = id;
+                lastLook = pos;
+            }
+        }
+        else if (began)
         {
             if (pos.x < Screen.width * 0.5f && joyId == -99 && !InRects(lookRects, pos))
             {
@@ -205,6 +234,7 @@ public class RoamController : MonoBehaviour
         if (id == joyId)
         {
             Vector2 d = pos - joyStart;
+            if (fixedJoystick && joyBase != null) radius = joyBase.rect.width * 0.5f * joyBase.lossyScale.x; // knob travel = ring size
             if (d.magnitude > radius) d = d.normalized * radius;
             move = d / radius;
             if (joyKnob != null) joyKnob.position = new Vector3(joyStart.x + d.x, joyStart.y + d.y, 0f);
