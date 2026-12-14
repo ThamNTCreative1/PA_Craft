@@ -2,7 +2,7 @@
     "version": "7.2.0",
     "projectId": "e0c7d7b99f381904ba55b26de53e9500",
     "applicationID": 29023,
-    "creativeName": "UAC_V64_ThuLH_HuyNQ",
+    "creativeName": "C1_2612_HuyNQ_UAC_V92_ThuLH",
     "pgServer": "EU",
     "window": {
         "‐⁘": true
@@ -76,11 +76,11 @@
                 "Stubs/SupersonicWisdom/"
             ],
             "msbuildMac64": "/Library/Frameworks/Mono.framework/Versions/Current/bin/msbuild",
-            "msbuildWin64": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\MSBuild\\Current\\Bin\\MSBuild.exe",
+            "msbuildWin64": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe",
             "externalSources": [],
             "externalJSLibraries": [],
             "scriptingDefines": [],
-            "msbuildVersion": "17.13",
+            "msbuildVersion": "18.9",
             "monoVersion": "9.0.3",
             "dotnetVersion": ""
         },
@@ -28819,7 +28819,7 @@
                     },
                     {
                         "name": "NormalStyle#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "name#get",
@@ -32053,7 +32053,7 @@
                     },
                     {
                         "name": "DOLocalMove",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "DOLocalMoveX",
@@ -38030,6 +38030,14 @@
                     {
                         "name": "UpdateProgressUI",
                         "excluded": false
+                    },
+                    {
+                        "name": "ShowDone",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowChooseBuilding",
+                        "excluded": false
                     }
                 ]
             },
@@ -38110,6 +38118,100 @@
                     {
                         "name": "OnDestroy",
                         "excluded": true
+                    },
+                    {
+                        "name": "SetSolid",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playable.ChooseBuildingPanel",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Initialize",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Show",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayAnimations",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayHandLoop",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetHandPosition",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnCtaClicked",
+                        "excluded": false
+                    },
+                    {
+                        "name": "KillTweens",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Playable.DoneBanner",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Show",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Finish",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Playable.ScaleToFitParent",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnEnable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnRectTransformDimensionsChange",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Apply",
+                        "excluded": false
                     }
                 ]
             }

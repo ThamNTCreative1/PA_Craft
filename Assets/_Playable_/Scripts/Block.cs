@@ -53,10 +53,15 @@ namespace Playable
             _boxSelect.SetActive(true);
         }
 
-        public void SetSolidAndPlayBoxEffect()
+        public void SetSolid()
         {
             _boxSelect.SetActive(false);
             ApplyBlockVisual(1f);
+        }
+
+        public void SetSolidAndPlayBoxEffect()
+        {
+            SetSolid();
             PlayBoxEffect();
         }
 

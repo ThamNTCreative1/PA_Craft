@@ -22,6 +22,10 @@ namespace Playable
         [SerializeField] private List<Image> _stepSelectImages = new List<Image>();
         [SerializeField] private int _startStepValue = 10;
         [SerializeField] private AudioClip _soundBuild;
+        [SerializeField] private int _prebuiltBlockCount;
+        [SerializeField] private float _doneDelay = 0.5f;
+        [SerializeField] private DoneBanner _doneBanner;
+        [SerializeField] private ChooseBuildingPanel _chooseBuildingPanel;
         private int _countBlocks = 0;
         private bool _isComplete;
         private Tween _cameraLookTween;
@@ -48,6 +52,14 @@ namespace Playable
 
         private void Start()
         {
+            _prebuiltBlockCount = Mathf.Clamp(_prebuiltBlockCount, 0, _blocks.Count - 1);
+            for (int i = 0; i < _prebuiltBlockCount; i++)
+            {
+                _blocks[i].SetSolid();
+                ConsumeStepValue();
+            }
+
+            _countBlocks = _prebuiltBlockCount;
             UpdateProgressUI(true);
             LookAtCurrentBlock();
             PlayHandPressEffect();
@@ -64,10 +76,10 @@ namespace Playable
                 _countBlocks++;
                 ConsumeStepValue();
                 UpdateProgressUI();
-                if (_countBlocks >= 20)
+                if (_countBlocks >= _blocks.Count)
                 {
                     _isComplete = true;
-                    DOVirtual.DelayedCall(1, () => { GameManager.Instance.EndGame(); });
+                    DOVirtual.DelayedCall(_doneDelay, ShowDone);
                 }
                 else
                 {
@@ -75,6 +87,28 @@ namespace Playable
                     _blocks[_countBlocks].Select();
                 }
             }
+        }
+
+        private void ShowDone()
+        {
+            if (_doneBanner == null)
+            {
+                ShowChooseBuilding();
+                return;
+            }
+
+            _doneBanner.Show(ShowChooseBuilding);
+        }
+
+        private void ShowChooseBuilding()
+        {
+            if (_chooseBuildingPanel == null)
+            {
+                GameManager.Instance.EndGame();
+                return;
+            }
+
+            _chooseBuildingPanel.Show();
         }
 
         private void LookAtCurrentBlock(bool instant = false)
@@ -216,8 +250,8 @@ namespace Playable
 
         private void UpdateProgressUI(bool instant = false)
         {
-            int totalBlocks = _blocks != null ? _blocks.Count : 0;
-            int currentCount = Mathf.Clamp(_countBlocks, 0, totalBlocks);
+            int totalBlocks = _blocks.Count - _prebuiltBlockCount;
+            int currentCount = Mathf.Clamp(_countBlocks - _prebuiltBlockCount, 0, totalBlocks);
 
             if (_countText != null)
             {
