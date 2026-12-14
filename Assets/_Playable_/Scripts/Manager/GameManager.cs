@@ -26,8 +26,10 @@ namespace Playable
 
         [Header("UI Field")] [SerializeField] private FailPanel _failPanel;
         [SerializeField] private WinPanel _winPanel;
+        [SerializeField] private EndCard _endCard;
 
         private int _quantityEvent = 0;
+        private bool _isGameEnded;
 
         private void Awake()
         {
@@ -48,10 +50,16 @@ namespace Playable
 
         public void EndGame()
         {
+            if (_isGameEnded) return;
+            _isGameEnded = true;
+
             Debug.Log("End Game");
             _btnBlock.gameObject.SetActive(true);
             Luna.Unity.LifeCycle.GameEnded();
-            Luna.Unity.Playable.InstallFullGame();
+
+            // Store is opened only from the endcard's Play button.
+            if (_endCard) _endCard.Show();
+            else Luna.Unity.Playable.InstallFullGame();
         }
 
         protected void CountEvent()
