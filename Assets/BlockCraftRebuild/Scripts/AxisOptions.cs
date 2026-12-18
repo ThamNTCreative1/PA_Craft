@@ -1,0 +1,4 @@
+namespace BlockCraft
+{
+    public enum AxisOptions { Both, Horizontal, Vertical }
+}
