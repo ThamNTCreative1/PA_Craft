@@ -28,6 +28,7 @@ namespace Playable
         [SerializeField] private WinPanel _winPanel;
 
         private int _quantityEvent = 0;
+        private bool _isGameEnded;
 
         private void Awake()
         {
@@ -36,7 +37,7 @@ namespace Playable
 
         private void Start()
         {
-            _btnBlock.onClick.AddListener(EndGame);
+            _btnBlock.onClick.AddListener(GoToStore);
             _btnBlock.gameObject.SetActive(false);
 
             if (_backgroundTexture) _background.sprite = CreateSprite(_backgroundTexture);
@@ -48,9 +49,20 @@ namespace Playable
 
         public void EndGame()
         {
+            if (_isGameEnded) return;
+            _isGameEnded = true;
+
             Debug.Log("End Game");
-            _btnBlock.gameObject.SetActive(true);
+            StopAllCoroutines(); // stop the end-time countdown
             Luna.Unity.LifeCycle.GameEnded();
+
+            // Full-screen transparent blocker on top of every panel: store opens only when the player taps
+            _btnBlock.transform.SetAsLastSibling();
+            _btnBlock.gameObject.SetActive(true);
+        }
+
+        private void GoToStore()
+        {
             Luna.Unity.Playable.InstallFullGame();
         }
 
