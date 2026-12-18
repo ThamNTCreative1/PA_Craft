@@ -1,5 +1,7 @@
 using DG.Tweening;
+using Playable;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class FailPanel : MonoBehaviour
 {
@@ -14,8 +16,13 @@ public class FailPanel : MonoBehaviour
     {
         gameObject.SetActive(true);
         PlayButtonPulse();
+
+        if (_button != null && _button.TryGetComponent(out Button button))
+        {
+            button.onClick.AddListener(GameManager.Instance.ShowStore);
+        }
     }
-    
+
 
     private void PlayButtonPulse()
     {

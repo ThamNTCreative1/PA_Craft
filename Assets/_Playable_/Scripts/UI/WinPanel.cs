@@ -1,5 +1,6 @@
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Playable
 {
@@ -16,6 +17,11 @@ namespace Playable
         {
             gameObject.SetActive(true);
             PlayButtonPulse();
+
+            if (_button != null && _button.TryGetComponent(out Button button))
+            {
+                button.onClick.AddListener(GameManager.Instance.ShowStore);
+            }
         }
 
         private void PlayButtonPulse()
