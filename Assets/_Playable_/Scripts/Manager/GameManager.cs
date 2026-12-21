@@ -28,6 +28,7 @@ namespace Playable
         [SerializeField] private WinPanel _winPanel;
 
         private int _quantityEvent = 0;
+        private bool _isEnded;
 
         private void Awake()
         {
@@ -36,7 +37,7 @@ namespace Playable
 
         private void Start()
         {
-            _btnBlock.onClick.AddListener(EndGame);
+            _btnBlock.onClick.AddListener(GoToStore);
             _btnBlock.gameObject.SetActive(false);
 
             if (_backgroundTexture) _background.sprite = CreateSprite(_backgroundTexture);
@@ -48,9 +49,16 @@ namespace Playable
 
         public void EndGame()
         {
+            if (_isEnded) return;
+            _isEnded = true;
+
             Debug.Log("End Game");
             _btnBlock.gameObject.SetActive(true);
             Luna.Unity.LifeCycle.GameEnded();
+        }
+
+        private void GoToStore()
+        {
             Luna.Unity.Playable.InstallFullGame();
         }
 
