@@ -2,7 +2,7 @@
     "version": "7.2.0",
     "projectId": "e0c7d7b99f381904ba55b26de53e9500",
     "applicationID": 43685,
-    "creativeName": "C1_2612_HuyNQ_OBP_V23_ThuLH",
+    "creativeName": "C1_2612_HuyNQ_OBP_V24_ThuLH",
     "pgServer": "EU",
     "window": {
         "‐⁘": true
@@ -134,9 +134,10 @@
             ]
         },
         "scenes": [
-            "Assets/_Playable_/Potion/Potion.unity"
+            "Assets/_Playable_/Defeat/Defeat.unity"
         ],
         "disabledScenes": [
+            "Assets/_Playable_/Potion/Potion.unity",
             "Assets/_Playable_/Scenes/Gameplay.unity"
         ],
         "startupScene": 0,
@@ -8214,7 +8215,19 @@
                 "excluded": true
             },
             {
-                "name": "PotionPlayable.PotionGame.Phase",
+                "name": "DefeatPlayable.AcidPool",
+                "excluded": false
+            },
+            {
+                "name": "DefeatPlayable.Bomb.Step",
+                "excluded": false
+            },
+            {
+                "name": "DefeatPlayable.DefeatGame.Phase",
+                "excluded": false
+            },
+            {
+                "name": "DefeatPlayable.Monster.State",
                 "excluded": false
             }
         ],
@@ -14827,7 +14840,7 @@
                     },
                     {
                         "name": "PingPong",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SmoothDamp",
@@ -16481,7 +16494,7 @@
                     },
                     {
                         "name": "TransformVector",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Translate$1",
@@ -17037,7 +17050,7 @@
                     },
                     {
                         "name": "orthographicSize#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "orthographic#set",
@@ -17149,7 +17162,7 @@
                     },
                     {
                         "name": "WorldToViewportPoint",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ViewportToWorldPoint",
@@ -26663,7 +26676,7 @@
                     },
                     {
                         "name": "offset#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "offset#set",
@@ -26905,7 +26918,7 @@
                 "instanceMethods": [
                     {
                         "name": "size#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "size#set",
@@ -38539,7 +38552,7 @@
                     },
                     {
                         "name": "angularDamping#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "position#get",
@@ -38555,7 +38568,7 @@
                     },
                     {
                         "name": "gravityScale#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "collisionDetectionMode#get",
@@ -38627,7 +38640,7 @@
                     },
                     {
                         "name": "rotation#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "sharedMaterial#get",
@@ -38655,11 +38668,11 @@
                     },
                     {
                         "name": "AddTorque",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "MoveRotation",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "MoveRotation$1",
@@ -38675,7 +38688,7 @@
                     },
                     {
                         "name": "MovePosition",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetAttachedColliders",
@@ -39099,7 +39112,7 @@
                     },
                     {
                         "name": "attachedRigidbody#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "connectedBody#get",
@@ -39608,328 +39621,6 @@
                 ]
             },
             {
-                "className": "PotionPlayable.BobTween",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnEnable",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnDisable",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "PotionPlayable.CameraFollow2D",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetFollowing",
-                        "excluded": false
-                    },
-                    {
-                        "name": "LateUpdate",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "PotionPlayable.DragInput",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "IsOverUI",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Start",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Update",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ReleasePotion",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ReleaseAll",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ToWorld",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "PotionPlayable.PotionGame",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "CurrentPhase#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Player#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Potion#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Start",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnTouch",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnPotionDelivered",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnEnemyHit",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnEnemyKilled",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ShowEndCard",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GoToStore",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SpawnFx",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Update",
-                        "excluded": false
-                    },
-                    {
-                        "name": "AllEnemiesDead",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CurrentTarget#get",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "PotionPlayable.PotionItem",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "IsConsumed#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Grab",
-                        "excluded": false
-                    },
-                    {
-                        "name": "DragTo",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Release",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Update",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnCollisionEnter2D",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Deliver",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "PotionPlayable.RagdollCharacter",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "IsPlayer#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "IsDead#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "IsPowered#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "IsDragging#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Head#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Start",
-                        "excluded": false
-                    },
-                    {
-                        "name": "MatchJointAnchorsToPose",
-                        "excluded": false
-                    },
-                    {
-                        "name": "IgnoreSelfCollisions",
-                        "excluded": false
-                    },
-                    {
-                        "name": "LowestPoint",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SnapToGround",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SettleOnGround",
-                        "excluded": false
-                    },
-                    {
-                        "name": "FindGround",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CreateDragJoint",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetLimits",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetFrozen",
-                        "excluded": false
-                    },
-                    {
-                        "name": "BecomeRagdoll",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ShowHint",
-                        "excluded": false
-                    },
-                    {
-                        "name": "PowerUp",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ActivateRagdoll",
-                        "excluded": false
-                    },
-                    {
-                        "name": "BeginDrag",
-                        "excluded": false
-                    },
-                    {
-                        "name": "DragTo",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EndDrag",
-                        "excluded": false
-                    },
-                    {
-                        "name": "FixedUpdate",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Balance",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TakeHit",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Kill",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "PotionPlayable.RagdollPart",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "Owner#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ShowWound",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnCollisionEnter2D",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
                 "className": "DG.Tweening.Plugins.ColorPlugin",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -40028,7 +39719,281 @@
                 ]
             },
             {
-                "className": "PotionPlayable.TargetIndicator",
+                "className": "DefeatPlayable.Bomb",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Drop",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Explode",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "DefeatPlayable.DefeatGame",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Pulse",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetActive",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsOverUI",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CurrentPhase#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "PlankCenterX#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Start",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IgnoreMonsterCollisions",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HandleInput",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FingerWorld",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowWeaponAt",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnWeaponSolid",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AllKnockableDown",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CheckPlankTilt",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnSwordButton",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SelectSword",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowBombHint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnBombButton",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnMonsterHit",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnMonsterDissolved",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnBombExploded",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowEnd",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GoToStore",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayClick",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EnsureMusic",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SpawnFx",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsOverButton",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "DefeatPlayable.Monster",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "CurrentState#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "IsAnchored#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsStanding#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Center#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IgnoreWeapon",
+                        "excluded": false
+                    },
+                    {
+                        "name": "MatchJointAnchorsToPose",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IgnoreSelfCollisions",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetLimits",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FixedUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CheckWobble",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnWeaponHit",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SlideOff",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Knock",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Explode",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnAcid",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "DefeatPlayable.MonsterPart",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "OnCollisionEnter2D",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnCollisionStay2D",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CheckWeapon",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnTriggerEnter2D",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "DefeatPlayable.PlankBalance",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Body#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Angle#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SlideAngle#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FixedUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Push",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "DefeatPlayable.ResponsiveView",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
@@ -40042,11 +40007,15 @@
                     {
                         "name": "LateUpdate",
                         "excluded": false
+                    },
+                    {
+                        "name": "Apply",
+                        "excluded": false
                     }
                 ]
             },
             {
-                "className": "PotionPlayable.TutorialDragHand",
+                "className": "DefeatPlayable.TutorialSweep",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
@@ -40054,7 +40023,49 @@
                         "excluded": false
                     },
                     {
-                        "name": "Start",
+                        "name": "OnEnable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Place",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "DefeatPlayable.Weapon",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Velocity#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsGhost#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetObstacles",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetBladePoint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
                         "excluded": false
                     },
                     {
@@ -40062,15 +40073,23 @@
                         "excluded": false
                     },
                     {
+                        "name": "TrySolidify",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BladeOverlapsObstacle",
+                        "excluded": false
+                    },
+                    {
                         "name": "Hide",
                         "excluded": false
                     },
                     {
-                        "name": "LateUpdate",
+                        "name": "SetTarget",
                         "excluded": false
                     },
                     {
-                        "name": "ClampToScreen",
+                        "name": "FixedUpdate",
                         "excluded": false
                     }
                 ]
@@ -40301,6 +40320,16 @@
                         "script": "",
                         "ext": "",
                         "name": "Assets/_Playable_/Font/LevelUp SDF.asset"
+                    },
+                    {
+                        "maxWidth": 1024,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "quantQuality",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_Playable_/Defeat/Textures/Ref_bg.jpg"
                     }
                 ]
             },
