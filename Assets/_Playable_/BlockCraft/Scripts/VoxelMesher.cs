@@ -17,8 +17,12 @@ namespace BlockCraft
         public const int Dirt = 3;
         public const int Cobblestone = 4;
         public const int OakPlank = 5;
+        public const int Bedrock = 7;
+        public const int Water = 8;
         public const int Trunk = 17;
         public const int Sandstone = 18;
+        public const int Sandstone2 = 19;
+        public const int Roofing2 = 25;
         public const int AppleLeaf = 23;
         public const int BlueBase = 59;
         public const int Tuft = 88;
@@ -48,6 +52,10 @@ namespace BlockCraft
                     return new Vector2Int(12, 2);
                 case Cobblestone: return new Vector2Int(25, 7);
                 case OakPlank: return new Vector2Int(19, 11);
+                case Bedrock: return new Vector2Int(30, 7);
+                case Water: return new Vector2Int(2, 11);
+                case Sandstone2: return new Vector2Int(20, 7);
+                case Roofing2: return new Vector2Int(0, 8);
                 case Trunk: return face == Face.Side ? new Vector2Int(1, 8) : new Vector2Int(7, 8);
                 case Sandstone: return new Vector2Int(3, 2);
                 case AppleLeaf: return new Vector2Int(28, 2);
@@ -83,6 +91,7 @@ namespace BlockCraft
             new Vector2Int(9, 11), new Vector2Int(14, 8), new Vector2Int(22, 1), new Vector2Int(16, 3),
             new Vector2Int(9, 1), new Vector2Int(23, 2), new Vector2Int(22, 2), new Vector2Int(25, 2),
             new Vector2Int(29, 2), new Vector2Int(7, 3),
+            new Vector2Int(30, 7), new Vector2Int(20, 7), new Vector2Int(0, 8), new Vector2Int(2, 11),
         };
 
         public static Rect TileRect(Vector2Int t)

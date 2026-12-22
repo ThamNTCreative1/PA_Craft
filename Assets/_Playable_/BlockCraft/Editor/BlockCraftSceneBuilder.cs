@@ -12,18 +12,28 @@ namespace BlockCraftEditor
 {
     /// <summary>
     /// Builds Assets/_Playable_/BlockCraft/BlockCraft.unity from the reference playable data
-    /// (Modern Building, 1097 blocks) and the provided asset pack.
+    /// (River House, 7317 blocks, built on the open sea) and the provided asset pack.
     /// Run once: Tools/Block Craft/Build Scene. Re-running overwrites the scene (and any manual edits in it).
+    /// To swap the building in an existing (hand-tuned) scene use Tools/Block Craft/Apply Building To Open Scene.
     /// </summary>
     public static class BlockCraftSceneBuilder
     {
         private const string Root = "Assets/_Playable_/BlockCraft";
         private const string ScenePath = Root + "/BlockCraft.unity";
 
+        private const string BuildingFile = "river_house.txt";
+        private const string BuildingTitle = "RIVER HOUSE";
+        // first block of the tutorial (reference playable's tutorialStartBlock)
+        // open sea fades into the sky before the far water tiles start to shimmer
+        private const float SeaFogStart = 25f;
+        private const float SeaFogEnd = 70f;
+        private static readonly Vector3Int StartCell = new Vector3Int(1, 0, 5);
+
+        // hotbar order of the reference playable
         private static readonly int[] SlotIds =
         {
-            VoxelMesher.BlackClay, VoxelMesher.BlueBase, VoxelMesher.GlassPane, VoxelMesher.OakPlank,
-            VoxelMesher.Sandstone, VoxelMesher.StoneBrick, VoxelMesher.Cobblestone,
+            VoxelMesher.Cobblestone, VoxelMesher.Bedrock, VoxelMesher.Sandstone2, VoxelMesher.Trunk,
+            VoxelMesher.BlackClay, VoxelMesher.GlassPane, VoxelMesher.Roofing2,
         };
 
         private static readonly Vector3 CameraDir = new Vector3(-0.45f, 0.42f, 0.79f);
@@ -43,7 +53,7 @@ namespace BlockCraftEditor
             List<int[]> blocks = LoadBuilding();
             Vector3Int grid = new Vector3Int(blocks.Max(b => b[0]) + 1, blocks.Max(b => b[1]) + 1, blocks.Max(b => b[2]) + 1);
             Vector3 center = new Vector3(grid.x * 0.5f, 0f, grid.z * 0.5f);
-            blocks = ComputeBuildOrder(blocks, grid, CameraDir);
+            blocks = ComputeBuildOrder(blocks, grid, CameraDir, StartCell);
 
             // ---------------- materials
             Directory.CreateDirectory(Root + "/Materials");
@@ -63,8 +73,8 @@ namespace BlockCraftEditor
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Linear;
             RenderSettings.fogColor = Sky;
-            RenderSettings.fogStartDistance = 35f;
-            RenderSettings.fogEndDistance = 85f;
+            RenderSettings.fogStartDistance = SeaFogStart;
+            RenderSettings.fogEndDistance = SeaFogEnd;
 
             var lightGo = new GameObject("Directional Light");
             var light = lightGo.AddComponent<Light>();
@@ -88,13 +98,8 @@ namespace BlockCraftEditor
 
             // ---------------- environment
             var env = new GameObject("Environment");
-            // map is generated at runtime (keeps the playable small) – see VoxelWorld
-            var world = env.AddComponent<VoxelWorld>();
-            var wso = new SerializedObject(world);
-            wso.FindProperty("_material").objectReferenceValue = blockMat;
-            wso.FindProperty("_buildingSize").vector3IntValue = grid;
-            wso.FindProperty("_cameraDirection").vector3Value = CameraDir;
-            wso.ApplyModifiedPropertiesWithoutUndo();
+            // open sea generated at runtime (keeps the playable small) – see WaterWorld
+            SetupWaterWorld(env, blockMat, grid);
 
             // ---------------- building
             var buildingGo = new GameObject("Building");
@@ -106,7 +111,7 @@ namespace BlockCraftEditor
             frame.AddComponent<MeshRenderer>().sharedMaterial = frameMat;
             frame.transform.localScale = Vector3.one * 1.04f;
 
-            Texture2D thumb = RenderThumbnail(blocks, blockMat, light);
+            Texture2D thumb = RenderThumbnail(blocks, grid, blockMat);
             RenderBlockIcons(SlotIds, blockMat);
 
             ParticleSystem firework = MakeFirework(fxMat, buildingGo.transform, new Vector3(grid.x * 0.5f, grid.y + 1.5f, grid.z * 0.5f));
@@ -163,6 +168,7 @@ namespace BlockCraftEditor
             so.FindProperty("_placeClip").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Sound/block_feedback.mp3");
             so.FindProperty("_layerClip").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Sound/construction_feedback.mp3");
             so.FindProperty("_fireworkClip").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Sound/firework.mp3");
+            so.FindProperty("_winClip").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Sound/win_fanfare.mp3");
             so.ApplyModifiedPropertiesWithoutUndo();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -170,11 +176,107 @@ namespace BlockCraftEditor
             Debug.Log("[BlockCraft] Scene built: " + ScenePath + " (" + blocks.Count + " blocks)");
         }
 
+        private static void SetupWaterWorld(GameObject env, Material blockMat, Vector3Int grid)
+        {
+            var old = env.GetComponent<VoxelWorld>();
+            if (old != null) Object.DestroyImmediate(old);
+            for (int i = env.transform.childCount - 1; i >= 0; i--) Object.DestroyImmediate(env.transform.GetChild(i).gameObject);
+            var world = env.GetComponent<WaterWorld>();
+            if (world == null) world = env.AddComponent<WaterWorld>();
+            var wso = new SerializedObject(world);
+            wso.FindProperty("_material").objectReferenceValue = blockMat;
+            wso.FindProperty("_center").vector2Value = new Vector2(grid.x / 2, grid.z / 2);
+            wso.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>
+        /// Swaps the building (data, hotbar icons, title, thumbnail) and the map (open sea) in the OPEN scene
+        /// without rebuilding it: UI layout, game settings and every other hand-tuned value stay as they are.
+        /// </summary>
+        [MenuItem("Tools/Block Craft/Apply Building To Open Scene")]
+        public static void ApplyBuildingToOpenScene()
+        {
+            var game = Object.FindObjectOfType<BlockCraftGame>();
+            if (game == null)
+            {
+                Debug.LogError("[BlockCraft] No BlockCraftGame in the open scene.");
+                return;
+            }
+
+            ConfigureAtlas();
+            List<int[]> blocks = LoadBuilding();
+            Vector3Int grid = new Vector3Int(blocks.Max(b => b[0]) + 1, blocks.Max(b => b[1]) + 1, blocks.Max(b => b[2]) + 1);
+            var so = new SerializedObject(game);
+            Vector3 camDir = so.FindProperty("_cameraDirection").vector3Value;
+            blocks = ComputeBuildOrder(blocks, grid, camDir, StartCell);
+            var blockMat = (Material)so.FindProperty("_blockMaterial").objectReferenceValue;
+
+            Undo.RecordObject(game, "Apply Building");
+            SetInts(so, "_bx", blocks.Select(b => b[0]).ToArray());
+            SetInts(so, "_by", blocks.Select(b => b[1]).ToArray());
+            SetInts(so, "_bz", blocks.Select(b => b[2]).ToArray());
+            SetInts(so, "_bid", blocks.Select(b => b[3]).ToArray());
+            SetInts(so, "_slotIds", SlotIds);
+            so.FindProperty("_gridSize").vector3IntValue = grid;
+            so.ApplyModifiedProperties();
+
+            // firework above the roof
+            var buildingRoot = (Transform)so.FindProperty("_buildingRoot").objectReferenceValue;
+            var fw = (ParticleSystem)so.FindProperty("_firework").objectReferenceValue;
+            if (fw != null) fw.transform.localPosition = new Vector3(grid.x * 0.5f, grid.y + 1.5f, grid.z * 0.5f);
+
+            // map
+            var env = GameObject.Find("Environment");
+            if (env != null) SetupWaterWorld(env, blockMat, grid);
+            RenderSettings.fogStartDistance = SeaFogStart;
+            RenderSettings.fogEndDistance = SeaFogEnd;
+
+            // hotbar: same slot objects, new icons (layout untouched)
+            RenderBlockIcons(SlotIds, blockMat);
+            var counts = so.FindProperty("_slotCounts");
+            for (int i = 0; i < SlotIds.Length && i < counts.arraySize; i++)
+            {
+                var count = counts.GetArrayElementAtIndex(i).objectReferenceValue as Component;
+                if (count == null) continue;
+                Transform slot = count.transform.parent;
+                slot.name = "Slot_" + SlotIds[i];
+                var icon = slot.Find("Icon");
+                if (icon != null)
+                {
+                    var img = icon.GetComponent<Image>();
+                    img.sprite = IconSprite(SlotIds[i]);
+                    EditorUtility.SetDirty(img);
+                }
+
+                EditorUtility.SetDirty(slot.gameObject);
+            }
+
+            // title + counter
+            var hud = (GameObject)so.FindProperty("_hud").objectReferenceValue;
+            if (hud != null)
+            {
+                foreach (var t in hud.GetComponentsInChildren<TMPro.TMP_Text>(true))
+                {
+                    if (t.gameObject.name == "Name") t.text = BuildingTitle;
+                    else if (t.text.Contains("/")) t.text = "0/" + blocks.Count;
+                    EditorUtility.SetDirty(t);
+                }
+            }
+
+            // thumbnail (HUD + end card reference the same sprite file)
+            RenderThumbnail(blocks, grid, blockMat);
+
+            EditorSceneManager.MarkSceneDirty(game.gameObject.scene);
+            EditorSceneManager.SaveScene(game.gameObject.scene);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[BlockCraft] Applied " + BuildingTitle + " (" + blocks.Count + " blocks, grid " + grid + ") to " + game.gameObject.scene.path);
+        }
+
         // ================================================================== data
 
         private static List<int[]> LoadBuilding()
         {
-            var text = AssetDatabase.LoadAssetAtPath<TextAsset>(Root + "/Data/modern_building.txt");
+            var text = AssetDatabase.LoadAssetAtPath<TextAsset>(Root + "/Data/" + BuildingFile);
             var list = new List<int[]>();
             foreach (string line in text.text.Split('\n'))
             {
@@ -255,23 +357,32 @@ namespace BlockCraftEditor
         /// Every next block touches the previous one whenever possible, so the tutorial never jumps.
         /// Blocks are {x, y, z, id}.
         /// </summary>
-        public static List<int[]> ComputeBuildOrder(List<int[]> blocks, Vector3Int grid, Vector3 cameraDir)
+        public static List<int[]> ComputeBuildOrder(List<int[]> blocks, Vector3Int grid, Vector3 cameraDir, Vector3Int? start = null)
         {
+            var cells = new HashSet<Vector3Int>(blocks.Select(b => new Vector3Int(b[0], b[1], b[2])));
             Vector2 dir = new Vector2(cameraDir.x, cameraDir.z).normalized;
             Vector2 center = new Vector2(grid.x * 0.5f, grid.z * 0.5f);
             var result = new List<int[]>(blocks.Count);
             int[] last = null;
             foreach (var layer in blocks.GroupBy(b => b[1]).OrderBy(g => g.Key))
             {
-                var shell = layer.Where(b => b[0] == 0 || b[2] == 0 || b[0] == grid.x - 1 || b[2] == grid.z - 1).ToList();
-                var inside = layer.Where(b => !shell.Contains(b)).ToList();
+                // outline = blocks with an empty horizontal neighbour (works for any building footprint)
+                var shell = layer.Where(b => !cells.Contains(new Vector3Int(b[0] + 1, b[1], b[2])) || !cells.Contains(new Vector3Int(b[0] - 1, b[1], b[2]))
+                                             || !cells.Contains(new Vector3Int(b[0], b[1], b[2] + 1)) || !cells.Contains(new Vector3Int(b[0], b[1], b[2] - 1))).ToList();
+                var shellSet = new HashSet<int[]>(shell);
+                var inside = layer.Where(b => !shellSet.Contains(b)).ToList();
                 foreach (var part in new[] { shell, inside })
                 {
                     int lastDx = 0, lastDz = 0;
                     while (part.Count > 0)
                     {
                         int[] next;
-                        if (last == null)
+                        if (last == null && start.HasValue)
+                        {
+                            Vector3Int st = start.Value;
+                            next = part.OrderBy(b => Mathf.Abs(b[0] - st.x) + Mathf.Abs(b[1] - st.y) + Mathf.Abs(b[2] - st.z)).First();
+                        }
+                        else if (last == null)
                         {
                             // very first block: the corner farthest from the camera (fully visible)
                             next = part.OrderBy(b => Vector2.Dot(new Vector2(b[0] + 0.5f, b[2] + 0.5f) - center, dir)).ThenBy(b => b[0]).ThenBy(b => b[2]).First();
@@ -387,7 +498,7 @@ namespace BlockCraftEditor
 
         // ================================================================== thumbnail
 
-        private static Texture2D RenderThumbnail(List<int[]> blocks, Material mat, Light light)
+        private static Texture2D RenderThumbnail(List<int[]> blocks, Vector3Int grid, Material mat)
         {
             var b = new VoxelMesher.Builder();
             var set = new HashSet<Vector3Int>(blocks.Select(v => new Vector3Int(v[0], v[1], v[2])));
@@ -403,7 +514,9 @@ namespace BlockCraftEditor
 
             var go = new GameObject("ThumbTemp");
             var mf = go.AddComponent<MeshFilter>();
-            mf.sharedMesh = b.ToMesh("Thumb");
+            var thumbMesh = new Mesh();
+            thumbMesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32; // editor only: big buildings exceed 65k vertices
+            mf.sharedMesh = b.ToMesh("Thumb", thumbMesh);
             go.AddComponent<MeshRenderer>().sharedMaterial = mat;
             go.transform.position = new Vector3(0, -200, 0);
 
@@ -412,9 +525,12 @@ namespace BlockCraftEditor
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color(0, 0, 0, 0);
             cam.orthographic = true;
-            cam.orthographicSize = 11.5f;
-            Vector3 c = go.transform.position + new Vector3(5.5f, 8.5f, 5.5f);
-            camGo.transform.position = c + new Vector3(-1f, 0.8f, 1f).normalized * 40f;
+            // frame the whole building (iso view, its diagonal fits the square)
+            float extent = Mathf.Max(grid.x, grid.z) * 0.56f + grid.y * 0.24f;
+            cam.orthographicSize = extent;
+            cam.farClipPlane = extent * 8f;
+            Vector3 c = go.transform.position + new Vector3(grid.x * 0.5f, grid.y * 0.5f, grid.z * 0.5f);
+            camGo.transform.position = c + new Vector3(1f, 0.8f, 1f).normalized * extent * 4f;
             camGo.transform.LookAt(c);
             bool fog = RenderSettings.fog;
             RenderSettings.fog = false;
@@ -633,6 +749,10 @@ namespace BlockCraftEditor
             t.verticalOverflow = VerticalWrapMode.Overflow;
             if (outline)
             {
+                // faux bold (pixel font has no bold face): same-colour outline first, then the dark outline around it
+                var bold = rt.gameObject.AddComponent<UnityEngine.UI.Outline>();
+                bold.effectColor = c;
+                bold.effectDistance = new Vector2(2.5f, -2.5f);
                 var o = rt.gameObject.AddComponent<UnityEngine.UI.Outline>();
                 o.effectColor = new Color(0, 0, 0, 0.85f);
                 o.effectDistance = new Vector2(3, -3);
@@ -685,7 +805,7 @@ namespace BlockCraftEditor
             var frameImg = Stretch("Frame", panel);
             Img(frameImg, Spr("ui_round_frame"), new Color(1, 1, 1, 0.35f), true);
             var nameT = Rect("Name", panel, new Vector2(0.5f, 1), new Vector2(0, -16), new Vector2(480, 52), new Vector2(0.5f, 1));
-            Tmp(nameT, "MODERN BUILDING", 29, TMPro.TextAlignmentOptions.Center);
+            Tmp(nameT, BuildingTitle, 29, TMPro.TextAlignmentOptions.Center);
             var barBg = Rect("BarBg", panel, new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(476, 50), new Vector2(0.5f, 0));
             Img(barBg, Spr("ui_round"), new Color(0, 0, 0, 0.6f), true);
             var bar = Stretch("Fill", barBg);
@@ -703,9 +823,9 @@ namespace BlockCraftEditor
             var countShadow = Stretch("CountShadow", barBg);
             countShadow.offsetMin = new Vector2(3, -3);
             countShadow.offsetMax = new Vector2(3, -3);
-            r.ProgressTextShadow = Tmp(countShadow, "0/1097", 27, TMPro.TextAlignmentOptions.Center);
+            r.ProgressTextShadow = Tmp(countShadow, "0/0", 27, TMPro.TextAlignmentOptions.Center);
             r.ProgressTextShadow.color = new Color(0, 0, 0, 0.85f);
-            r.ProgressText = Tmp(Stretch("Count", barBg), "0/1097", 27, TMPro.TextAlignmentOptions.Center);
+            r.ProgressText = Tmp(Stretch("Count", barBg), "0/0", 27, TMPro.TextAlignmentOptions.Center);
 
             var thumbBg = Rect("Thumbnail", top, new Vector2(1, 1), new Vector2(-18, -18), new Vector2(210, 210), new Vector2(1, 1));
             Img(thumbBg, Spr("ui_round"), new Color(0, 0, 0, 0.25f), true);
@@ -803,9 +923,6 @@ namespace BlockCraftEditor
             Img(btn, Spr("button_green"), Color.white, true);
             Txt(Stretch("Text", btn), "PLAY NOW", landscape ? 66 : 78, TextAnchor.MiddleCenter, Color.white);
             r.EndButtons.Add(btn);
-            var hand = Rect("Hand", parent, c, landscape ? new Vector2(150, -495) : new Vector2(170, -650), new Vector2(150, 176), new Vector2(0.2f, 0.97f));
-            Img(hand, HandSprite(), Color.white);
-            r.EndHands.Add(hand);
         }
 
         // ================================================================== serialization helpers

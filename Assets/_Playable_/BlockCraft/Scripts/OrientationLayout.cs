@@ -6,7 +6,8 @@ namespace BlockCraft
     /// <summary>
     /// Portrait / landscape support. Picks the CanvasScaler match so the 1080x1920 reference always
     /// fits on screen, and toggles between the portrait and landscape layout groups (both laid out
-    /// by hand in the scene – this script never moves UI elements; it only scales _landscapeBigger in landscape).
+    /// by hand in the scene – this script only scales _landscapeBigger and shifts _landscapeLower by a fixed
+    /// offset from their authored position in landscape).
     /// </summary>
     public class OrientationLayout : MonoBehaviour
     {
@@ -19,15 +20,26 @@ namespace BlockCraft
         [Tooltip("HUD items drawn bigger in landscape (the landscape canvas is fitted to the height, so they look small)")]
         [SerializeField] private RectTransform[] _landscapeBigger;
         [SerializeField] private float _landscapeBiggerScale = 1.5f;
+        [Tooltip("HUD items moved down in landscape (offset added to the authored position)")]
+        [SerializeField] private RectTransform[] _landscapeLower;
+        [SerializeField] private float _landscapeLowerOffset = -130f;
         [Tooltip("Full-screen container of the top HUD; pushed down in portrait only (phone notch)")]
         [SerializeField] private RectTransform _topGroup;
         [SerializeField] private float _portraitTopInset = 120f;
 
         private int _lastWidth = -1;
         private int _lastHeight = -1;
+        private Vector2[] _lowerBase;
 
         private void Awake()
         {
+            int n = _landscapeLower != null ? _landscapeLower.Length : 0;
+            _lowerBase = new Vector2[n];
+            for (int i = 0; i < n; i++)
+            {
+                if (_landscapeLower[i] != null) _lowerBase[i] = _landscapeLower[i].anchoredPosition;
+            }
+
             Apply();
         }
 
@@ -58,6 +70,12 @@ namespace BlockCraft
             if (_topGroup != null)
             {
                 _topGroup.offsetMax = new Vector2(_topGroup.offsetMax.x, landscape ? 0f : -_portraitTopInset);
+            }
+
+            for (int i = 0; i < _lowerBase.Length; i++)
+            {
+                if (_landscapeLower[i] != null)
+                    _landscapeLower[i].anchoredPosition = _lowerBase[i] + new Vector2(0f, landscape ? _landscapeLowerOffset : 0f);
             }
 
             float s = landscape ? _landscapeBiggerScale : 1f;

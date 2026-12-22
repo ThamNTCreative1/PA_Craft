@@ -58,14 +58,21 @@ namespace BlockCraft
         [SerializeField] private float _cameraDistance = 13f;
         [SerializeField] private float _cameraRevealDistance = 40f;
         [SerializeField] private float _cameraSmooth = 3.5f;
+        // landscape: camera tilts up by aiming this far above the target, so the build spot sits lower on screen
+        [SerializeField] private float _landscapeLookUp = 2.2f;
 
         [Header("UI")]
         [SerializeField] private RectTransform _canvasRect;
         [SerializeField] private RectTransform _hand;
         [SerializeField] private GameObject _tip;
+        [SerializeField] private RectTransform _tipPulse;
+        [SerializeField] private float _tipPulseAmount = 0.08f;
+        [SerializeField] private float _tipPulseSpeed = 4f;
         [SerializeField] private Image _progressFill;
         [SerializeField] private TMPro.TMP_Text _progressText;
         [SerializeField] private TMPro.TMP_Text _progressTextShadow;
+        // true: the yellow bar fills up to the CTA block count (full bar at CTA); the text still shows x/total
+        [SerializeField] private bool _barFillsToCta = false;
         [SerializeField] private int[] _slotIds;
         [SerializeField] private GameObject[] _slotSelect;
         [SerializeField] private TMPro.TMP_Text[] _slotCounts;
@@ -83,6 +90,7 @@ namespace BlockCraft
         [SerializeField] private AudioClip _placeClip;
         [SerializeField] private AudioClip _layerClip;
         [SerializeField] private AudioClip _fireworkClip;
+        [SerializeField] private AudioClip _winClip;
 
         private State _state = State.Play;
         private bool _gameEndedSent;
@@ -113,6 +121,7 @@ namespace BlockCraft
         private bool _handPlaced;
         private Vector3 _handBaseScale = Vector3.one;
         private Vector3 _frameBaseScale = Vector3.one;
+        private Vector3 _tipBaseScale = Vector3.one;
         private Vector3[] _endButtonBaseScales;
         private Vector3[] _endHandBaseScales;
         private int _lastLayerSound = -1;
@@ -129,6 +138,7 @@ namespace BlockCraft
             if (_camera == null) _camera = Camera.main;
             if (_hand != null) _handBaseScale = _hand.localScale;
             if (_selectFrame != null) _frameBaseScale = _selectFrame.localScale;
+            if (_tipPulse != null) _tipBaseScale = _tipPulse.localScale;
             _endButtonBaseScales = BaseScales(_endcardButtons);
             _endHandBaseScales = BaseScales(_endcardHands);
         }
@@ -140,6 +150,16 @@ namespace BlockCraft
                 ? Mathf.Clamp(_ctaBlockCount, 1, _total)
                 : Mathf.Clamp(Mathf.CeilToInt(_total * Mathf.Clamp01(_ctaBuildPercent)), 1, _total);
             _blocksPerTap = Mathf.Max(1, _blocksPerTap);
+            // Luna does not deserialize Vector3Int fields (it keeps the code default) → derive the grid from the data
+            int gx = 1, gy = 1, gz = 1;
+            for (int i = 0; i < _total; i++)
+            {
+                gx = Mathf.Max(gx, _bx[i] + 1);
+                gy = Mathf.Max(gy, _by[i] + 1);
+                gz = Mathf.Max(gz, _bz[i] + 1);
+            }
+
+            _gridSize = new Vector3Int(gx, gy, gz);
             _occupied = new bool[_gridSize.x * _gridSize.y * _gridSize.z];
             _idGrid = new int[_occupied.Length];
             for (int i = 0; i < _total; i++) _idGrid[CellIndex(_bx[i], _by[i], _bz[i])] = _bid[i];
@@ -225,6 +245,7 @@ namespace BlockCraft
 
             UpdateCamera();
             UpdateHand(false);
+            PulseTip();
         }
 
         // ------------------------------------------------------------------ build
@@ -308,6 +329,7 @@ namespace BlockCraft
             SetTutorialVisible(false);
             if (_ghostMesh != null) _ghostMesh.gameObject.SetActive(false);
             PlaySfx(_fireworkClip);
+            PlaySfx(_winClip);
             if (_firework != null)
             {
                 try { _firework.Play(); } catch (System.Exception) { }
@@ -443,7 +465,7 @@ namespace BlockCraft
             if (instant)
             {
                 _camera.transform.position = _camTargetPos;
-                _camLookCurrent = _camLookAt;
+                _camLookCurrent = _camLookAt + Vector3.up * LandscapeLookUp();
                 _camera.transform.LookAt(_camLookCurrent);
             }
         }
@@ -454,8 +476,13 @@ namespace BlockCraft
             float k = 1f - Mathf.Exp(-_cameraSmooth * Time.deltaTime);
             Transform ct = _camera.transform;
             ct.position = Vector3.Lerp(ct.position, _camTargetPos, k);
-            _camLookCurrent = Vector3.Lerp(_camLookCurrent, _camLookAt, k);
+            _camLookCurrent = Vector3.Lerp(_camLookCurrent, _camLookAt + Vector3.up * LandscapeLookUp(), k);
             ct.LookAt(_camLookCurrent);
+        }
+
+        private float LandscapeLookUp()
+        {
+            return Screen.width > Screen.height ? _landscapeLookUp : 0f;
         }
 
         private void UpdateHand(bool instant)
@@ -496,6 +523,13 @@ namespace BlockCraft
             _hand.localScale = _handBaseScale * Mathf.Lerp(0.85f, 1f, tap);
         }
 
+        private void PulseTip()
+        {
+            if (_tipPulse == null || !_tipPulse.gameObject.activeInHierarchy) return;
+            float s = 1f + Mathf.Sin((Time.time - _startTime) * _tipPulseSpeed) * _tipPulseAmount;
+            _tipPulse.localScale = _tipBaseScale * s;
+        }
+
         private void SetTutorialVisible(bool visible)
         {
             // the hand only demonstrates the very first tap; afterwards the dashed frame + ghost guide the player
@@ -513,11 +547,12 @@ namespace BlockCraft
 
         private void UpdateUi()
         {
-            // progress of the whole house (x/1097); the CTA goal itself is never displayed
+            // text = progress of the whole house (x/total); the bar can fill up to the CTA goal instead
             string label = _placed + "/" + _total;
             if (_progressText != null) _progressText.text = label;
             if (_progressTextShadow != null) _progressTextShadow.text = label;
-            float progress = _total > 0 ? _placed / (float)_total : 0f;
+            int barGoal = _barFillsToCta ? _target : _total;
+            float progress = barGoal > 0 ? Mathf.Clamp01(_placed / (float)barGoal) : 0f;
             if (_progressFill != null)
             {
                 if (_progressFill.type == Image.Type.Filled)
