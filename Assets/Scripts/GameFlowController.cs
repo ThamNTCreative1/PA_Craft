@@ -1,38 +1,43 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.Video;
 
 public class GameFlowController : MonoBehaviour
 {
-    public VideoPlayer videoPlayer;
-    public GameObject weaponSelectionPanel;
-    public GameObject ctaPanel;
-    public Image selectedWeaponImage;
-    public Sprite[] weaponSprites;
+    [SerializeField] private GameObject weaponSelectionPanel;
+    [SerializeField] private GameObject ctaPanel;
 
     private void Start()
     {
         weaponSelectionPanel.SetActive(false);
-        //ctaPanel.SetActive(false);
+        ctaPanel.SetActive(false);
         StartCoroutine(ShowWeaponOptionsAfterDelay(LunaManager.ins.timeShowSelectWeapon));
+        StartCoroutine(CountdownEndGame());
     }
 
-    IEnumerator ShowWeaponOptionsAfterDelay(float delay)
+    private IEnumerator ShowWeaponOptionsAfterDelay(float delay)
     {
         yield return new WaitForSeconds(delay);
         weaponSelectionPanel.SetActive(true);
     }
 
-    public void OnWeaponSelected(int weaponIndex)
+    private IEnumerator CountdownEndGame()
     {
-        //weaponSelectionPanel.SetActive(false);
-        //ctaPanel.SetActive(true);
-        //selectedWeaponImage.sprite = weaponSprites[weaponIndex];
+        while (Input.touchCount == 0 && !Input.GetMouseButtonDown(0)) yield return null;
+        yield return new WaitForSeconds(LunaManager.ins.timeEndCreative);
+        ShowEndCard();
     }
 
-    public void OnCTAButtonClicked()
+    public void OnWeaponSelected(int weaponIndex)
     {
-        //Application.OpenURL("https://yourstorelink.com"); // link store
+        ShowEndCard();
+    }
+
+    private void ShowEndCard()
+    {
+        if (ctaPanel.activeSelf) return;
+        StopAllCoroutines();
+        weaponSelectionPanel.SetActive(false);
+        ctaPanel.SetActive(true);
+        LunaManager.ins.ShowEndCard();
     }
 }

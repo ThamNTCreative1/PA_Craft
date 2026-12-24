@@ -14690,7 +14690,7 @@
                     },
                     {
                         "name": "UnsafeRemoveListener",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetPersistentEventCount",
@@ -26942,7 +26942,7 @@
                     },
                     {
                         "name": "RemoveListener",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -29980,6 +29980,14 @@
                     },
                     {
                         "name": "OnClickEndCard",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
                         "excluded": false
                     }
                 ]
@@ -36081,8 +36089,12 @@
                         "excluded": false
                     },
                     {
-                        "name": "OnCTAButtonClicked",
-                        "excluded": true
+                        "name": "CountdownEndGame",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowEndCard",
+                        "excluded": false
                     }
                 ]
             },

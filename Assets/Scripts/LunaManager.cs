@@ -1,12 +1,6 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using DG.Tweening;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
-using Random = UnityEngine.Random;
 
 public class LunaManager : MonoBehaviour
 {
@@ -25,28 +19,21 @@ public class LunaManager : MonoBehaviour
     public RawImage image1, image2;
     [LunaPlaygroundField("Time Show Select Weapon")]     public float timeShowSelectWeapon=2f;
 
-    public bool isCretivePause;
+    [SerializeField] private Button _endCardButton;
+    private bool _ended;
     public VideoPlayer video;
     public AudioSource musicSource;
     private void Awake()
     {
         ins = this;
     }
-    public Button[] lstBtnInstall;
-    public GameObject EndCard;
 
-    // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
         Luna.Unity.LifeCycle.OnPause += PauseGameplay;
         Luna.Unity.LifeCycle.OnResume += ResumeGameplay;
-        foreach (var VARIABLE in lstBtnInstall)
-        {
-            VARIABLE.onClick.AddListener(OnClickEndCard);
-        }
-        EndCard.SetActive(false);
-        //SetupField();
-        Invoke(nameof(ShowEndCard),timeEndCreative);
+        _endCardButton.gameObject.SetActive(false);
+        _endCardButton.onClick.AddListener(OnClickEndCard);
         video.clip = videoClip;
         //video.audioOutputMode = VideoAudioOutputMode.Direct;
         video.EnableAudioTrack(0, true);
@@ -61,7 +48,14 @@ public class LunaManager : MonoBehaviour
         image2.color = colorTexture2;
     }
     
-    // Update is called once per frame
+    private void OnDestroy()
+    {
+        Luna.Unity.LifeCycle.OnPause -= PauseGameplay;
+        Luna.Unity.LifeCycle.OnResume -= ResumeGameplay;
+        if (_endCardButton != null) _endCardButton.onClick.RemoveListener(OnClickEndCard);
+        if (ins == this) ins = null;
+    }
+
     public void PauseGameplay()
     {
         Debug.Log("Pause game");
@@ -76,15 +70,23 @@ public class LunaManager : MonoBehaviour
 
     public void ShowEndCard()
     {
-        isCretivePause = true;
-        EndCard.SetActive(true);
-        Debug.Log("Show end card");
+        if (_ended) return;
+        _ended = true;
+        _endCardButton.interactable = false;
+        _endCardButton.gameObject.SetActive(true);
         Luna.Unity.LifeCycle.GameEnded();
     }
 
-    public void OnClickEndCard()
+    private void LateUpdate()
     {
-        Debug.Log("Click end card");
+        // Let the EventSystem finish the selection or held touch before enabling the CTA.
+        if (_ended && !_endCardButton.interactable && Input.touchCount == 0 && !Input.GetMouseButton(0))
+            _endCardButton.interactable = true;
+    }
+
+    private void OnClickEndCard()
+    {
+        if (!_ended || !_endCardButton.interactable) return;
         Luna.Unity.Playable.InstallFullGame();
     }
 }
