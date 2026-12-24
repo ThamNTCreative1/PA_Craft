@@ -26,7 +26,8 @@ namespace Playable
         [Header("UI Field")] [SerializeField] private FailPanel _failPanel;
         [SerializeField] private WinPanel _winPanel;
 
-        private int _quantityEvent = 0;
+        private int _quantityEvent;
+        public bool IsEnded { get; private set; }
 
         private void Awake()
         {
@@ -35,7 +36,7 @@ namespace Playable
 
         private void Start()
         {
-            _btnBlock.onClick.AddListener(EndGame);
+            _btnBlock.onClick.AddListener(OnEndCardClick);
             _btnBlock.gameObject.SetActive(false);
 
             if (_backgroundTexture) _background.sprite = CreateSprite(_backgroundTexture);
@@ -44,12 +45,50 @@ namespace Playable
             StartCoroutine(IECountdownEndGame());
         }
 
+        private void OnDestroy()
+        {
+            if (_btnBlock != null) _btnBlock.onClick.RemoveListener(OnEndCardClick);
+            if (Instance == this) Instance = null;
+        }
 
         public void EndGame()
         {
-            Debug.Log("End Game");
+            ShowWinPanel();
+        }
+
+        public void ShowWinPanel()
+        {
+            if (IsEnded) return;
+            _winPanel.Show();
+            OnEndCardShown();
+        }
+
+        public void ShowFailPanel()
+        {
+            if (IsEnded) return;
+            _failPanel.Show();
+            OnEndCardShown();
+        }
+
+        private void OnEndCardShown()
+        {
+            IsEnded = true;
+            StopAllCoroutines();
+            _btnBlock.interactable = false;
             _btnBlock.gameObject.SetActive(true);
             Luna.Unity.LifeCycle.GameEnded();
+        }
+
+        private void LateUpdate()
+        {
+            // Wait until the gameplay gesture has been released and processed by the EventSystem.
+            if (IsEnded && !_btnBlock.interactable && Input.touchCount == 0 && !Input.GetMouseButton(0))
+                _btnBlock.interactable = true;
+        }
+
+        private void OnEndCardClick()
+        {
+            if (!IsEnded || !_btnBlock.interactable) return;
             Luna.Unity.Playable.InstallFullGame();
         }
 
@@ -64,8 +103,9 @@ namespace Playable
 
         private IEnumerator IECountdownEndGame()
         {
+            while (Input.touchCount == 0 && !Input.GetMouseButtonDown(0)) yield return null;
             yield return new WaitForSeconds(_endTime);
-            EndGame();
+            ShowFailPanel();
         }
 
         protected Sprite CreateSprite(Texture2D texture)
@@ -74,16 +114,6 @@ namespace Playable
                 texture,
                 new Rect(0f, 0f, texture.width, texture.height),
                 new Vector2(0.5f, 0.5f));
-        }
-
-        public void ShowWinPanel()
-        {
-            _winPanel.Show();
-        }
-
-        public void ShowFailPanel()
-        {
-            _failPanel.Show();
         }
     }
 }

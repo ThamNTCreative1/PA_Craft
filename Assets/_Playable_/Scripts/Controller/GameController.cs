@@ -45,7 +45,7 @@ namespace Playable
 
         private void Update()
         {
-            if (!TryGetPointerDownPosition(out Vector3 screenPosition) || !_isSelectBow)
+            if (GameManager.Instance.IsEnded || !_isSelectBow || !TryGetPointerDownPosition(out Vector3 screenPosition))
             {
                 return;
             }
@@ -154,7 +154,6 @@ namespace Playable
                                 {
                                     _txt.gameObject.SetActive(false);
                                     GameManager.Instance.ShowFailPanel();
-                                    DOVirtual.DelayedCall(1, () => GameManager.Instance.EndGame());
                                 });
                             });
                         },
@@ -164,7 +163,6 @@ namespace Playable
                             {
                                 _txt.gameObject.SetActive(false);
                                 GameManager.Instance.ShowWinPanel();
-                                DOVirtual.DelayedCall(1, () => GameManager.Instance.EndGame());
                             });
                         });
                 });

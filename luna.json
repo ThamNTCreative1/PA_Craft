@@ -14733,7 +14733,7 @@
                     },
                     {
                         "name": "UnsafeRemoveListener",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetPersistentEventCount",
@@ -27017,7 +27017,7 @@
                     },
                     {
                         "name": "RemoveListener",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -38209,6 +38209,30 @@
                     },
                     {
                         "name": "ShowFailPanel",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsEnded#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsEnded#set",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnEndCardShown",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnEndCardClick",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
                         "excluded": false
                     }
                 ]
