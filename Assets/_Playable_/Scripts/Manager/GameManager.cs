@@ -27,9 +27,6 @@ namespace Playable
         [Header("UI Field")] [SerializeField] private FailPanel _failPanel;
         [SerializeField] private WinPanel _winPanel;
 
-        [LunaPlaygroundField("Applovin", 5, "Game Settings")] [SerializeField]
-        private bool _isApplovin;
-
         private int _quantityEvent;
         private bool _ended;
 
@@ -45,7 +42,7 @@ namespace Playable
         private void Start()
         {
             _btnBlock.onClick.AddListener(ShowCta);
-            // _btnBlock.gameObject.SetActive(false);
+            _btnBlock.gameObject.SetActive(false);
             if (_backgroundTexture) _background.sprite = CreateSprite(_backgroundTexture);
             if (_backgroundMusic) AudioManager.Instance.PlayMusic(_backgroundMusic);
             CountdownEndGame();
@@ -53,7 +50,7 @@ namespace Playable
 
         private void OnDestroy()
         {
-            if (_btnBlock != null) _btnBlock.onClick.RemoveListener(EndGame);
+            if (_btnBlock != null) _btnBlock.onClick.RemoveListener(ShowCta);
             if (Instance == this) Instance = null;
         }
 
@@ -64,15 +61,21 @@ namespace Playable
             _ended = true;
             StopAllCoroutines();
             Debug.Log("End Game");
-            _btnBlock.gameObject.SetActive(true);
             if (Ended != null) Ended();
+            _btnBlock.interactable = false;
+            _btnBlock.gameObject.SetActive(true);
             Luna.Unity.LifeCycle.GameEnded();
-            if (!_isApplovin) ShowCta();
+        }
+
+        private void LateUpdate()
+        {
+            if (_ended && !_btnBlock.interactable && Input.touchCount == 0 && !Input.GetMouseButton(0))
+                _btnBlock.interactable = true;
         }
 
         private void ShowCta()
         {
-            Luna.Unity.Playable.InstallFullGame();
+            if (_ended && _btnBlock.interactable) Luna.Unity.Playable.InstallFullGame();
         }
 
         protected void CountEvent()
@@ -91,6 +94,7 @@ namespace Playable
 
         private IEnumerator IECountdownEndGame()
         {
+            while (Input.touchCount == 0 && !Input.GetMouseButtonDown(0)) yield return null;
             yield return new WaitForSeconds(_endTime);
             EndGame();
         }
@@ -105,12 +109,16 @@ namespace Playable
 
         public void ShowWinPanel()
         {
-            _winPanel.Show();
+            if (_ended) return;
+            if (_winPanel != null) _winPanel.Show();
+            EndGame();
         }
 
         public void ShowFailPanel()
         {
-            _failPanel.Show();
+            if (_ended) return;
+            if (_failPanel != null) _failPanel.Show();
+            EndGame();
         }
     }
 }

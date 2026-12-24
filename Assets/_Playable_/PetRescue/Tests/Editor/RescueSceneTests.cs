@@ -167,26 +167,57 @@ namespace Playable.PetRescue.Tests
             Assert.IsFalse(title.gameObject.activeInHierarchy,"Headline hides with the tutorial");
             Assert.AreEqual(Vector3.one,title.rectTransform.localScale);
         }
-        [TestCase(false,"HERD LOST!")]
-        [TestCase(true,"HERD SAVED!")]
-        public void LossEndcardAutoOpensOnceAndEveryTapCanRequestStore(bool won,string expected)
+        [TestCase("HERD LOST!")]
+        [TestCase("HERD SAVED!")]
+        [TestCase("TIME'S UP!")]
+        public void EndcardOnlyInstallsOnFreshFullScreenClicks(string expected)
         {
-            var view=All<RescueEndcardView>()[0];var so=new SerializedObject(view);
+            var view=All<RescueEndcardView>()[0];
+            var so=new SerializedObject(view);
             var button=(Button)so.FindProperty("_installButton").objectReferenceValue;
             var title=(TMP_Text)so.FindProperty("_title").objectReferenceValue;
-            int automatic=0,gestures=0;
-            view.Initialize(()=>automatic++,()=>gestures++);view.Initialize(()=>automatic++,()=>gestures++);
-            Assert.IsFalse(view.gameObject.activeSelf);button.onClick.Invoke();Assert.AreEqual(0,automatic);Assert.AreEqual(0,gestures);
-            view.Show(won);Assert.IsTrue(view.gameObject.activeSelf);Assert.AreEqual(expected,title.text);
-            Assert.AreEqual(won?0:1,automatic,"Loss automatically requests store once");
-            view.Show(!won);Assert.AreEqual(expected,title.text);Assert.AreEqual(won?0:1,automatic,"Repeated show cannot repeat automatic request");
-            var click=new PointerEventData(All<EventSystem>()[0]);click.button=PointerEventData.InputButton.Left;
-            view.OnPointerClick(click);view.OnPointerClick(click);Assert.AreEqual(won?0:2,gestures,"Loss backdrop/card taps can retry store");
-            click.button=PointerEventData.InputButton.Right;view.OnPointerClick(click);Assert.AreEqual(won?0:2,gestures);
-            button.onClick.Invoke();button.onClick.Invoke();Assert.AreEqual(won?1:4,gestures);
-            Assert.AreEqual(!won,button.interactable,"Loss CTA remains available for another user tap");
-            Assert.IsTrue(view.GetComponent<Image>().raycastTarget);
+            var area=(RectTransform)button.transform;
+            Assert.AreEqual(view.transform,area.parent);
+            Assert.AreEqual(view.transform.childCount-1,area.GetSiblingIndex());
+            Assert.AreEqual(Vector2.zero,area.anchorMin);
+            Assert.AreEqual(Vector2.one,area.anchorMax);
+            Assert.AreEqual(Vector2.zero,area.offsetMin);
+            Assert.AreEqual(Vector2.zero,area.offsetMax);
+            Assert.AreEqual(0,button.GetComponent<Image>().color.a);
+            Assert.IsTrue(button.GetComponent<Image>().raycastTarget);
+
+            int installs=0;
+            view.Initialize(()=>installs++);
+            view.Initialize(()=>installs++);
+            Assert.IsFalse(view.gameObject.activeSelf);
+            button.onClick.Invoke();
+            Assert.AreEqual(0,installs);
+
+            if (expected=="TIME'S UP!") view.ShowTimeout();
+            else view.Show(expected=="HERD SAVED!");
+            Assert.IsTrue(view.gameObject.activeSelf);
+            Assert.AreEqual(expected,title.text);
+            view.Show(false);
+            view.ShowTimeout();
+            Assert.AreEqual(expected,title.text);
+            Assert.IsFalse(button.interactable);
+            button.onClick.Invoke();
+            Assert.AreEqual(0,installs,"Showing or releasing the gameplay gesture cannot install");
+
+            typeof(RescueEndcardView).GetMethod("LateUpdate",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Invoke(view,null);
+            Assert.IsTrue(button.interactable);
+            var click=new PointerEventData(All<EventSystem>()[0]);
+            click.button=PointerEventData.InputButton.Right;
+            button.OnPointerClick(click);
+            Assert.AreEqual(0,installs);
+            click.button=PointerEventData.InputButton.Left;
+            button.OnPointerClick(click);
+            Assert.AreEqual(1,installs);
+            button.OnPointerClick(click);
+            Assert.AreEqual(2,installs,"A new tap can retry after returning from the store");
         }
+
         [Test] public void SweptHitAndInclusiveBlastBoundaryAreCorrect()
         {
             var tnt=All<RescueTntHazard>()[0]; var p=tnt.transform.position;

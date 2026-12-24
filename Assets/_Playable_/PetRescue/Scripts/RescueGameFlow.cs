@@ -23,10 +23,8 @@ namespace Playable.PetRescue
         [SerializeField] private RectTransform _gameplayRect;
         private LunaController _luna;
         private bool _presented;
-        private bool _endGameTriggered;
         private bool _jumpHint, _jumpHintUsed;
-        private float _endGameElapsed;
-        private float _lastEndTimeSample;
+        private float _runStartedAt;
         public RescueRules Rules { get; private set; }
         private void Awake()
         {
@@ -36,10 +34,9 @@ namespace Playable.PetRescue
         }
         private void Start()
         {
-            _lastEndTimeSample = Time.unscaledTime;
             _luna = new LunaController(); RescueServices.Register(_luna);
             Rules = new RescueRules(_duration, _required, _pets.Length);
-            _endcard.Initialize(RescueServices.Luna.OpenStore, RescueServices.Luna.OpenStoreFromGesture);
+            _endcard.Initialize(RescueServices.Luna.OpenStoreFromGesture);
             _pointer.Initialize(_gameplayRect, null);
             _hero.Initialize(_heroVisual);
             for (int i = 0; i < _pets.Length; i++) _pets[i].Initialize(i, _hero.transform, _pets);
@@ -48,12 +45,19 @@ namespace Playable.PetRescue
         }
         private void Update()
         {
-            float now = Time.unscaledTime;
-            AdvanceEndTime(Mathf.Max(0, now - _lastEndTimeSample));
-            _lastEndTimeSample = now;
             if (_presented) return;
             bool pressed, swipeUp; float delta; _pointer.Sample(out pressed, out delta, out swipeUp);
-            if (Rules.State == RescueRules.Phase.Waiting && pressed) { Rules.Start(); _audio.BeginRun(); }
+            if (Rules.State == RescueRules.Phase.Waiting && pressed)
+            {
+                _runStartedAt = Time.unscaledTime;
+                Rules.Start();
+                _audio.BeginRun();
+            }
+            if (Rules.State == RescueRules.Phase.Running && Time.unscaledTime - _runStartedAt >= _endGameTime)
+            {
+                HandleEndGame();
+                return;
+            }
             Rules.Tick(Time.deltaTime);
             if (Rules.State == RescueRules.Phase.Running)
             {
@@ -66,14 +70,6 @@ namespace Playable.PetRescue
             _hud.Refresh(Rules.Rescued, Rules.Remaining);
             _tutorial.Tick(Time.deltaTime);
             if (!_presented) for (int i = 0; i < _hazards.Length; i++) _hazards[i].TickEffect(Time.deltaTime);
-        }
-        private void AdvanceEndTime(float dt)
-        {
-            if (_endGameTriggered) return;
-            _endGameElapsed += dt;
-            if (_endGameElapsed < _endGameTime) return;
-            _endGameTriggered = true;
-            HandleEndGame();
         }
         private void Advance(float dt, float delta, bool swipeUp)
         {
@@ -131,16 +127,30 @@ namespace Playable.PetRescue
             _presented = true; _pointer.Cancel(); _hero.Stop(); _tutorial.Hide();
             for (int i = 0; i < _pets.Length; i++) _pets[i].Stop();
         }
-        private void HandleWin() { _audio.Finish(true); StopGameplay(); RescueServices.Luna.NotifyWin(); _endcard.Show(true); }
-        private void HandleLose() { _audio.Finish(false); StopGameplay(); RescueServices.Luna.NotifyLose(); _endcard.Show(false); }
+        private void HandleWin()
+        {
+            _audio.Finish(true);
+            StopGameplay();
+            _endcard.Show(true);
+            RescueServices.Luna.NotifyWin();
+        }
+
+        private void HandleLose()
+        {
+            _audio.Finish(false);
+            StopGameplay();
+            _endcard.Show(false);
+            RescueServices.Luna.NotifyLose();
+        }
+
         private void HandleEndGame()
         {
             _audio.Finish(false);
             StopGameplay();
-            _endcard.gameObject.SetActive(false);
+            _endcard.ShowTimeout();
             RescueServices.Luna.NotifyEndGame();
-            RescueServices.Luna.OpenStoreAtEndTime();
         }
+
         private void OnDestroy()
         {
             RescueServices.Unregister(_luna);
