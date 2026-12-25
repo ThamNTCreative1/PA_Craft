@@ -81,6 +81,7 @@ namespace Playable
 
         private void OnDrivingStarted()
         {
+            if (GameManager.Instance.IsEnded) return;
             // A successful mount also switches tutorials immediately, including
             // a bike press made while the opening tutorial is still visible.
             SetRiding(true);
@@ -94,6 +95,12 @@ namespace Playable
         private IEnumerator IEShowMap()
         {
             if (_timeToShowMap > 0f) yield return new WaitForSeconds(_timeToShowMap);
+            GameManager.Instance.EndGame();
+        }
+
+        public void ShowEndCard()
+        {
+            StopAllCoroutines();
             if (_gamePanel != null) _gamePanel.SetActive(false);
             _minimapPanel.SetActive(true);
             _textMinimap.transform.DOScale(new Vector3(1.2f, 1.2f, 1.2f), 0.5f).SetEase(Ease.Linear)
@@ -102,6 +109,7 @@ namespace Playable
 
         private void Update()
         {
+            if (GameManager.Instance.IsEnded) return;
             if (_appliedBrightness != _gameBrightness) ApplyBrightness();
             // Handle the first press before dismissing the tutorial state.
             if (!_riding && ((_startTutorial != null && _startTutorial.activeInHierarchy) ||
