@@ -167,15 +167,16 @@ namespace Playable.PetRescue.Tests
             Assert.IsFalse(title.gameObject.activeInHierarchy,"Headline hides with the tutorial");
             Assert.AreEqual(Vector3.one,title.rectTransform.localScale);
         }
-        [TestCase("HERD LOST!")]
-        [TestCase("HERD SAVED!")]
-        [TestCase("TIME'S UP!")]
-        public void EndcardOnlyInstallsOnFreshFullScreenClicks(string expected)
+        [TestCase(false, false, "HERD LOST!", "Too few made it - lead them all in the full game.")]
+        [TestCase(true, false, "HERD SAVED!", "Keep your herd together in the full game.")]
+        [TestCase(false, true, "HERD LOST!", "Too few made it - lead them all in the full game.")]
+        public void EndcardOnlyInstallsOnFreshFullScreenClicks(bool won, bool timedOut, string expected, string expectedMessage)
         {
             var view=All<RescueEndcardView>()[0];
             var so=new SerializedObject(view);
             var button=(Button)so.FindProperty("_installButton").objectReferenceValue;
             var title=(TMP_Text)so.FindProperty("_title").objectReferenceValue;
+            var message=(TMP_Text)so.FindProperty("_message").objectReferenceValue;
             var area=(RectTransform)button.transform;
             Assert.AreEqual(view.transform,area.parent);
             Assert.AreEqual(view.transform.childCount-1,area.GetSiblingIndex());
@@ -193,13 +194,15 @@ namespace Playable.PetRescue.Tests
             button.onClick.Invoke();
             Assert.AreEqual(0,installs);
 
-            if (expected=="TIME'S UP!") view.ShowTimeout();
-            else view.Show(expected=="HERD SAVED!");
+            if (timedOut) view.ShowTimeout();
+            else view.Show(won);
             Assert.IsTrue(view.gameObject.activeSelf);
             Assert.AreEqual(expected,title.text);
-            view.Show(false);
+            Assert.AreEqual(expectedMessage,message.text);
+            view.Show(!won);
             view.ShowTimeout();
             Assert.AreEqual(expected,title.text);
+            Assert.AreEqual(expectedMessage,message.text);
             Assert.IsFalse(button.interactable);
             button.onClick.Invoke();
             Assert.AreEqual(0,installs,"Showing or releasing the gameplay gesture cannot install");

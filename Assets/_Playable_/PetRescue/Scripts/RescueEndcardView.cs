@@ -25,20 +25,20 @@ namespace Playable.PetRescue
         }
         public void Show(bool won)
         {
-            ShowCard(won ? "HERD SAVED!" : "HERD LOST!");
+            ShowCard(won);
         }
 
         public void ShowTimeout()
         {
-            ShowCard("TIME'S UP!");
+            ShowCard(false);
         }
 
-        private void ShowCard(string title)
+        private void ShowCard(bool won)
         {
             if (_shown) return;
             _shown = true;
-            _title.text = title;
-            _message.text = "Tap anywhere to install the full game.";
+            _title.text = won ? "HERD SAVED!" : "HERD LOST!";
+            _message.text = won ? "Keep your herd together in the full game." : "Too few made it - lead them all in the full game.";
             _installButton.interactable = false;
             gameObject.SetActive(true);
             transform.SetAsLastSibling();

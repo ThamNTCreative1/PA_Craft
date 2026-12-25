@@ -205,7 +205,7 @@ namespace Playable.PetRescue.Editor
             var face=Panel("Panel face",card,new Color(.65f,.61f,.58f,1),new Vector2(.018f,.05f),new Vector2(.982f,.975f));
             var title=Label("Endcard title",face,"HERD LOST!",60,new Vector2(.05f,.66f),new Vector2(.95f,.93f));
             title.color=Color.white;
-            var message=Label("Endcard message",face,"Tap anywhere to install the full game.",32,new Vector2(.07f,.43f),new Vector2(.93f,.68f));
+            var message=Label("Endcard message",face,"Too few made it - lead them all in the full game.",32,new Vector2(.07f,.43f),new Vector2(.93f,.68f));
             message.color=Color.white;
             var border=Panel("Button border",face,new Color(.255f,.239f,.204f,1),new Vector2(.1f,.12f),new Vector2(.9f,.42f));
             Panel("Button bevel",border,new Color(.859f,.831f,.8f,1),new Vector2(0,.065f),Vector2.one);
