@@ -202,6 +202,7 @@ namespace Playable
 
         private void Update()
         {
+            if (GameManager.Instance != null && GameManager.Instance.IsEnded) return;
             if (_movementTutorialActive) UpdateMovementTutorial();
             if (_currentPhase == Phase.Gameplay && _gameplaySpawnGuide)
                 RefreshGameplaySpawnGuide();
@@ -717,6 +718,13 @@ namespace Playable
 
         private void LateUpdate()
         {
+            if (GameManager.Instance != null && GameManager.Instance.IsEnded)
+            {
+                // The feeding hint moves to the root canvas after the tutorial.
+                HideHintText();
+                enabled = false;
+                return;
+            }
             if (_currentPhase != Phase.Gameplay) return;
             if (PetNeeds.AnyHungry)
             {

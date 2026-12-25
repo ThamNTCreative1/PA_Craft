@@ -14761,7 +14761,7 @@
                     },
                     {
                         "name": "UnsafeRemoveListener",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetPersistentEventCount",
@@ -27045,7 +27045,7 @@
                     },
                     {
                         "name": "RemoveListener",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -37842,6 +37842,26 @@
                     {
                         "name": "CountdownEndGame",
                         "excluded": false
+                    },
+                    {
+                        "name": "IsEnded#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsEnded#set",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnEndCardClick",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": false
                     }
                 ]
             },
@@ -39135,7 +39155,7 @@
                     },
                     {
                         "name": "OnDisable",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "LateUpdate",
@@ -39325,7 +39345,7 @@
                     },
                     {
                         "name": "OnDisable",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnFed",
