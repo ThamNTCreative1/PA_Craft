@@ -2,7 +2,7 @@
     "version": "7.2.0",
     "projectId": "e0c7d7b99f381904ba55b26de53e9500",
     "applicationID": 29023,
-    "creativeName": "C1_2612_HuyNQ_UAC_V94_ThuLH",
+    "creativeName": "C1_2612_HuyNQ_UAC_V95_ThuLH",
     "pgServer": "EU",
     "window": {
         "‐⁘": true
@@ -134,9 +134,10 @@
             ]
         },
         "scenes": [
-            "Assets/_Playable_/BlockCraft/BlockCraft.unity"
+            "Assets/_Playable_/MineOres/MineOres.unity"
         ],
         "disabledScenes": [
+            "Assets/_Playable_/BlockCraft/BlockCraft.unity",
             "Assets/_Playable_/Defeat/Defeat.unity",
             "Assets/_Playable_/Potion/Potion.unity",
             "Assets/_Playable_/Scenes/Gameplay.unity"
@@ -8204,15 +8205,7 @@
                 "excluded": true
             },
             {
-                "name": "BlockCraft.BlockCraftGame.Pop",
-                "excluded": false
-            },
-            {
-                "name": "BlockCraft.BlockCraftGame.State",
-                "excluded": false
-            },
-            {
-                "name": "BlockCraft.VoxelMesher.Face",
+                "name": "MineOres.MineOresGame.State",
                 "excluded": false
             }
         ],
@@ -12171,7 +12164,7 @@
                     },
                     {
                         "name": "Enqueue",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetEnumerator",
@@ -12187,7 +12180,7 @@
                     },
                     {
                         "name": "Dequeue",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Peek",
@@ -12207,11 +12200,11 @@
                     },
                     {
                         "name": "SetCapacity",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "MoveNext",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "TrimExcess",
@@ -16963,11 +16956,11 @@
                     },
                     {
                         "name": "fieldOfView#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "fieldOfView#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "fov#get",
@@ -17151,7 +17144,7 @@
                     },
                     {
                         "name": "ViewportToWorldPoint",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Render",
@@ -21443,7 +21436,7 @@
                     },
                     {
                         "name": "colors#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "colors32#get",
@@ -21559,7 +21552,7 @@
                     },
                     {
                         "name": "SetColors",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetIndices$2",
@@ -22269,7 +22262,7 @@
                     },
                     {
                         "name": "Emit",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Clear",
@@ -25191,7 +25184,7 @@
                     },
                     {
                         "name": "color#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "color#set",
@@ -39794,140 +39787,6 @@
                 ]
             },
             {
-                "className": "BlockCraft.BlockCraftGame",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "BaseScales",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Start",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Update",
-                        "excluded": false
-                    },
-                    {
-                        "name": "BuildNextBatch",
-                        "excluded": false
-                    },
-                    {
-                        "name": "UpdatePops",
-                        "excluded": false
-                    },
-                    {
-                        "name": "MarkPlaced",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EnterPause",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ShowEndcard",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnInstallButton",
-                        "excluded": false
-                    },
-                    {
-                        "name": "NotifyGameEnded",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OpenStore",
-                        "excluded": false
-                    },
-                    {
-                        "name": "RebuildPlacedMesh",
-                        "excluded": false
-                    },
-                    {
-                        "name": "RebuildGhost",
-                        "excluded": false
-                    },
-                    {
-                        "name": "BuildCubeMeshes",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetPopCube",
-                        "excluded": false
-                    },
-                    {
-                        "name": "AimCamera",
-                        "excluded": false
-                    },
-                    {
-                        "name": "UpdateCamera",
-                        "excluded": false
-                    },
-                    {
-                        "name": "UpdateHand",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetTutorialVisible",
-                        "excluded": false
-                    },
-                    {
-                        "name": "UpdateUi",
-                        "excluded": false
-                    },
-                    {
-                        "name": "AnimateEndcard",
-                        "excluded": false
-                    },
-                    {
-                        "name": "IsOverInstallButton",
-                        "excluded": false
-                    },
-                    {
-                        "name": "PlaySfx",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CellCenter",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CellIndex",
-                        "excluded": false
-                    },
-                    {
-                        "name": "InGrid",
-                        "excluded": false
-                    },
-                    {
-                        "name": "IdAt",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SlotOf",
-                        "excluded": false
-                    },
-                    {
-                        "name": "LandscapeLookUp",
-                        "excluded": false
-                    },
-                    {
-                        "name": "PulseTip",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
                 "className": "BlockCraft.OrientationLayout",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -39954,7 +39813,7 @@
                 ]
             },
             {
-                "className": "BlockCraft.VoxelMesher",
+                "className": "MineOres.MineCave",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
@@ -39962,21 +39821,85 @@
                         "excluded": false
                     },
                     {
-                        "name": "Tile",
+                        "name": "IsOre",
                         "excluded": false
                     },
                     {
-                        "name": "IsTransparent",
+                        "name": "OreColor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TileOf",
                         "excluded": false
                     },
                     {
                         "name": "TileRect",
                         "excluded": false
+                    },
+                    {
+                        "name": "SizeX#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SizeY#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SizeZ#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "InGrid",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsSolid",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetAir",
+                        "excluded": false
+                    },
+                    {
+                        "name": "MarkDirty",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ChunkIndex",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Raycast",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RebuildDirty",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BuildChunk",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BuildGlow",
+                        "excluded": false
                     }
                 ]
             },
             {
-                "className": "BlockCraft.VoxelMesher.Builder",
+                "className": "MineOres.MineCave.Builder",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
@@ -39992,11 +39915,15 @@
                         "excluded": false
                     },
                     {
+                        "name": "AddGlowFace",
+                        "excluded": false
+                    },
+                    {
                         "name": "AddCube",
                         "excluded": false
                     },
                     {
-                        "name": "AddCross",
+                        "name": "AddQuad",
                         "excluded": false
                     },
                     {
@@ -40006,7 +39933,7 @@
                 ]
             },
             {
-                "className": "BlockCraft.VoxelWorld",
+                "className": "MineOres.MineOresGame",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
@@ -40014,11 +39941,15 @@
                         "excluded": false
                     },
                     {
-                        "name": "Hash",
+                        "name": "ScreenOf",
                         "excluded": false
                     },
                     {
-                        "name": "Noise",
+                        "name": "IsOver",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BaseScales",
                         "excluded": false
                     },
                     {
@@ -40026,69 +39957,259 @@
                         "excluded": false
                     },
                     {
-                        "name": "Generate",
+                        "name": "Start",
                         "excluded": false
                     },
                     {
-                        "name": "Height",
+                        "name": "Update",
                         "excluded": false
                     },
                     {
-                        "name": "H",
+                        "name": "HandleInput",
                         "excluded": false
                     },
                     {
-                        "name": "BuildTerrain",
+                        "name": "Pointer",
                         "excluded": false
                     },
                     {
-                        "name": "BuildTrees",
+                        "name": "ReleaseJoystick",
                         "excluded": false
                     },
                     {
-                        "name": "BuildPlants",
+                        "name": "InJoystickZone",
                         "excluded": false
                     },
                     {
-                        "name": "AddMesh",
+                        "name": "UpdateJoystick",
                         "excluded": false
                     },
                     {
-                        "name": "GetVoxel",
+                        "name": "MovePlayer",
                         "excluded": false
                     },
                     {
-                        "name": "SetVoxel",
+                        "name": "TryMoveAxis",
                         "excluded": false
                     },
                     {
-                        "name": "Next01",
+                        "name": "Collides",
                         "excluded": false
                     },
                     {
-                        "name": "Range",
+                        "name": "UpdateCamera",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdatePickaxe",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateMining",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CrosshairTarget",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AimAtTutorialOre",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateCrosshair",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HardnessOf",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnPickaxeHit",
+                        "excluded": false
+                    },
+                    {
+                        "name": "StopMiningVisuals",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BreakBlock",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CollectOre",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateBombButton",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ThrowBomb",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateBomb",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Explode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ShowEndcard",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnInstallButton",
+                        "excluded": false
+                    },
+                    {
+                        "name": "NotifyGameEnded",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OpenStore",
+                        "excluded": true
+                    },
+                    {
+                        "name": "AnimateEndcard",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateTutorial",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsNeededOre",
+                        "excluded": true
+                    },
+                    {
+                        "name": "PressHand",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DragHand",
+                        "excluded": true
+                    },
+                    {
+                        "name": "FindHintOre",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetHandVisible",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowMineBar",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EmitAt",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Flash",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateScreenFlash",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateBreakFlash",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateGlow",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CreateSparkles",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateSparkles",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RespawnSparkle",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SpawnFlyIcon",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateFlying",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ArriveOre",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CheckBombReady",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SpawnFloatText",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateFloats",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdatePopup",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateSlots",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateSlotPunch",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateTimer",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CanvasPos",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CanvasOf",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CanvasToScreen",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlaySfx",
                         "excluded": false
                     }
                 ]
             },
             {
-                "className": "BlockCraft.WaterWorld",
+                "className": "MineOres.MineOresGame.FloatText",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
                         "name": "init",
                         "excluded": false
-                    },
+                    }
+                ]
+            },
+            {
+                "className": "MineOres.MineOresGame.FlyIcon",
+                "staticMethods": [],
+                "instanceMethods": [
                     {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Generate",
-                        "excluded": false
-                    },
-                    {
-                        "name": "AddMesh",
+                        "name": "init",
                         "excluded": false
                     }
                 ]
@@ -40120,6 +40241,26 @@
                     "ext": ""
                 },
                 "overrides": [
+                    {
+                        "maxWidth": 1024,
+                        "maxHeight": 1024,
+                        "format": "png32",
+                        "compression": "none",
+                        "quality": 100,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_Playable_/MineOres/Textures/mine_atlas.png"
+                    },
+                    {
+                        "maxWidth": 512,
+                        "maxHeight": 512,
+                        "format": "png32",
+                        "compression": "none",
+                        "quality": 100,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/_Playable_/MineOres/Models/pickaxe_tex.png"
+                    },
                     {
                         "maxWidth": 512,
                         "maxHeight": 512,
