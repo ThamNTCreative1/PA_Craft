@@ -186,12 +186,20 @@ namespace Playable
             // The monster remains in Attacking until the round resets.
         }
 
+        public void StopForEndCard()
+        {
+            _started = false;
+            StopPlayer();
+            _monster.Stop();
+            SetActiveIfChanged(_title, false);
+            if (_runUI != null) SetActiveIfChanged(_runUI, false);
+            enabled = false;
+        }
+
         private void Win()
         {
             if (State != GameState.Escaping) return;
             SetState(GameState.Won);
-            StopPlayer();
-            _monster.Stop();
             if (GameManager.Instance != null) GameManager.Instance.ShowWinPanel();
             else Debug.LogError("GameManager is required to show the win panel.", this);
         }

@@ -14713,7 +14713,7 @@
                     },
                     {
                         "name": "UnsafeRemoveListener",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetPersistentEventCount",
@@ -26997,7 +26997,7 @@
                     },
                     {
                         "name": "RemoveListener",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -37776,7 +37776,27 @@
                         "excluded": false
                     },
                     {
-                        "name": "ShowCTA",
+                        "name": "IsEnded#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsEnded#set",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnEndCardClick",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnEndCardShown",
                         "excluded": false
                     }
                 ]
@@ -37811,7 +37831,7 @@
                     },
                     {
                         "name": "OnDisable",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "CheckFinishFlag",
@@ -37859,6 +37879,10 @@
                     },
                     {
                         "name": "StopPlayer",
+                        "excluded": false
+                    },
+                    {
+                        "name": "StopForEndCard",
                         "excluded": false
                     }
                 ]
