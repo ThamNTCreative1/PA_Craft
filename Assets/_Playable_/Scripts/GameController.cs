@@ -61,6 +61,7 @@ namespace Playable
         private void SetupPhase2()
         {
             _animGirl.SetBool("IsWalk", false);
+            if (GameManager.Instance.IsEnded) return;
             _panel.SetActive(true);
             _objPhase1.SetActive(false);
             _objPhase2.SetActive(true);

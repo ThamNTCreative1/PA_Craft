@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -29,12 +28,10 @@ namespace Playable
         [SerializeField] private Image _background;
         [SerializeField] private List<Light> _lights;
 
-        [Header("UI Field")] [SerializeField] private FailPanel _failPanel;
-        [SerializeField] private WinPanel _winPanel;
         [SerializeField] private EndCard _endCard;
 
-        private int _quantityEvent = 0;
-        private bool _isGameEnded;
+        private int _quantityEvent;
+        public bool IsEnded { get; private set; }
 
         private void Awake()
         {
@@ -48,7 +45,7 @@ namespace Playable
                 l.color = _colorLight;
             }
 
-            _btnBlock.onClick.AddListener(EndGame);
+            _btnBlock.onClick.AddListener(OnEndCardClick);
             _btnBlock.gameObject.SetActive(false);
 
             if (_backgroundTexture) _background.sprite = CreateSprite(_backgroundTexture);
@@ -57,23 +54,42 @@ namespace Playable
             StartCoroutine(IECountdownEndGame());
         }
 
+        private void OnDestroy()
+        {
+            if (_btnBlock != null) _btnBlock.onClick.RemoveListener(OnEndCardClick);
+            if (Instance == this) Instance = null;
+        }
+
+        public void ShowWinPanel() { EndGame(); }
+        public void ShowFailPanel() { EndGame(); }
 
         public void EndGame()
         {
-            if (_isGameEnded) return;
-            _isGameEnded = true;
-
-            Debug.Log("End Game");
+            if (IsEnded) return;
+            IsEnded = true;
+            StopAllCoroutines();
+            _endCard.Show();
+            _btnBlock.interactable = false;
             _btnBlock.gameObject.SetActive(true);
             Luna.Unity.LifeCycle.GameEnded();
+        }
 
-            // Store is opened only from the endcard's Play button.
-            if (_endCard) _endCard.Show();
-            else Luna.Unity.Playable.InstallFullGame();
+        private void LateUpdate()
+        {
+            // Wait until the gameplay gesture has been released and processed by the EventSystem.
+            if (IsEnded && !_btnBlock.interactable && Input.touchCount == 0 && !Input.GetMouseButton(0))
+                _btnBlock.interactable = true;
+        }
+
+        private void OnEndCardClick()
+        {
+            if (!IsEnded || !_btnBlock.interactable) return;
+            Luna.Unity.Playable.InstallFullGame();
         }
 
         public void CountEvent()
         {
+            if (IsEnded) return;
             _quantityEvent++;
             if (_quantityEvent >= _totalEvent)
             {
@@ -83,6 +99,7 @@ namespace Playable
 
         private IEnumerator IECountdownEndGame()
         {
+            while (Input.touchCount == 0 && !Input.GetMouseButtonDown(0)) yield return null;
             yield return new WaitForSeconds(_endTime);
             EndGame();
         }
@@ -93,18 +110,6 @@ namespace Playable
                 texture,
                 new Rect(0f, 0f, texture.width, texture.height),
                 new Vector2(0.5f, 0.5f));
-        }
-
-        public void ShowWinPanel()
-        {
-            _winPanel.Show();
-            DOVirtual.DelayedCall(1, () => { GameManager.Instance.EndGame(); });
-        }
-
-        public void ShowFailPanel()
-        {
-            _failPanel.Show();
-            DOVirtual.DelayedCall(1, () => { GameManager.Instance.EndGame(); });
         }
     }
 }

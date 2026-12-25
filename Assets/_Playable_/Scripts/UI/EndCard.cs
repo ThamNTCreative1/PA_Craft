@@ -12,11 +12,6 @@ namespace Playable
 
         private Tween _buttonTween;
 
-        private void Awake()
-        {
-            if (_btnPlay) _btnPlay.onClick.AddListener(OnClickPlay);
-        }
-
         public void Show()
         {
             HideOtherUI();
@@ -25,35 +20,15 @@ namespace Playable
             PlayButtonPulse();
         }
 
-        // Endcard must be the only UI on screen: hide sibling UI in this canvas
-        // and turn off every other root canvas (screen-space and world-space).
+        // The transparent store button lives inside this card, above its artwork.
         private void HideOtherUI()
         {
             var parent = transform.parent;
-            if (parent != null)
+            for (int i = 0; i < parent.childCount; i++)
             {
-                for (int i = 0; i < parent.childCount; i++)
-                {
-                    var child = parent.GetChild(i);
-                    if (child != transform) child.gameObject.SetActive(false);
-                }
+                var child = parent.GetChild(i);
+                if (child != transform) child.gameObject.SetActive(false);
             }
-
-#pragma warning disable 618
-            var canvases = FindObjectsOfType<Canvas>();
-#pragma warning restore 618
-            for (int i = 0; i < canvases.Length; i++)
-            {
-                var c = canvases[i];
-                if (!c.isRootCanvas) continue;
-                if (transform.IsChildOf(c.transform)) continue;
-                c.enabled = false;
-            }
-        }
-
-        private void OnClickPlay()
-        {
-            Luna.Unity.Playable.InstallFullGame();
         }
 
         private void PlayButtonPulse()
