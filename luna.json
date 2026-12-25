@@ -14725,7 +14725,7 @@
                     },
                     {
                         "name": "UnsafeRemoveListener",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetPersistentEventCount",
@@ -27009,7 +27009,7 @@
                     },
                     {
                         "name": "RemoveListener",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -37976,6 +37976,18 @@
                     {
                         "name": "ShowFailPanel",
                         "excluded": false
+                    },
+                    {
+                        "name": "OnBlockClick",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": false
                     }
                 ]
             },
@@ -38110,15 +38122,7 @@
                         "excluded": false
                     },
                     {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
                         "name": "Show",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnClickPlay",
                         "excluded": false
                     },
                     {

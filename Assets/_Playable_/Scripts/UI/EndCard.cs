@@ -12,21 +12,11 @@ namespace Playable
 
         private Tween _buttonTween;
 
-        private void Awake()
-        {
-            if (_btnPlay) _btnPlay.onClick.AddListener(OnClickPlay);
-        }
-
         public void Show()
         {
             gameObject.SetActive(true);
             transform.SetAsLastSibling();
             PlayButtonPulse();
-        }
-
-        private void OnClickPlay()
-        {
-            Luna.Unity.Playable.InstallFullGame();
         }
 
         private void PlayButtonPulse()
