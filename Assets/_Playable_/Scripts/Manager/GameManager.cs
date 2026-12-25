@@ -88,7 +88,6 @@ namespace Playable
 
         private IEnumerator IECountdownEndGame()
         {
-            while (Input.touchCount == 0 && !Input.GetMouseButtonDown(0)) yield return null;
             yield return new WaitForSeconds(_endTime);
             EndGame();
         }
