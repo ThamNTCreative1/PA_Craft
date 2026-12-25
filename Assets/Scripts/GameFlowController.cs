@@ -22,7 +22,6 @@ public class GameFlowController : MonoBehaviour
 
     private IEnumerator CountdownEndGame()
     {
-        while (Input.touchCount == 0 && !Input.GetMouseButtonDown(0)) yield return null;
         yield return new WaitForSeconds(LunaManager.ins.timeEndCreative);
         ShowEndCard();
     }
