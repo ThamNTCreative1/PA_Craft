@@ -1,14 +1,14 @@
 {
-    "version": "6.4.0",
+    "version": "7.2.0",
     "projectId": "e0c7d7b99f381904ba55b26de53e9500",
     "applicationID": 29023,
     "creativeName": "UAC_58_ThuLH_ToiNV",
     "pgServer": "EU",
     "window": {
-        "‐′": true
+        "‐⁘": true
     },
     "unity": {
-        "environmentID": 1144181396,
+        "environmentID": -775808609,
         "scripts": {
             "excludes": [
                 "**/Editor/",
@@ -76,12 +76,12 @@
                 "Stubs/SupersonicWisdom/"
             ],
             "msbuildMac64": "/Library/Frameworks/Mono.framework/Versions/Current/bin/msbuild",
-            "msbuildWin64": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\MSBuild\\Current\\Bin\\MSBuild.exe",
+            "msbuildWin64": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe",
             "externalSources": [],
             "externalJSLibraries": [],
             "scriptingDefines": [],
-            "msbuildVersion": "18.5",
-            "monoVersion": "9.0.11",
+            "msbuildVersion": "18.9",
+            "monoVersion": "9.0.3",
             "dotnetVersion": ""
         },
         "assets": {
@@ -162,7 +162,7 @@
         "minify": true,
         "forceUncompressed": false,
         "forceBase64": true,
-        "graphicsConstraint": 28,
+        "graphicsConstraint": 24,
         "genericCheck": true,
         "disableAntiAliasing": true,
         "forceStableRandomSeed": false,
@@ -201,8 +201,8 @@
         "disableRuntimeAnalysisForCode": true,
         "disableRuntimeAnalysisForShaders": false,
         "useShadersCache": true,
+        "usePreservativeDynamicBatching": true,
         "preventUpdatingRAListWhenRAIsDisabled": false,
-        "bakeReferenceAmbientProbe": false,
         "unusedClasses": [
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Assets.Material.FloatParameter",
@@ -1793,6 +1793,42 @@
                 "excluded": false
             },
             {
+                "name": "Luna.Unity.DTO.UnityEngine.Animation.Mecanim.UnsupportedAnimatorFeatures",
+                "excluded": false
+            },
+            {
+                "name": "UnityEngine.Experimental.Rendering.GraphicsFormat",
+                "excluded": false
+            },
+            {
+                "name": "UnityEngine.Experimental.Rendering.GraphicsFormatUsage",
+                "excluded": false
+            },
+            {
+                "name": "UnityEngine.Rendering.ShadowSamplingMode",
+                "excluded": false
+            },
+            {
+                "name": "UnityEngine.Rendering.TextureDimension",
+                "excluded": false
+            },
+            {
+                "name": "UnityEngine.RenderTextureCreationFlags",
+                "excluded": false
+            },
+            {
+                "name": "UnityEngine.RenderTextureMemoryless",
+                "excluded": false
+            },
+            {
+                "name": "UnityEngine.VRTextureUsage",
+                "excluded": false
+            },
+            {
+                "name": "Luna.Unity.DTO.UnityEngine.Assets.Shader",
+                "excluded": false
+            },
+            {
                 "name": "System.ValueType",
                 "excluded": true
             },
@@ -3005,11 +3041,27 @@
                 "excluded": true
             },
             {
+                "name": "Luna.Unity.DTO.UnityEngine.Assets.EnumDescription",
+                "excluded": true
+            },
+            {
                 "name": "Luna.Unity.DTO.UnityEngine.Assets.ProjectSettings.Physics2DSettings",
                 "excluded": true
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Assets.ProjectSettings.PhysicsSettings",
+                "excluded": true
+            },
+            {
+                "name": "Luna.Unity.DTO.UnityEngine.Assets.RenderObjects.CustomCameraSettings",
+                "excluded": true
+            },
+            {
+                "name": "Luna.Unity.DTO.UnityEngine.Assets.RenderObjects.FilterSettings",
+                "excluded": true
+            },
+            {
+                "name": "Luna.Unity.DTO.UnityEngine.Assets.RenderObjects.RenderObjectsSettings",
                 "excluded": true
             },
             {
@@ -3130,10 +3182,6 @@
             },
             {
                 "name": "UnityEngine.DefaultExecutionOrder",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.DynamicGI",
                 "excluded": true
             },
             {
@@ -3393,18 +3441,6 @@
                 "excluded": true
             },
             {
-                "name": "UnityEngine.TextCore.LowLevel.GlyphAdjustmentRecord",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.TextCore.LowLevel.GlyphValueRecord",
-                "excluded": true
-            },
-            {
                 "name": "UnityEngine.TextGenerationSettings",
                 "excluded": true
             },
@@ -3494,6 +3530,14 @@
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Animations.ChildMotion",
+                "excluded": true
+            },
+            {
+                "name": "Luna.Unity.DTO.UnityEngine.Assets.ScriptableRendererFeature",
+                "excluded": true
+            },
+            {
+                "name": "Luna.Unity.DTO.UnityEngine.Assets.StencilStateData",
                 "excluded": true
             },
             {
@@ -3613,6 +3657,10 @@
                 "excluded": true
             },
             {
+                "name": "Luna.Unity.DTO.UnityEngine.Assets.ScriptableRendererData",
+                "excluded": true
+            },
+            {
                 "name": "Luna.Unity.DTO.UnityEngine.Assets.UniversalRenderPipelineAsset",
                 "excluded": true
             },
@@ -3690,10 +3738,6 @@
             },
             {
                 "name": "UnityEngine.Networking.UnityWebRequestAsyncOperation",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.PhysicMaterial",
                 "excluded": true
             },
             {
@@ -4179,10 +4223,6 @@
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Animation.Mecanim.Motion",
                 "excluded": true
-            },
-            {
-                "name": "Luna.Unity.DTO.UnityEngine.Animation.Mecanim.UnsupportedAnimatorFeatures",
-                "excluded": false
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Animations.BlendTreeType",
@@ -5797,7 +5837,11 @@
                 "excluded": true
             },
             {
-                "name": "UnityEngine.PhysicMaterialCombine",
+                "name": "UnityEngine.PhysicMaterialTrickyCast",
+                "excluded": true
+            },
+            {
+                "name": "UnityEngine.PhysicsMaterialCombine",
                 "excluded": true
             },
             {
@@ -7365,6 +7409,10 @@
                 "excluded": true
             },
             {
+                "name": "Luna.Unity.DTO.UnityEngine.Assets.RenderObjects",
+                "excluded": true
+            },
+            {
                 "name": "Luna.Unity.DTO.UnityEngine.Components.Behaviour",
                 "excluded": true
             },
@@ -7474,6 +7522,10 @@
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Components.VideoPlayer",
+                "excluded": true
+            },
+            {
+                "name": "UnityEngine.PhysicsMaterial",
                 "excluded": true
             },
             {
@@ -8265,35 +8317,11 @@
                 "excluded": true
             },
             {
-                "name": "UnityEngine.Experimental.Rendering.GraphicsFormat",
+                "name": "Luna.Unity.Analytics.Applovin",
                 "excluded": false
             },
             {
-                "name": "UnityEngine.Experimental.Rendering.GraphicsFormatUsage",
-                "excluded": false
-            },
-            {
-                "name": "UnityEngine.Rendering.ShadowSamplingMode",
-                "excluded": false
-            },
-            {
-                "name": "UnityEngine.Rendering.TextureDimension",
-                "excluded": false
-            },
-            {
-                "name": "UnityEngine.RenderTextureCreationFlags",
-                "excluded": false
-            },
-            {
-                "name": "UnityEngine.RenderTextureMemoryless",
-                "excluded": false
-            },
-            {
-                "name": "UnityEngine.VRTextureUsage",
-                "excluded": false
-            },
-            {
-                "name": "Luna.Unity.DTO.UnityEngine.Assets.Shader",
+                "name": "UnityEngine.PhysicMaterialCombine",
                 "excluded": false
             }
         ],
@@ -14677,6 +14705,10 @@
                         "excluded": false
                     },
                     {
+                        "name": "UnsafeRemoveListener",
+                        "excluded": false
+                    },
+                    {
                         "name": "RemoveAllListeners",
                         "excluded": true
                     },
@@ -14687,10 +14719,6 @@
                     {
                         "name": "GetPersistentMethodName",
                         "excluded": true
-                    },
-                    {
-                        "name": "UnsafeRemoveListener",
-                        "excluded": false
                     },
                     {
                         "name": "GetPersistentEventCount",
@@ -14954,7 +14982,7 @@
                     },
                     {
                         "name": "LinearToGammaSpace",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "MoveTowardsAngle",
@@ -16245,12 +16273,16 @@
                         "excluded": false
                     },
                     {
-                        "name": "name#get",
-                        "excluded": true
-                    },
-                    {
                         "name": "name#set",
                         "excluded": false
+                    },
+                    {
+                        "name": "ValidateFormat",
+                        "excluded": false
+                    },
+                    {
+                        "name": "name#get",
+                        "excluded": true
                     },
                     {
                         "name": "filterMode#get",
@@ -16319,10 +16351,6 @@
                     {
                         "name": "ValidateFormat$2",
                         "excluded": true
-                    },
-                    {
-                        "name": "ValidateFormat",
-                        "excluded": false
                     }
                 ]
             },
@@ -17352,6 +17380,14 @@
                     },
                     {
                         "name": "cullingMask#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "shadowNearPlane#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "shadowNearPlane#set",
                         "excluded": true
                     },
                     {
@@ -18929,12 +18965,12 @@
                         "excluded": false
                     },
                     {
-                        "name": "texture#get",
-                        "excluded": true
-                    },
-                    {
                         "name": "texture#set",
                         "excluded": false
+                    },
+                    {
+                        "name": "texture#get",
+                        "excluded": true
                     },
                     {
                         "name": "uvRect#get",
@@ -20628,7 +20664,7 @@
                     },
                     {
                         "name": "defaultReflectionMode#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "defaultReflectionMode#set",
@@ -20652,7 +20688,7 @@
                     },
                     {
                         "name": "mixedBakeMode#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ambientIntensity#get",
@@ -22395,6 +22431,46 @@
                         "excluded": false
                     },
                     {
+                        "name": "GetDepthStencilFormatFromBits",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetDepthStencilFormatLegacy$2",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetDepthStencilFormatLegacy$3",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ValidateRenderTextureDesc",
+                        "excluded": false
+                    },
+                    {
+                        "name": "name#set",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor9",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor8",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetTextureAttributes",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetColorFormat",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetDepthStencilFormat",
+                        "excluded": false
+                    },
+                    {
                         "name": "active#set",
                         "excluded": true
                     },
@@ -22411,20 +22487,12 @@
                         "excluded": true
                     },
                     {
-                        "name": "GetDepthStencilFormatFromBits",
-                        "excluded": false
-                    },
-                    {
                         "name": "GetDepthBits",
                         "excluded": true
                     },
                     {
                         "name": "GetDepthStencilFormatLegacy",
                         "excluded": true
-                    },
-                    {
-                        "name": "GetDepthStencilFormatLegacy$2",
-                        "excluded": false
                     },
                     {
                         "name": "GetDepthStencilFormatLegacy$4",
@@ -22435,16 +22503,8 @@
                         "excluded": true
                     },
                     {
-                        "name": "GetDepthStencilFormatLegacy$3",
-                        "excluded": false
-                    },
-                    {
                         "name": "GetCompatibleFormat",
                         "excluded": true
-                    },
-                    {
-                        "name": "ValidateRenderTextureDesc",
-                        "excluded": false
                     },
                     {
                         "name": "GetDefaultColorFormat",
@@ -22469,10 +22529,6 @@
                     {
                         "name": "name#get",
                         "excluded": true
-                    },
-                    {
-                        "name": "name#set",
-                        "excluded": false
                     },
                     {
                         "name": "descriptor#get",
@@ -22535,14 +22591,6 @@
                         "excluded": true
                     },
                     {
-                        "name": "$ctor9",
-                        "excluded": false
-                    },
-                    {
-                        "name": "$ctor8",
-                        "excluded": false
-                    },
-                    {
                         "name": "$ctor5",
                         "excluded": true
                     },
@@ -22561,10 +22609,6 @@
                     {
                         "name": "$ctor7",
                         "excluded": true
-                    },
-                    {
-                        "name": "GetTextureAttributes",
-                        "excluded": false
                     },
                     {
                         "name": "IsCreated",
@@ -22589,14 +22633,6 @@
                     {
                         "name": "SetDepth",
                         "excluded": true
-                    },
-                    {
-                        "name": "GetColorFormat",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetDepthStencilFormat",
-                        "excluded": false
                     }
                 ]
             },
@@ -22665,6 +22701,14 @@
                         "excluded": true
                     },
                     {
+                        "name": "linearVelocity#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "linearVelocity#set",
+                        "excluded": true
+                    },
+                    {
                         "name": "rotation#get",
                         "excluded": true
                     },
@@ -22681,11 +22725,27 @@
                         "excluded": true
                     },
                     {
+                        "name": "angularDamping#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "angularDamping#set",
+                        "excluded": true
+                    },
+                    {
                         "name": "drag#get",
                         "excluded": true
                     },
                     {
                         "name": "drag#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "linearDamping#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "linearDamping#set",
                         "excluded": true
                     },
                     {
@@ -22951,6 +23011,18 @@
                         "excluded": false
                     },
                     {
+                        "name": "playbackSpeed#set",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetDirectAudioVolume",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EnableAudioTrack",
+                        "excluded": false
+                    },
+                    {
                         "name": "controlledAudioTrackMaxCount#get",
                         "excluded": true
                     },
@@ -23009,10 +23081,6 @@
                     {
                         "name": "playbackSpeed#get",
                         "excluded": true
-                    },
-                    {
-                        "name": "playbackSpeed#set",
-                        "excluded": false
                     },
                     {
                         "name": "canSetDirectAudioVolume#get",
@@ -23147,20 +23215,12 @@
                         "excluded": true
                     },
                     {
-                        "name": "SetDirectAudioVolume",
-                        "excluded": false
-                    },
-                    {
                         "name": "StepForward",
                         "excluded": true
                     },
                     {
                         "name": "Stop",
                         "excluded": true
-                    },
-                    {
-                        "name": "EnableAudioTrack",
-                        "excluded": false
                     },
                     {
                         "name": "GetAudioLanguageCode",
@@ -26937,12 +26997,12 @@
                         "excluded": false
                     },
                     {
-                        "name": "Invoke$1",
-                        "excluded": true
-                    },
-                    {
                         "name": "RemoveListener",
                         "excluded": false
+                    },
+                    {
+                        "name": "Invoke$1",
+                        "excluded": true
                     }
                 ]
             },
@@ -28023,10 +28083,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "Tick\",this)}this.c$-=t;if(this.c$<=0){pc.Application.getApplication().events.off(\"update",
-                        "excluded": false
-                    },
-                    {
                         "name": "Stop",
                         "excluded": true
                     }
@@ -28751,6 +28807,10 @@
                         "excluded": false
                     },
                     {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
                         "name": "NormalStyle#get",
                         "excluded": true
                     },
@@ -28781,10 +28841,6 @@
                     {
                         "name": "styleClosingTagArray#get",
                         "excluded": true
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
                     }
                 ]
             },
@@ -36173,10 +36229,6 @@
                 "staticMethods": [],
                 "instanceMethods": [
                     {
-                        "name": "getDefaultValue",
-                        "excluded": true
-                    },
-                    {
                         "name": "graphicsFormat#get",
                         "excluded": false
                     },
@@ -36187,14 +36239,6 @@
                     {
                         "name": "colorFormat#get",
                         "excluded": false
-                    },
-                    {
-                        "name": "colorFormat#set",
-                        "excluded": true
-                    },
-                    {
-                        "name": "sRGB#get",
-                        "excluded": true
                     },
                     {
                         "name": "sRGB#set",
@@ -36211,6 +36255,34 @@
                     {
                         "name": "flags#get",
                         "excluded": false
+                    },
+                    {
+                        "name": "$ctor5",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetOrClearRenderTextureCreationFlag",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "colorFormat#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "sRGB#get",
+                        "excluded": true
                     },
                     {
                         "name": "useMipMap#get",
@@ -36301,28 +36373,12 @@
                         "excluded": true
                     },
                     {
-                        "name": "$ctor5",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetOrClearRenderTextureCreationFlag",
-                        "excluded": false
-                    },
-                    {
                         "name": "getHashCode",
                         "excluded": true
                     },
                     {
                         "name": "equals",
                         "excluded": true
-                    },
-                    {
-                        "name": "$clone",
-                        "excluded": false
                     }
                 ]
             },
@@ -36330,6 +36386,22 @@
                 "className": "UnityEngine.SystemInfo",
                 "staticMethods": [],
                 "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsFormatSupported$1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetCompatibleFormat$1",
+                        "excluded": false
+                    },
                     {
                         "name": "batteryLevel#get",
                         "excluded": true
@@ -36655,14 +36727,6 @@
                         "excluded": true
                     },
                     {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
                         "name": "SupportsRenderTextureFormat",
                         "excluded": true
                     },
@@ -36687,16 +36751,8 @@
                         "excluded": true
                     },
                     {
-                        "name": "IsFormatSupported$1",
-                        "excluded": false
-                    },
-                    {
                         "name": "GetCompatibleFormat",
                         "excluded": true
-                    },
-                    {
-                        "name": "GetCompatibleFormat$1",
-                        "excluded": false
                     },
                     {
                         "name": "GetGraphicsFormat",
@@ -36722,6 +36778,256 @@
                     },
                     {
                         "name": "Apply",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.PhysicMaterial",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "name#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "name#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "bounciness#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "bounciness#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "dynamicFriction#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "dynamicFriction#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "staticFriction#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "staticFriction#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "frictionCombine#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "frictionCombine#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "bounceCombine#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "bounceCombine#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.DynamicGI",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "UpdateEnvironment",
+                        "excluded": true
+                    },
+                    {
+                        "name": "BakeReflectionsCubemap",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BakeLightingCubemap",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateEnvironmentLighting",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateSkyboxMaterial",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.TextCore.LowLevel.GlyphAdjustmentRecord",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "glyphIndex#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "glyphIndex#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "glyphValueRecord#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "glyphValueRecord#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "firstAdjustmentRecord#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "firstAdjustmentRecord#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "secondAdjustmentRecord#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "secondAdjustmentRecord#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.TextCore.LowLevel.GlyphValueRecord",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "op_Addition",
+                        "excluded": true
+                    },
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "xPlacement#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "xPlacement#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "yPlacement#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "yPlacement#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "xAdvance#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "xAdvance#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "yAdvance#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "yAdvance#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
                         "excluded": true
                     }
                 ]
@@ -36861,7 +37167,10 @@
             },
             "meshes": {
                 "default": {
-                    "halfPrecision": true
+                    "halfPrecision": true,
+                    "useSimplification": false,
+                    "simplificationPercentage": 30,
+                    "linkCloseVertices": true
                 },
                 "overrides": []
             },
@@ -36872,6 +37181,17 @@
                 },
                 "overrides": []
             }
+        }
+    },
+    "postprocesses": {
+        "ssao": {
+            "isActive": false,
+            "samplingQuality": 1,
+            "normalsQuality": 0,
+            "blurQuality": 0,
+            "radius": 0.1,
+            "intensity": 1.0,
+            "falloff": 100.0
         }
     },
     "logLevel_Cs": "error",
