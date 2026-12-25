@@ -182,6 +182,7 @@ namespace Playable
 
         private void Update()
         {
+            if (GameManager.Instance != null && GameManager.Instance.IsEnded) return;
             // [SCALE DEBUG] log mỗi khi Screen size đổi trong 5s đầu
             if (Time.time <= _screenSizeLogUntil)
             {
@@ -216,7 +217,7 @@ namespace Playable
 
         private void OnDestroy()
         {
-            _tutorialPointer?.Stop();
+            if (_tutorialPointer != null) _tutorialPointer.Stop();
 
             if (_playerController != null)
             {
