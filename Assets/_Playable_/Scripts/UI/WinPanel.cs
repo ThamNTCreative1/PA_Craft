@@ -1,4 +1,5 @@
 using DG.Tweening;
+using TMPro;
 using UnityEngine;
 
 namespace Playable
@@ -23,6 +24,15 @@ namespace Playable
             if (_button == null)
             {
                 return;
+            }
+
+            var label = _button.GetComponentInChildren<TextMeshProUGUI>();
+            if (label != null)
+            {
+                // Playworks 7.2 exposes the legacy TMP wrapping property.
+#pragma warning disable CS0618
+                label.enableWordWrapping = false;
+#pragma warning restore CS0618
             }
 
             _buttonTween?.Kill();
