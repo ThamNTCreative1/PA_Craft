@@ -24,7 +24,7 @@ namespace Playable.PetRescue
         private LunaController _luna;
         private bool _presented;
         private bool _jumpHint, _jumpHintUsed;
-        private float _runStartedAt;
+        private float _gameStartedAt;
         public RescueRules Rules { get; private set; }
         private void Awake()
         {
@@ -34,6 +34,7 @@ namespace Playable.PetRescue
         }
         private void Start()
         {
+            _gameStartedAt = Time.unscaledTime;
             _luna = new LunaController(); RescueServices.Register(_luna);
             Rules = new RescueRules(_duration, _required, _pets.Length);
             _endcard.Initialize(RescueServices.Luna.OpenStoreFromGesture);
@@ -46,17 +47,17 @@ namespace Playable.PetRescue
         private void Update()
         {
             if (_presented) return;
-            bool pressed, swipeUp; float delta; _pointer.Sample(out pressed, out delta, out swipeUp);
-            if (Rules.State == RescueRules.Phase.Waiting && pressed)
-            {
-                _runStartedAt = Time.unscaledTime;
-                Rules.Start();
-                _audio.BeginRun();
-            }
-            if (Rules.State == RescueRules.Phase.Running && Time.unscaledTime - _runStartedAt >= _endGameTime)
+            // The endcard deadline also applies while the player is on the swipe tutorial.
+            if (Time.unscaledTime - _gameStartedAt >= _endGameTime)
             {
                 HandleEndGame();
                 return;
+            }
+            bool pressed, swipeUp; float delta; _pointer.Sample(out pressed, out delta, out swipeUp);
+            if (Rules.State == RescueRules.Phase.Waiting && pressed)
+            {
+                Rules.Start();
+                _audio.BeginRun();
             }
             Rules.Tick(Time.deltaTime);
             if (Rules.State == RescueRules.Phase.Running)
