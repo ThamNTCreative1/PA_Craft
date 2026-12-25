@@ -19,6 +19,10 @@ public class LunaManager : MonoBehaviour
     public RawImage image1, image2;
     [LunaPlaygroundField("Time Show Select Weapon")]     public float timeShowSelectWeapon=2f;
 
+    public bool isCretivePause;
+    public Button[] lstBtnInstall;
+    public GameObject EndCard;
+
     [SerializeField] private Button _endCardButton;
     private bool _ended;
     public VideoPlayer video;
@@ -72,6 +76,7 @@ public class LunaManager : MonoBehaviour
     {
         if (_ended) return;
         _ended = true;
+        isCretivePause = true;
         _endCardButton.interactable = false;
         _endCardButton.gameObject.SetActive(true);
         Luna.Unity.LifeCycle.GameEnded();

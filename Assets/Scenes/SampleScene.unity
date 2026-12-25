@@ -389,9 +389,14 @@ MonoBehaviour:
   image1: {fileID: 844441069}
   image2: {fileID: 1000028368}
   timeShowSelectWeapon: 3
+  isCretivePause: 0
   _endCardButton: {fileID: 628789657}
   video: {fileID: 2030872407}
   musicSource: {fileID: 932078733}
+  lstBtnInstall:
+  - {fileID: 628789657}
+  - {fileID: 1205466779}
+  EndCard: {fileID: 628789655}
 --- !u!114 &204491750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -404,8 +409,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da906ab5fbec7504092abfdcbeab4b32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  videoPlayer: {fileID: 2030872407}
   weaponSelectionPanel: {fileID: 1082365559}
   ctaPanel: {fileID: 1205466775}
+  selectedWeaponImage: {fileID: 285678322}
+  weaponSprites: []
 --- !u!1 &222106065
 GameObject:
   m_ObjectHideFlags: 0
@@ -1580,7 +1588,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &621364286
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1701,7 +1709,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &628789656
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2776,7 +2784,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.6}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2808,7 +2816,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1205466775}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
@@ -3287,8 +3295,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 740, y: 190}
+  m_AnchoredPosition: {x: 0, y: -257}
+  m_SizeDelta: {x: 370.35, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1795671177
 MonoBehaviour:
@@ -3297,7 +3305,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1795671175}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
@@ -3603,7 +3611,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Tap anywhere to install
+  m_text: Kill Monster Now
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 92accdf6384d46a43b6bba75ed30a657, type: 2}
   m_sharedMaterial: {fileID: 5244874072666277956, guid: 92accdf6384d46a43b6bba75ed30a657,

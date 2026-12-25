@@ -1,10 +1,15 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.Video;
 
 public class GameFlowController : MonoBehaviour
 {
-    [SerializeField] private GameObject weaponSelectionPanel;
-    [SerializeField] private GameObject ctaPanel;
+    public VideoPlayer videoPlayer;
+    public GameObject weaponSelectionPanel;
+    public GameObject ctaPanel;
+    public Image selectedWeaponImage;
+    public Sprite[] weaponSprites;
 
     private void Start()
     {
