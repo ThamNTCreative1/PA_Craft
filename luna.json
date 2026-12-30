@@ -2,7 +2,7 @@
     "version": "7.2.0",
     "projectId": "e0c7d7b99f381904ba55b26de53e9500",
     "applicationID": 29023,
-    "creativeName": "C1_2612_HuyNQ_UAC_V96_ThuLH",
+    "creativeName": "C1_2612_HuyNQ_UAC_V97_ThuLH",
     "pgServer": "EU",
     "window": {
         "‐⁘": true
@@ -134,9 +134,10 @@
             ]
         },
         "scenes": [
-            "Assets/_Playable_/BlastTNT/BlastTNT.unity"
+            "Assets/_Playable_/BlockGallery/BlockGallery.unity"
         ],
         "disabledScenes": [
+            "Assets/_Playable_/BlastTNT/BlastTNT.unity",
             "Assets/_Playable_/BlockCraft/BlockCraft.unity",
             "Assets/_Playable_/Defeat/Defeat.unity",
             "Assets/_Playable_/Potion/Potion.unity",
@@ -8205,19 +8206,11 @@
                 "excluded": true
             },
             {
-                "name": "BlastTNT.BlastGame.Result",
+                "name": "BlockGallery.GalleryGame.Bomb",
                 "excluded": false
             },
             {
-                "name": "BlastTNT.BlastGame.State",
-                "excluded": false
-            },
-            {
-                "name": "BlastTNT.MobKind",
-                "excluded": false
-            },
-            {
-                "name": "BlastTNT.TntStack.Cell",
+                "name": "BlockGallery.GalleryGame.State",
                 "excluded": false
             }
         ],
@@ -16536,7 +16529,7 @@
                     },
                     {
                         "name": "SetAsLastSibling",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetSiblingIndex",
@@ -22114,7 +22107,7 @@
                     },
                     {
                         "name": "isPlaying#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "isPaused#get",
@@ -39799,7 +39792,195 @@
                 ]
             },
             {
-                "className": "BlastTNT.BlastFlow",
+                "className": "BlockCraft.OrientationLayout",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Toggle",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Apply",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "BlockGallery.GalleryGame",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AnimateFrames",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EaseOutBack",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Start",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetState",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LayoutGallery",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TopBarBottom",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplyScroll",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PointerCanvas",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateGallery",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateScrollPhysics",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CellUnderPointer",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PickVisibleCell",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Choose",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateOpening",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PrepareMask",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdatePaintInput",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Progress",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PaintTarget",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DropBomb",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlaceFx",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateBombs",
+                        "excluded": false
+                    },
+                    {
+                        "name": "MarkPainted",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CellAt",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CellCenter",
+                        "excluded": false
+                    },
+                    {
+                        "name": "NearestUnpainted",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HintPoint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnRoundEnded",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AnimateEnd",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetButtonsVisible",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateHand",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetHandAlpha",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HideFx",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetDim",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnPauseChanged",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlaySfx",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "BlockGallery.GalleryPlayableFlow",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
@@ -39808,7 +39989,7 @@
                     },
                     {
                         "name": "Paused#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "init",
@@ -39843,451 +40024,11 @@
                         "excluded": false
                     },
                     {
-                        "name": "CtaPressed",
-                        "excluded": false
-                    },
-                    {
                         "name": "EndGame",
                         "excluded": false
                     },
                     {
-                        "name": "RequestStoreOnce",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "BlastTNT.BlastGame",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "RoundCount#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnEnable",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnDisable",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Start",
-                        "excluded": false
-                    },
-                    {
-                        "name": "LayoutFor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Update",
-                        "excluded": false
-                    },
-                    {
-                        "name": "HandleInput",
-                        "excluded": false
-                    },
-                    {
-                        "name": "UpdatePlay",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Fire",
-                        "excluded": false
-                    },
-                    {
-                        "name": "UpdateShots",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Arrive",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnTntLanded",
-                        "excluded": false
-                    },
-                    {
-                        "name": "PickTarget",
-                        "excluded": false
-                    },
-                    {
-                        "name": "MaxMobs",
-                        "excluded": false
-                    },
-                    {
-                        "name": "AliveMobs",
-                        "excluded": false
-                    },
-                    {
-                        "name": "StartRoundMonsters",
-                        "excluded": false
-                    },
-                    {
-                        "name": "StartMobsWalking",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SpawnMob",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TargetFor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "UpdateMobs",
-                        "excluded": false
-                    },
-                    {
-                        "name": "RoundCleared",
-                        "excluded": false
-                    },
-                    {
-                        "name": "NextRound",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Finish",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnFlowEnded",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EnterFinishing",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ShowEndcard",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnCtaPressed",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnPauseChanged",
-                        "excluded": false
-                    },
-                    {
-                        "name": "UpdateHand",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetHand",
-                        "excluded": false
-                    },
-                    {
-                        "name": "UpdateHud",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ShowBanner",
-                        "excluded": false
-                    },
-                    {
-                        "name": "AnimateUi",
-                        "excluded": false
-                    },
-                    {
-                        "name": "IsOver",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Shake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "PlaySfx",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "BlastTNT.BlastGame.Shot",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "BlastTNT.BlastLayout",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "Toggle",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Shake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "LateUpdate",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Apply",
-                        "excluded": false
-                    },
-                    {
-                        "name": "UpdateCamera",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "BlastTNT.Cannon",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "MuzzlePosition#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "MuzzleForward#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetPaused",
-                        "excluded": false
-                    },
-                    {
-                        "name": "AimAt",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Fire",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Update",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Apply",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "BlastTNT.FxPool",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "Play",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetPaused",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "BlastTNT.Mob",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "SetRot",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Kind#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "DeathFinished#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Spawn",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Idle",
-                        "excluded": false
-                    },
-                    {
-                        "name": "StopWalking",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Walk",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Attack",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Kill",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Hide",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Update",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Pose",
-                        "excluded": false
-                    },
-                    {
-                        "name": "UpdateDeath",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Face",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetMaterial",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "BlastTNT.TntStack",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "RayBox",
-                        "excluded": false
-                    },
-                    {
-                        "name": "FallingCount#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetPaused",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Build",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ClearAll",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TakeBlock",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ReturnBlock",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CellLocal",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Raycast",
-                        "excluded": false
-                    },
-                    {
-                        "name": "IsAlive",
-                        "excluded": false
-                    },
-                    {
-                        "name": "HintCell",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CountAbove",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Hit",
-                        "excluded": false
-                    },
-                    {
-                        "name": "CellAt",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Knock",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Collapse",
-                        "excluded": false
-                    },
-                    {
-                        "name": "IsAliveAt",
-                        "excluded": false
-                    },
-                    {
-                        "name": "LaunchVelocity",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Update",
-                        "excluded": false
-                    },
-                    {
-                        "name": "UpdateSpawn",
-                        "excluded": false
-                    },
-                    {
-                        "name": "UpdateFallers",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetFlash",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "BlastTNT.TntStack.Faller",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
+                        "name": "RequestStore",
                         "excluded": false
                     }
                 ]

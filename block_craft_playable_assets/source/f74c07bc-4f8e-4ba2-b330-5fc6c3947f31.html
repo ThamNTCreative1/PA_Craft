@@ -1,0 +1,351 @@
+<html><head>
+	<script>
+	
+	// hack for some strange creatives
+	// /5/51/516/516b/516b6/516b6a/516b6ac1-6025-4829-ad5f-6ba1e2432668/index.html
+	const originalFn = window.al_renderHtml;
+	Object.defineProperty(window, 'al_renderHtml', {
+	  configurable: true,
+	  enumerable: true,
+	  get() {
+		return originalFn;
+	  },
+	  set(newValue) {
+		Object.defineProperty(window, 'al_renderHtml', {
+		  value: function (args) {
+			newValue(args);
+			setTimeout(function() {
+				// If iframe has srcdoc (inline content) and ends with html url, try to replace it with src url
+				const iframe = document.querySelector('iframe');
+				if (!iframe.srcdoc.endsWith('.html')) {
+					return;		
+				}
+				iframe.removeAttribute('srcdoc');
+				iframe.src = args.html;
+			}, 1);
+		  },
+		  writable: true,
+		  configurable: true
+		});
+	  }
+	});
+    
+	var dapiEvents = {};
+	var dapiImpl = {
+		isReady: function() {
+			return !1;
+		},
+		addEventListener: function(event, f) {
+			if (!(event in dapiEvents)) {
+				dapiEvents[event] = [];
+			}
+	        dapiEvents[event].push(f);
+		},
+		removeEventListener: function(event, f) {
+			if (!(event in dapiEvents)) {
+				return;
+			}
+			if(dapiEvents[event].indexOf(f) != -1) {
+        		dapiEvents[event].splice(dapiEvents[event].indexOf(f), 1);
+    		}   
+		},
+		isDemoDapi: !0,
+		isViewable: function() { 
+			return true;
+		},
+		getScreenSize: function() {
+			return {
+				width: window.innerWidth,
+				height: window.innerHeight,
+			};
+		},	 		
+		getAudioVolume: function() {
+			return 0;
+		},
+        /* hack for some strange creatives */
+		getAudiovolume: function() {
+			return 0;
+		},
+		getAdData: function() {
+			return {};
+		},		
+	    getDeviceData: function() {
+			return {};
+		},
+		openStoreUrl: function(callback, params) {
+			console.log('open store url', callback, params);
+		},
+		setOrientationProperties: function(props) {
+			console.log('setOrientationProperties', props)
+		},
+	};
+	/*
+	   [AD-862] https://youtrack.appmagic.rocks/agiles/196-7/current?issue=AD-862
+	   dapi отдаём только тем креативам, которые не объявили другой api.
+	   Часть playable использует наличие dapi как информацию о том, чтобы получить размера креатива от хоста. И после этого
+	   пропускает собственный расчёт вёрстки. Что приводит к бексконечной загрузке
+	*/
+	Object.defineProperty(window, 'dapi', {
+		configurable: true,
+		get: function() {
+			var api = (window.playableEnv && window.playableEnv.apiName) || window.apiName;
+			if (api && String(api).toLowerCase() !== 'dapi') {
+				return undefined;
+			}
+			return dapiImpl;
+		},
+		set: function(value) {
+			dapiImpl = value;
+		},
+	});
+	var mraidEvents = {};
+	var mraidState = "loading";
+	window.mraid = {
+		getState: function() {
+			return mraidState;
+		},
+		getScreenSize: function() {
+			return {
+				width: window.innerWidth,
+				height: window.innerHeight,
+			};
+		},
+	    addEventListener: function(event, f) {
+	        if (!(event in mraidEvents)) {
+				mraidEvents[event] = [];
+			}
+	        mraidEvents[event].push(f);
+		},
+	    removeEventListener: function(event, f) {
+	        if (!(event in mraidEvents)) {
+				return;
+			}
+			if(mraidEvents[event].indexOf(f) != -1) {
+        		mraidEvents[event].splice(mraidEvents[event].indexOf(f), 1);
+    		}   
+		},	  
+	    isViewable: function() {
+			return true;
+		},
+	    getMaxSize: function() {
+			return {
+				width: window.innerWidth,
+				height: window.innerHeight,
+			};
+		},
+	    open: function(url) {
+			// a playable may call it on its own, and the popup freezes a headless screenshot
+			if (!navigator.userActivation || navigator.userActivation.isActive) {
+				window.open(url);
+			}
+		},
+	    setOrientationProperties: function(props) {
+			console.log('setOrientationProperties', props);
+		},
+		getVersion: function() {
+			return "2.0";
+		},
+		useCustomClose: function(boolValue) {
+			console.log('useCustomClose', boolValue)
+		},
+	};
+	window.addEventListener('load', function() {
+		setTimeout(function() {
+			mraidState = "default";
+			if ('ready' in mraidEvents) {
+				mraidEvents['ready'].forEach(function(event) {
+					event();
+				});
+			}		
+			if ('ready' in dapiEvents) {
+				dapiEvents['ready'].forEach(function(event) {
+					event();
+				});
+			}
+			/*
+			   [AD-862] https://youtrack.appmagic.rocks/agiles/196-7/current?issue=AD-862
+			   moloco и unity отдают шаблон-плеер, который держит настоящий креатив во
+			   вложенном iframe и шлёт ему "mraidbridge:ready" только после того, как нативный sdk
+			   позовёт эти функции. В браузере sdk нет, в итоге креатив остается в состоянии loading, и
+			   не начинает грузиться. Обе функции - api самого шаблона, то есть
+			   мы делаем то, что делает sdk.
+			*/
+			if (typeof window.notifyReadyEvent === 'function') {
+				window.notifyReadyEvent();
+			}
+			if (typeof window.setIsViewable === 'function') {
+				window.setIsViewable(true);
+			}
+		}, 1000);
+	});
+
+    
+	(function() {
+		var done = false;
+		function px(value) {
+			return /^\d+(\.\d+)?px$/.test(value) ? parseFloat(value) : 0;
+		}
+		function viewportWidth() {
+			var meta = document.querySelector('meta[name="viewport" i]');
+			var m = meta && /width\s*=\s*(\d+)/i.exec(meta.getAttribute('content') || '');
+			return m ? parseInt(m[1], 10) : 0;
+		}
+		function fit() {
+			var body = document.body;
+			if (done || !body) {
+				return;
+			}
+			var vw = window.innerWidth, vh = window.innerHeight;
+			var w = px(body.style.width), h = px(body.style.height), scale = 1;
+			if (w && h) {
+				scale = Math.min(vw / w, vh / h);
+			} else {
+				w = viewportWidth();
+				h = 0;
+				if (w > vw && document.documentElement.scrollWidth > vw + 1) {
+					scale = vw / w;
+				}
+			}
+			if (!(scale < 1)) {
+				return;
+			}
+			done = true;
+			body.style.transformOrigin = '0 0';
+			body.style.transform = 'scale(' + scale + ')';
+			body.style.marginLeft = ((vw - w * scale) / 2) + 'px';
+			body.style.marginTop = h ? ((vh - h * scale) / 2) + 'px' : '0px';
+			document.documentElement.style[h ? 'overflow' : 'overflowX'] = 'hidden';
+		}
+		document.addEventListener('DOMContentLoaded', fit);
+		window.addEventListener('load', fit);
+	})();
+
+	</script>
+	<style>
+	*::-webkit-scrollbar {
+	  display: none;
+	}
+	* {
+	  -ms-overflow-style: none;
+	  scrollbar-width: none;
+	}
+	</style>
+<script src="cad8c8a2-2fbb-4963-9435-fb8614639f98.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no"/>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+    <style>
+        html, body {
+            overflow: hidden;
+            width   : 100%;
+            height  : 100%;
+            margin  : 0;
+            padding : 0;
+            background: #000;
+        }
+        #canvas {
+            width   : 100%;
+            height  : 100%;
+            margin  : 0;
+            padding : 0;
+            touch-action: none;
+        }
+     </style>
+     <style data-extra-css="">
+    
+
+    
+  </style>
+    <meta charset="utf-8"/>
+
+    <script data-first-script="">
+    window.playgeSettings = {
+        filenames: ["colorbynumber_p_202311_01_auto_unity-e73089b5-6856-4e70-8bb2-b839b5bb473c.html","11_01 interacao 1.html"],
+        version: "feat/allow-to-open-playable-url-on-pig-with-query-param/c572961b54aabf3f7da835dd875056fc85c7e285",
+        flags: {"ANDROID_STORE_URL":"https://play.google.com/store/apps/details?id=com.fungames.blockcraft","IOS_STORE_URL":"https://apps.apple.com/br/app/block-craft-3d-simulador/id981633844","sounds":{"paint":true},"sound":true,"downloadButton":true,"oneTouch":true,"bombGameplay":true,"picturesOrder":["CACTUS","CAT","RAINBOWCAT","GRAPE","UNICORN","GAMERGIRL","HEART","MONSTERA","PEAR","GRUMPYCAT","REDPANDA","STRAWBERRY","WATERMELON","HEARTDOTS"],"analyticsIsEnabled":true,"analyticsServerUrls":["https://playable-analytics.scalemonk.com/click"],"analyticsCreativeName":"BC_p_it_gallery","analyticsPlayableCreationDate":"2024-12-03","enableRageClick":false,"dictionary":{"Building":{"EN":"Building","ZH_CN":"建筑物","ZH_TW":"建築物","PT_BR":"Edifícios","ES":"Edificios","KO":"건물","JA":"建物","DE":"Gebäude","AR":"مباني","RU":"Здания","FR":"Bâtiments"},"SWIPE TO CHOOSE":{"EN":"SWIPE TO CHOOSE","ZH_CN":"滑动以选择","ZH_TW":"滑動即可選擇","FR":"BALAYEZ POUR CHOISIR","DE":"ZUM AUSWÄHLEN WISCHEN","JA":"スワイプして選択","KO":"밀어서 선택","PT_BR":"DESLIZE PARA ESCOLHER","RU":"ПРОВЕДИТЕ, ЧТОБЫ ВЫБРАТЬ","ES":"DESLIZA PARA ELEGIR","ID":"USAP UNTUK MEMILIH","IT":"SCORRI PER SCEGLIERE","PL":"PRZESUŃ, ABY WYBRAĆ","TH":"ปัดเพื่อเลือก","TR":"SEÇMEK İÇİN KAYDIR"},"DOWNLOAD":{"EN":"DOWNLOAD","ZH_CN":"下载","ZH_TW":"下載","FR":"TÉLÉCHARGER","DE":"HERUNTERLADEN","JA":"ダウンロード","KO":"다운로드","PT_BR":"BAIXAR","RU":"СКАЧАТЬ","ES":"DESCARGAR","AR":"تنزيل"},"CONTINUE":{"EN":"CONTINUE","ZH_CN":"继续","ZH_TW":"繼續","FR":"CONTINUER","DE":"WEITER","JA":"続行","KO":"계속","PT_BR":"CONTINUAR","RU":"ПРОДОЛЖИТЬ","ES":"CONTINUAR","AR":"متابعة"}}}
+    };
+</script><script data-extra-js=""></script>
+</head>
+
+ <body><script src="1b753edb-e005-4e0f-9524-5b1e1b80ec5d.js"></script>
+     
+     <canvas id="textCanvas" style="position:absolute;pointer-events:none"></canvas>
+     <canvas id="canvas" style="position:absolute;left:0px;top:0px"></canvas>
+
+     <script>
+/*
+* Copyright (C) Wildlife Studios - All Rights Reserved
+* Unauthorized copying of this file via any medium is strictly prohibited.
+* Proprietary and confidential.
+*/
+
+function openStore() {
+    if(typeof window.install !== typeof undefined) {
+        window.install();
+    } else {
+        console.error('window.install() is undefined');
+    }
+}
+
+function gameplayFinished() {
+    if(typeof window.gameEnd !== typeof undefined) {
+        window.gameEnd();
+    } else {
+        console.error('window.gameEnd() is undefined');
+    }
+}
+
+function setGameReady()
+{
+    if(typeof window.gameReady !== typeof undefined) {
+        window.gameReady();
+    } else {
+        console.error('window.gameReady() is undefined');
+    }
+}
+
+function gameClose() {}
+function gameStart() {}
+
+function getAdNetName() {
+    return "mindworks";
+}
+
+window.getAdNetName = getAdNetName;
+     </script>
+
+     <script onload="setGameReady()" src="d264ea87-c946-4779-8e65-f2c733dfdd43.js"></script>
+ 
+
+
+<script data-last-script="">
+    ;(() => {
+      window.playgeSettings.extraFeatures = [
+      
+    ];
+      var retry = (fn, totalDurationMs, attemptIntervalMs) => {
+        var firstTs = 0;
+        var lastTs = 0;
+        var tick = () => {
+          var ts = Date.now();
+          if (!firstTs) firstTs = ts;
+          if (!lastTs) lastTs = ts;
+
+          if (ts - firstTs > totalDurationMs) {
+            return;
+          }
+
+          lastTs = ts;
+
+          var result = fn();
+
+          if (result) {
+            return;
+          }
+
+          setTimeout(tick, attemptIntervalMs);
+        };
+        tick();
+      };
+      window.playgeSettings.extraFeatures.forEach(f => retry(f.code, 30000, 100));
+    })();
+    </script></body></html>
