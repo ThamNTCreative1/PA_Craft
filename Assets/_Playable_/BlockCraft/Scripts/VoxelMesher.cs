@@ -34,6 +34,16 @@ namespace BlockCraft
         public const int Sunflower = 75;
         public const int FoliageApple = 814;
         public const int FoliageGreen = 924;
+        // Walk Plot (red barn + its map)
+        public const int RedWall = 168;
+        public const int WhiteClay = 174;
+        public const int WhiteDoor = 461;
+        public const int Glass = 66;
+        public const int Roofing = 24;
+        public const int TulipLeaf = 22;
+        public const int Shrub = 89;
+        public const int AcaciaLeaves = 161;
+        public const int PineLeaves = 530;
 
         public enum Face { Top, Bottom, Side }
 
@@ -69,6 +79,18 @@ namespace BlockCraft
                 case Sunflower: return new Vector2Int(25, 2);
                 case FoliageApple: return new Vector2Int(29, 2);
                 case FoliageGreen: return new Vector2Int(7, 3);
+                case RedWall: return new Vector2Int(17, 7);
+                case WhiteClay: return new Vector2Int(7, 11);
+                case WhiteDoor: // side = front panel, top = back panel, bottom = edge (see AddDoor)
+                    if (face == Face.Top) return new Vector2Int(19, 2);
+                    if (face == Face.Bottom) return new Vector2Int(9, 10);
+                    return new Vector2Int(20, 2);
+                case Glass: return new Vector2Int(17, 3);
+                case Roofing: return new Vector2Int(31, 7);
+                case TulipLeaf: return new Vector2Int(1, 3);
+                case Shrub: return new Vector2Int(24, 3);
+                case AcaciaLeaves: return new Vector2Int(6, 3);
+                case PineLeaves: return new Vector2Int(27, 2);
             }
 
             return new Vector2Int(21, 7);
@@ -77,10 +99,11 @@ namespace BlockCraft
         /// <summary>Is the block see-through (neighbour faces must still be drawn)?</summary>
         public static bool IsTransparent(int id)
         {
-            return id == GlassPane || id == AppleLeaf || id == FoliageApple || id == FoliageGreen;
+            return id == GlassPane || id == AppleLeaf || id == FoliageApple || id == FoliageGreen
+                   || id == Glass || id == WhiteDoor;
         }
 
-        // Tiles packed into blocks_atlas_hd.png (1024x512): 8 columns of 128px cells, row 0 at the bottom,
+        // Tiles packed into blocks_atlas_hd.png (1024x1024): 8 columns of 128px cells, row 0 at the bottom,
         // each cell = the 32px source tile upscaled 3x (96px) + 16px edge-extended gutter, so the atlas
         // can use bilinear + mipmaps without neighbouring tiles bleeding in. Order = source tile coords.
         private static readonly Vector2Int[] PackedTiles =
@@ -92,6 +115,10 @@ namespace BlockCraft
             new Vector2Int(9, 1), new Vector2Int(23, 2), new Vector2Int(22, 2), new Vector2Int(25, 2),
             new Vector2Int(29, 2), new Vector2Int(7, 3),
             new Vector2Int(30, 7), new Vector2Int(20, 7), new Vector2Int(0, 8), new Vector2Int(2, 11),
+            // Walk Plot tiles
+            new Vector2Int(1, 3), new Vector2Int(24, 3), new Vector2Int(6, 3), new Vector2Int(26, 2),
+            new Vector2Int(27, 2), new Vector2Int(31, 7), new Vector2Int(17, 3), new Vector2Int(17, 7),
+            new Vector2Int(7, 11), new Vector2Int(19, 2), new Vector2Int(9, 10), new Vector2Int(20, 2),
         };
 
         public static Rect TileRect(Vector2Int t)
@@ -102,7 +129,7 @@ namespace BlockCraft
                 if (PackedTiles[i].x == t.x && PackedTiles[i].y == t.y) { index = i; break; }
             }
 
-            const float atlasW = 1024f, atlasH = 512f, cell = 128f, gutter = 16f, tile = 96f;
+            const float atlasW = 1024f, atlasH = 1024f, cell = 128f, gutter = 16f, tile = 96f;
             int col = index % 8, row = index / 8;
             return new Rect((col * cell + gutter) / atlasW, (row * cell + gutter) / atlasH, tile / atlasW, tile / atlasH);
         }
@@ -115,8 +142,12 @@ namespace BlockCraft
             new Vector3Int(0, 0, 1), new Vector3Int(0, 0, -1),
         };
 
+        // baked sun shading per face (reference playable: half-lambert, sun from the front right); only used
+        // by shaders that read vertex colours (BlockCraft/Voxel)
+        public static readonly float[] FaceShade = { 0.854f, 0.719f, 0.887f, 0.685f, 0.719f, 0.854f };
+
         // corners of each face (counter-clockwise seen from outside), unit cube 0..1
-        private static readonly Vector3[][] FaceCorners =
+        public static readonly Vector3[][] FaceCorners =
         {
             new[] { new Vector3(1, 0, 0), new Vector3(1, 1, 0), new Vector3(1, 1, 1), new Vector3(1, 0, 1) },
             new[] { new Vector3(0, 0, 1), new Vector3(0, 1, 1), new Vector3(0, 1, 0), new Vector3(0, 0, 0) },
@@ -131,6 +162,7 @@ namespace BlockCraft
             public readonly List<Vector3> Vertices = new List<Vector3>();
             public readonly List<Vector2> Uvs = new List<Vector2>();
             public readonly List<Vector3> Normals = new List<Vector3>();
+            public readonly List<Color> Colors = new List<Color>();
             public readonly List<int> Triangles = new List<int>();
 
             public void Clear()
@@ -138,6 +170,7 @@ namespace BlockCraft
                 Vertices.Clear();
                 Uvs.Clear();
                 Normals.Clear();
+                Colors.Clear();
                 Triangles.Clear();
             }
 
@@ -145,14 +178,21 @@ namespace BlockCraft
             public void AddFace(Vector3 origin, int faceIndex, int id, float size = 1f)
             {
                 Face f = faceIndex == 2 ? Face.Top : (faceIndex == 3 ? Face.Bottom : Face.Side);
-                Rect r = TileRect(Tile(id, f));
+                Vector3 centerOffset = Vector3.one * (1f - size) * 0.5f;
+                float s = FaceShade[faceIndex];
+                AddQuad(origin + centerOffset, new Vector3(size, size, size), faceIndex, TileRect(Tile(id, f)), new Color(s, s, s, 1f));
+            }
+
+            /// <summary>One side of the box (origin = min corner, size = extents) with a uv rect and a tint.</summary>
+            public void AddQuad(Vector3 origin, Vector3 size, int faceIndex, Rect r, Color tint)
+            {
                 int start = Vertices.Count;
                 Vector3[] c = FaceCorners[faceIndex];
-                Vector3 centerOffset = Vector3.one * (1f - size) * 0.5f;
                 for (int i = 0; i < 4; i++)
                 {
-                    Vertices.Add(origin + centerOffset + c[i] * size);
+                    Vertices.Add(origin + new Vector3(c[i].x * size.x, c[i].y * size.y, c[i].z * size.z));
                     Normals.Add(Dirs[faceIndex]);
+                    Colors.Add(tint);
                 }
 
                 Uvs.Add(new Vector2(r.xMin, r.yMin));
@@ -170,6 +210,29 @@ namespace BlockCraft
             public void AddCube(Vector3 origin, int id, float size = 1f)
             {
                 for (int f = 0; f < 6; f++) AddFace(origin, f, id, size);
+            }
+
+            /// <summary>
+            /// One leaf of a double door (0 = left, 1 = right, seen from the front). <paramref name="corner"/> is the lower
+            /// left front corner of the whole opening. The leaves mirror each other, handles meeting in the middle; they are
+            /// two cells high and stand on the front (-Z) side.
+            /// </summary>
+            public void AddDoorLeaf(Vector3 corner, int id, int leaf, float leafWidth)
+            {
+                // tiles: side = handle on the right, top = handle on the left (as seen by whoever faces them)
+                Rect handleRight = TileRect(Tile(id, Face.Side)), handleLeft = TileRect(Tile(id, Face.Top)), edge = TileRect(Tile(id, Face.Bottom));
+                Vector3 min = corner + new Vector3(leaf * leafWidth, 0f, 0.06f);
+                Vector3 size = new Vector3(leafWidth, 2f, 0.08f);
+                AddQuad(min, size, 5, leaf == 0 ? handleRight : handleLeft, Shade(5));
+                // from behind left and right swap, the handles stay in the middle
+                AddQuad(min, size, 4, leaf == 0 ? handleLeft : handleRight, Shade(4));
+                for (int f = 0; f < 4; f++) AddQuad(min, size, f, edge, Shade(f));
+            }
+
+            private static Color Shade(int face)
+            {
+                float s = FaceShade[face];
+                return new Color(s, s, s, 1f);
             }
 
             /// <summary>Two crossed quads (grass tufts / flowers), visible from both sides.</summary>
@@ -190,6 +253,7 @@ namespace BlockCraft
                         {
                             Vertices.Add(origin + quads[q][i]);
                             Normals.Add(Vector3.up);
+                            Colors.Add(new Color(0.85f, 0.85f, 0.85f, 1f));
                         }
 
                         Uvs.Add(new Vector2(r.xMin, r.yMin));
@@ -219,6 +283,7 @@ namespace BlockCraft
                 m.vertices = Vertices.ToArray();
                 m.normals = Normals.ToArray();
                 m.uv = Uvs.ToArray();
+                m.colors = Colors.ToArray();
                 m.triangles = Triangles.ToArray();
                 m.RecalculateBounds();
                 return m;

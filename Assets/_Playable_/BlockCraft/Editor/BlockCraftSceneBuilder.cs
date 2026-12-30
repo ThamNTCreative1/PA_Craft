@@ -424,9 +424,9 @@ namespace BlockCraftEditor
             atlas.anisoLevel = 4;
             atlas.mipmapEnabled = true;
             atlas.mipmapFilter = TextureImporterMipFilter.BoxFilter;
-            atlas.mipMapsPreserveCoverage = true;
+            atlas.mipMapsPreserveCoverage = false; // BlockCraft/Voxel divides rgb by alpha, so alpha must stay untouched
             atlas.alphaTestReferenceValue = 0.5f;
-            atlas.alphaIsTransparency = false; // RGB of transparent texels is already dilated
+            atlas.alphaIsTransparency = false; // transparent texels are black on purpose (premultiplied edges)
             atlas.wrapMode = TextureWrapMode.Clamp;
             atlas.textureCompression = TextureImporterCompression.Uncompressed;
             atlas.SaveAndReimport();

@@ -26,6 +26,8 @@ namespace BlockCraft
         [Tooltip("Full-screen container of the top HUD; pushed down in portrait only (phone notch)")]
         [SerializeField] private RectTransform _topGroup;
         [SerializeField] private float _portraitTopInset = 120f;
+        [Tooltip("Landscape: keeps the top HUD clear of a notch on either side")]
+        [SerializeField] private float _landscapeSideInset = 0f;
 
         private int _lastWidth = -1;
         private int _lastHeight = -1;
@@ -69,7 +71,9 @@ namespace BlockCraft
 
             if (_topGroup != null)
             {
-                _topGroup.offsetMax = new Vector2(_topGroup.offsetMax.x, landscape ? 0f : -_portraitTopInset);
+                float side = landscape ? _landscapeSideInset : 0f;
+                _topGroup.offsetMin = new Vector2(side, _topGroup.offsetMin.y);
+                _topGroup.offsetMax = new Vector2(-side, landscape ? 0f : -_portraitTopInset);
             }
 
             for (int i = 0; i < _lowerBase.Length; i++)
