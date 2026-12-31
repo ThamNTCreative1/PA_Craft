@@ -1,8 +1,8 @@
 {
     "version": "7.2.0",
     "projectId": "e0c7d7b99f381904ba55b26de53e9500",
-    "applicationID": 45212,
-    "creativeName": "C1_2612_HuyNQ_MGP_V02_ThuLH",
+    "applicationID": 43685,
+    "creativeName": "C1_2612_HuyNQ_OBP_V25_ThuLH",
     "pgServer": "EU",
     "window": {
         "‐⁘": true
@@ -134,13 +134,14 @@
             ]
         },
         "scenes": [
-            "Assets/_Playable_/GardenRumble/GardenDuel.unity"
+            "Assets/_Playable_/BattleHub/BattleHub.unity"
         ],
         "disabledScenes": [
             "Assets/_Playable_/BlastTNT/BlastTNT.unity",
             "Assets/_Playable_/BlockCraft/BlockCraft.unity",
             "Assets/_Playable_/BlockGallery/BlockGallery.unity",
             "Assets/_Playable_/Defeat/Defeat.unity",
+            "Assets/_Playable_/GardenRumble/GardenDuel.unity",
             "Assets/_Playable_/GardenRumble/GardenRumble.unity",
             "Assets/_Playable_/GardenRumble/GardenRumble2D.unity",
             "Assets/_Playable_/GardenRumble/GardenRumblePixel.unity",
@@ -8264,6 +8265,10 @@
             },
             {
                 "name": "GardenRumble.DuelArena.Fighter",
+                "excluded": false
+            },
+            {
+                "name": "BattleHub.HubPage",
                 "excluded": false
             }
         ],
@@ -18570,7 +18575,7 @@
                     },
                     {
                         "name": "OnTransformParentChanged",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "PixelAdjustPoint",
@@ -18656,7 +18661,7 @@
                     },
                     {
                         "name": "OnTransformParentChanged",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ParentMaskStateChanged",
@@ -40564,6 +40569,250 @@
                     },
                     {
                         "name": "HitSelect",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "BattleHub.HubFighter",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Home#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TipPosition#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Drop",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Equip",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Act",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Play",
+                        "excluded": false
+                    },
+                    {
+                        "name": "MoveTo",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TakeLanding",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetHome",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "BattleHub.HubFx",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Emit",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Dust",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Sparks",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Bullet",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Play",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetMuted",
+                        "excluded": false
+                    },
+                    {
+                        "name": "StartMusic",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "BattleHub.HubGame",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HintText",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Overshoot",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Start",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnPause",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OpenPage",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Enter",
+                        "excluded": false
+                    },
+                    {
+                        "name": "WantedButton",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnTap",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnWantedSide",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PressWanted",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Choose",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SwitchTab",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UseField",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnEnded",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowEndCard",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Land",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateFlash",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateEnd",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateClash",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateHand",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FrameCamera",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Spread",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "BattleHub.HubPicker",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Contains",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Tab",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Slot",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Open",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Select",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Hit",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Refuse",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
                         "excluded": false
                     }
                 ]
