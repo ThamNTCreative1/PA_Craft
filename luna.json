@@ -2,7 +2,7 @@
     "version": "7.2.0",
     "projectId": "e0c7d7b99f381904ba55b26de53e9500",
     "applicationID": 45212,
-    "creativeName": "C1_2612_HuyNQ_MGP_V01_ThuLH",
+    "creativeName": "C1_2612_HuyNQ_MGP_V02_ThuLH",
     "pgServer": "EU",
     "window": {
         "‐⁘": true
@@ -134,7 +134,7 @@
             ]
         },
         "scenes": [
-            "Assets/_Playable_/GardenRumble/GardenRumblePixel.unity"
+            "Assets/_Playable_/GardenRumble/GardenDuel.unity"
         ],
         "disabledScenes": [
             "Assets/_Playable_/BlastTNT/BlastTNT.unity",
@@ -143,6 +143,7 @@
             "Assets/_Playable_/Defeat/Defeat.unity",
             "Assets/_Playable_/GardenRumble/GardenRumble.unity",
             "Assets/_Playable_/GardenRumble/GardenRumble2D.unity",
+            "Assets/_Playable_/GardenRumble/GardenRumblePixel.unity",
             "Assets/_Playable_/Potion/Potion.unity",
             "Assets/_Playable_/Scenes/Gameplay.unity",
             "Assets/_Playable_/WallPunch/WallPunch.unity"
@@ -211,7 +212,7 @@
                 "forceIncluded": true
             }
         ],
-        "disableRuntimeAnalysisForCode": false,
+        "disableRuntimeAnalysisForCode": true,
         "disableRuntimeAnalysisForShaders": false,
         "useShadersCache": true,
         "usePreservativeDynamicBatching": true,
@@ -8260,6 +8261,10 @@
             {
                 "name": "GardenRumble.RumbleBattle.Gun",
                 "excluded": true
+            },
+            {
+                "name": "GardenRumble.DuelArena.Fighter",
+                "excluded": false
             }
         ],
         "unusedMethods": [
@@ -40309,6 +40314,256 @@
                     },
                     {
                         "name": "Apply",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "GardenRumble.DuelArena",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Place",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlantHealth#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GhoulHealth#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GhoulDown#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlantIcon",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GhoulIcon",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Start",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowPlant",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowGhoul",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Swap",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Taunt",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Begin",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Stop",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayerAttack",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "StartAttack",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdatePlant",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateJump",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateGhoul",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Throw",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateShot",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HurtGhoul",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HurtPlant",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Cheer",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "GardenRumble.DuelArena.Shot",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "GardenRumble.DuelFighterDef",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "GardenRumble.DuelGame",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Wide#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Overshoot",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Picker#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Start",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnPause",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Enter",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Title",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Banner",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RefreshPickers",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnEnded",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateFight",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateKnockout",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnTap",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TapPicker",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateHand",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FrameCamera",
+                        "excluded": false
+                    },
+                    {
+                        "name": "View",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "GardenRumble.DuelPicker",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Hit",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Stage#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SelectButton#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlantSlot",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GhoulSlot",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Show",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HitPlant",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HitGhoul",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HitSelect",
                         "excluded": false
                     }
                 ]
